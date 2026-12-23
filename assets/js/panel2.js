@@ -3,6 +3,7 @@
 // (pillars, items, plan, procedures) plus the harmony pillar measured with Matías's 66 measurements.
 
 import { NIVELES, EF, COSTO, CATALOGO, corteDe, barbaDe, cejasDe, lentesDe, evita, dibujoCorte, dibujoBarba, dibujoCejas, dibujoLentes, nombreDe, peinarDe, fotoDe, PRECIO } from "/assets/js/estilo.js?v=8";
+const RI = (n, c = "") => `<svg class="ri${c ? " " + c : ""}" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#${n}"/></svg>`;
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const f1 = v => (typeof v === "number" && isFinite(v) ? v.toFixed(1) : "–");
 const f2 = v => (typeof v === "number" && isFinite(v) ? v.toFixed(2) : "–");
@@ -163,7 +164,7 @@ function pintarResumen() {
   const box = $("#p2Res"); if (!box) return;
   const P = S.P;
   box.innerHTML = `
-    <div class="p2-pils">${PIL.map(([k, n]) => `<button type="button" class="card p2-pil" data-ir-an="${k}"><span class="p2-pil-t">${n}<i>›</i></span><span class="p2-num ${color(P[k])}">${f1(P[k])}<small>/10</small></span><span class="hint">${esc(frase(P[k], k))}</span><span class="p2-tag">${topHTML(P[k], k)}</span></button>`).join("")}</div>
+    <div class="p2-pils">${PIL.map(([k, n]) => `<button type="button" class="card p2-pil" data-ir-an="${k}"><span class="p2-pil-t">${n}<i>${RI("chevron-der")}</i></span><span class="p2-num ${color(P[k])}">${f1(P[k])}<small>/10</small></span><span class="hint">${esc(frase(P[k], k))}</span><span class="p2-tag">${topHTML(P[k], k)}</span></button>`).join("")}</div>
     <section class="card p2-card" id="p2Gen"></section>
     <section class="card p2-card" id="p2Fort"></section>
     <section class="card p2-card" id="p2Mej"></section>
@@ -179,7 +180,7 @@ function general() {
   const fotoV = (vista, val) => `<figure class="p2-foto"><div class="p2-img" data-foto="${vista}"></div><figcaption><span><b>${vista === "frente" ? "FRENTE" : "PERFIL"}</b>${val != null ? `<small>${esc(topTxt(val, "armonia").split(" · ")[0])}</small>` : ""}</span>${val != null ? `<span class="p2-num xs">${f1(val)}<small>/10</small></span>` : ""}</figcaption></figure>`;
   const conVistas = k === "armonia" || k === "general";
   $("#p2Gen").innerHTML = `
-    <div class="p2-h"><h3><span class="p2-ic" aria-hidden="true">▮▮▮▮</span>${esc(nom)}</h3><span class="hint">${k === "general" ? `${n} de 4 pilares` : `General ${f1(P.general)}`}</span></div>
+    <div class="p2-h"><h3><span class="p2-ic">${RI("barras")}</span>${esc(nom)}</h3><span class="hint">${k === "general" ? `${n} de 4 pilares` : `General ${f1(P.general)}`}</span></div>
     ${tabs("res", k, [["general", "General"], ...PIL])}
     <p class="p2-num lg p2-gen-v">${f1(v)}<small>/10</small></p><p class="hint p2-gen-d">${k === "general" ? DESC.general : esc(topTxt(v, k))}</p>
     <div class="p2-gen">
@@ -196,8 +197,8 @@ function fortalezas() {
   const ver = S.abiertos.fort ? xs : xs.slice(0, 3);
   const tag = p => p >= 9.5 ? ["IDEAL", "ideal"] : p >= 8.5 ? ["MUY BIEN", "ideal"] : ["BIEN", "bien"];
   $("#p2Fort").innerHTML = `<div class="p2-h"><h3>Tus fortalezas</h3></div>${tabs("fort", k, PIL)}
-    <div class="p2-list">${ver.length ? ver.map(x => { const [t, c] = tag(x.puntaje); return `<details class="p2-row"><summary><span class="p2-sev ${c}">${t}</span><span class="p2-row-n">${esc(x.nombre)}</span><span class="p2-row-v verde">${f1(x.puntaje)}</span><i class="p2-chev">⌄</i></summary><div class="p2-row-b">${detalleTxt(x)}</div></details>`; }).join("") : `<p class="hint p2-vacio">Todavía no hay medidas fuertes en este pilar. En Lo que puedes mejorar ves por dónde empezar.</p>`}</div>
-    ${xs.length > 3 ? `<button type="button" class="p2-mas verde" data-mas="fort">${S.abiertos.fort ? "Ver menos ⌃" : `Ver ${xs.length - 3} más ⌄`}</button>` : ""}`;
+    <div class="p2-list">${ver.length ? ver.map(x => { const [t, c] = tag(x.puntaje); return `<details class="p2-row"><summary><span class="p2-sev ${c}">${t}</span><span class="p2-row-n">${esc(x.nombre)}</span><span class="p2-row-v verde">${f1(x.puntaje)}</span><i class="p2-chev">${RI("chevron-abajo")}</i></summary><div class="p2-row-b">${detalleTxt(x)}</div></details>`; }).join("") : `<p class="hint p2-vacio">Todavía no hay medidas fuertes en este pilar. En Lo que puedes mejorar ves por dónde empezar.</p>`}</div>
+    ${xs.length > 3 ? `<button type="button" class="p2-mas verde" data-mas="fort">${S.abiertos.fort ? `Ver menos ${RI("chevron-arriba")}` : `Ver ${xs.length - 3} más ${RI("chevron-abajo")}`}</button>` : ""}`;
 }
 
 function detalleTxt(x) {
@@ -280,7 +281,7 @@ function mejorar() {
       const porque = `Le quita ${f2(-resta)} puntos a tu ${esc(pil)}${s === "severo" ? ", y es de lo que más te resta" : ""}.`;
       // like FaceIQ: the measurement drawn on your photo on the left, what it means and what fixes it on the right
       const media = x.tipo === "medida" ? `<canvas class="p2-mej-cv" aria-label="${esc(x.nombre)} en tu foto"></canvas>` : `<div class="p2-img p2-mej-img" data-foto="frente"></div>`;
-      return `<details class="p2-row p2-mej-row"${x.tipo === "medida" ? ` data-mid="${esc(x.id)}"` : ""}><summary><span class="p2-sev ${dudosa ? "moderado" : s}">${dudosa ? "REVISAR" : SEV_T[s].toUpperCase()}</span><span class="p2-row-n">${esc(nombre)}</span><span class="p2-row-v rojo">${f2(resta)}</span><i class="p2-chev">⌄</i></summary>
+      return `<details class="p2-row p2-mej-row"${x.tipo === "medida" ? ` data-mid="${esc(x.id)}"` : ""}><summary><span class="p2-sev ${dudosa ? "moderado" : s}">${dudosa ? "REVISAR" : SEV_T[s].toUpperCase()}</span><span class="p2-row-n">${esc(nombre)}</span><span class="p2-row-v rojo">${f2(resta)}</span><i class="p2-chev">${RI("chevron-abajo")}</i></summary>
         <div class="p2-mej2">
           <div class="p2-mej2-l">${media}</div>
           <div class="p2-mej2-r">
@@ -289,14 +290,14 @@ function mejorar() {
             ${que ? `<p>${que}</p>` : ""}<p class="p2-mej2-por">${porque}</p>
             ${dudosa ? `<p class="hint">Esta medida salió muy lejos de lo normal. Puede ser la foto: confírmala con otra foto de perfil, con la cabeza derecha y sin nada enfrente de la cara.</p>` : ""}
             <p class="label p2-mej2-h">${x.tipo === "medida" ? "Medidas afectadas" : "Rasgo"} <i>${g.length}</i></p>
-            ${g.map(y => `<button type="button" class="p2-mej2-it" data-ver="${esc(y.pilar)}|${esc(y.id || y.nombre)}"><span>${esc(y.nombre)}</span><b class="${color(y.puntaje)}">${f1(y.puntaje)}</b><i>›</i></button>`).join("")}
+            ${g.map(y => `<button type="button" class="p2-mej2-it" data-ver="${esc(y.pilar)}|${esc(y.id || y.nombre)}"><span>${esc(y.nombre)}</span><b class="${color(y.puntaje)}">${f1(y.puntaje)}</b><i>${RI("chevron-der")}</i></button>`).join("")}
             <p class="label p2-mej2-h">Acciones en tu plan <i>${ps.length}</i></p>
             ${ps.length ? ps.map(p => `<div class="p2-mej2-acc"><span>${esc(p.titulo)}</span><span class="p2-mej2-tags"><em class="p2-enplan">EN TU PLAN</em><span class="p2-tipo ${p.tipo}">${TIPO_L[p.tipo]}</span></span></div>`).join("") + (S.o.tier === "hard" ? `<button type="button" class="p2-link" data-ir="simular">Simularlo en mi cara →</button>` : "")
               : `<p class="hint">Todavía no hay un paso de tu plan para esto.</p><button type="button" class="p2-link" data-preguntar="¿Qué puedo hacer con ${esc(nombre.toLowerCase())}?">Pregúntale a Resalta GPT →</button>`}
           </div>
         </div></details>`;
     }).join("") : `<p class="hint p2-vacio">Todo este pilar está en buen rango.</p>`}</div>
-    ${xs.length > 10 ? `<button type="button" class="p2-mas ambar" data-mas="mej">${S.abiertos.mej ? "Ver menos ⌃" : `Ver ${xs.length - 10} más ⌄`}</button>` : ""}`;
+    ${xs.length > 10 ? `<button type="button" class="p2-mas ambar" data-mas="mej">${S.abiertos.mej ? `Ver menos ${RI("chevron-arriba")}` : `Ver ${xs.length - 10} más ${RI("chevron-abajo")}`}</button>` : ""}`;
   fotos();
 }
 
@@ -307,24 +308,24 @@ function potencial() {
   const top = act.filter(p => p.sube > 0).sort((a, b) => b.sube - a.sube).slice(0, 3);
   const lista = top.length ? top : act.slice(0, 3);
   const X = t => `${Math.max(0, Math.min(10, t)) * 10}%`;
-  $("#p2Pot").innerHTML = `<div class="p2-h"><h3><span aria-hidden="true">↗</span> Tu potencial</h3></div>
+  $("#p2Pot").innerHTML = `<div class="p2-h"><h3><span class="p2-ic">${RI("sube")}</span>Tu potencial</h3></div>
     ${tabs("pot", k, [["general", "General"], ...PIL])}
     <div class="p2-hmp">
-      <div><small>HOY</small><b class="p2-num md ${color(hoy)}">${f1(hoy)}</b></div><span class="p2-flecha" aria-hidden="true">→</span>
-      <div><small>⚡ TU POTENCIAL</small><b class="p2-num md verde">${f1(meta)}</b>${meta != null && hoy != null && meta > hoy ? `<span class="p2-delta">+${(meta - hoy).toFixed(1)}</span>` : ""}<small class="hint">Lo máximo que podrías alcanzar</small></div>
+      <div><small>HOY</small><b class="p2-num md ${color(hoy)}">${f1(hoy)}</b></div><span class="p2-flecha">${RI("flecha-der")}</span>
+      <div><small>${RI("rayo")} TU POTENCIAL</small><b class="p2-num md verde">${f1(meta)}</b>${meta != null && hoy != null && meta > hoy ? `<span class="p2-delta">+${(meta - hoy).toFixed(1)}</span>` : ""}<small class="hint">Lo máximo que podrías alcanzar</small></div>
     </div>
     <div class="p2-potg">${curvaSVG(k, [{ v: meta, t: `POTENCIAL · ${f1(meta)} · ${lugarDe(meta, k)}`, c: "pot" }, { v: hoy, t: `${k === "general" ? "HOY" : PIL.find(x => x[0] === k)[1].toUpperCase()} · ${f1(hoy)} · ${lugarDe(hoy, k)}`, c: "tu" }], [hoy, meta])}</div>
     <p class="label p2-sub">Lo que más te sube</p>
     <div class="p2-pasos">${lista.map((p, i) => `<div class="p2-paso"><span class="p2-n">${i + 1}</span><div><b>${esc(p.titulo)}</b><small>${esc(NIVEL_N[p.tipo])}</small></div><span class="verde mono">${p.sube > 0 ? "+" + f2(p.sube) : ""}</span></div>`).join("")}</div>
-    <button type="button" class="btn btn-primary p3-irplan" data-ir="plan">Ir a mi plan →</button>
-    <p class="p2-aviso">⚠ Es información para orientarte, no una recomendación médica. <a href="/terminos">Ver términos</a></p>`;
+    <button type="button" class="btn btn-primary p3-irplan" data-ir="plan">Ir a mi plan ${RI("flecha-der")}</button>
+    <p class="p2-aviso">${RI("info")} Es información para orientarte, no una recomendación médica. <a href="/terminos">Ver términos</a></p>`;
 }
 
 function tarjeta() {
   const box = $("#p2Tar"), P = S.P;
   box.innerHTML = `<div class="p2-tj"><small>GENERAL</small><b>${f1(P.general)}</b><div class="p2-tj-f"><span data-foto="frente"></span><span data-foto="perfil"></span></div><small>RESALTA</small></div>
     <div><p class="label">Tu tarjeta</p><h3>Guárdala. Compártela.</h3><p class="hint">Tu protocolo completo en una tarjeta: tus puntajes, tu potencial y tu edad visual.</p>
-    <div class="p2-tj-b"><button type="button" class="btn btn-primary" id="p2VerTar">Ver tarjeta →</button>${S.o.tier === "hard" ? `<a class="btn btn-ghost" href="/reporte?pedido=${encodeURIComponent(S.o.id)}">Descargar PDF</a>` : ""}</div></div>`;
+    <div class="p2-tj-b"><button type="button" class="btn btn-primary" id="p2VerTar">Ver tarjeta ${RI("flecha-der")}</button>${S.o.tier === "hard" ? `<a class="btn btn-ghost" href="/reporte?pedido=${encodeURIComponent(S.o.id)}">Descargar PDF</a>` : ""}</div></div>`;
   fotos();
 }
 
@@ -518,12 +519,12 @@ const filaCerrada = (n, que) => `<button type="button" class="p2-med p2-cerr" da
 export function verPrevia(k) { if (!S || !S.previa) return; if (k === "perfil") { S.pil.an = "armonia"; S.pil.anVista = "perfil"; } else { S.pil.an = k; if (k === "armonia") S.pil.anVista = "frente"; } S.abiertos.an = false; pintarAnalisis(); }
 function pintarAnalisis() {
   const box = S.anBox || $("#p2An"); if (!box) return;
-  const pv = !!S.previa, LK = ' <span class="lk" aria-hidden="true">🔒</span>';
+  const pv = !!S.previa, LK = ' <span class="lk">' + RI("candado") + '</span>';
   const k = S.pil.an, rs = (S.b2 && S.b2.resumen) || {}, vista = S.pil.anVista;
   const seg = `<div class="p2-seg">${PIL.map(([q, n]) => q === "armonia"
     ? `<span class="p2-seg-a ${k === q ? "on" : ""}"><button type="button" data-an="armonia">${n}</button>${S.b2 ? `<span class="p2-seg-v"><button type="button" data-vista="frente" class="${vista === "frente" ? "on" : ""}">Frente</button><button type="button" data-vista="perfil" class="${vista === "perfil" ? "on" : ""}">Perfil${pv ? LK : ""}</button></span>` : ""}</span>`
     : `<button type="button" data-an="${q}" class="${k === q ? "on" : ""}">${n}${pv ? LK : ""}</button>`).join("")}</div>`;
-  const chip = (v, val) => pv && v !== "frente" ? `<button type="button" class="p2-vchip p2-vlock ${vista === v && k === "armonia" ? "on" : ""}" data-vista="${v}"><span data-foto="${v}"></span><span><small>${v === "frente" ? "FRENTE" : "PERFIL"}</small><b class="p2-num xs">🔒</b></span></button>` : `<button type="button" class="p2-vchip ${vista === v && k === "armonia" ? "on" : ""}" data-vista="${v}"><span data-foto="${v}"></span><span><small>${v === "frente" ? "FRENTE" : "PERFIL"}</small>${v === "perfil" && S.b2 && !tienePerfil() ? `<b class="p2-chip-t">${S.pfEstado === "midiendo" ? "Midiendo…" : "Subir foto"}</b>` : `<b class="p2-num xs ${color(val)}">${f1(val)}<small>/10</small></b>`}</span></button>`;
+  const chip = (v, val) => pv && v !== "frente" ? `<button type="button" class="p2-vchip p2-vlock ${vista === v && k === "armonia" ? "on" : ""}" data-vista="${v}"><span data-foto="${v}"></span><span><small>${v === "frente" ? "FRENTE" : "PERFIL"}</small><b class="p2-num xs">${RI("candado")}</b></span></button>` : `<button type="button" class="p2-vchip ${vista === v && k === "armonia" ? "on" : ""}" data-vista="${v}"><span data-foto="${v}"></span><span><small>${v === "frente" ? "FRENTE" : "PERFIL"}</small>${v === "perfil" && S.b2 && !tienePerfil() ? `<b class="p2-chip-t">${S.pfEstado === "midiendo" ? "Midiendo…" : "Subir foto"}</b>` : `<b class="p2-num xs ${color(val)}">${f1(val)}<small>/10</small></b>`}</span></button>`;
   let lista, titulo, score, sub;
   const cerr = pv && !(k === "armonia" && vista === "frente"); // a locked section of the preview
   if (cerr && k === "armonia") {
@@ -543,7 +544,7 @@ function pintarAnalisis() {
     const ver = S.abiertos.an ? ok : ok.slice(0, 11);
     const falta = S.b2 && vista === "perfil" && !tienePerfil();
     if (falta) sub = "";
-    lista = falta ? faltaPerfil() : S.b2 ? ver.map(m => filaMedida(m)).join("") + (ok.length > 11 ? `<button type="button" class="p2-mas-l" data-mas="an">${S.abiertos.an ? "Ver menos ↑" : `Ver las ${ok.length} medidas de ${vista} ↓`}</button>` : "")
+    lista = falta ? faltaPerfil() : S.b2 ? ver.map(m => filaMedida(m)).join("") + (ok.length > 11 ? `<button type="button" class="p2-mas-l" data-mas="an">${S.abiertos.an ? `Ver menos ${RI("chevron-arriba")}` : `Ver las ${ok.length} medidas de ${vista} ↓`}</button>` : "")
       + (no.length && S.abiertos.an ? `<p class="label p2-sub">No se pudieron medir en tu foto</p><p class="hint">${no.map(m => esc(m.nombre)).join(" · ")}</p>` : "")
       : `<div class="p2-espera"><div class="rep-spin" aria-hidden="true"></div><p class="hint">Estamos midiendo las proporciones de tu cara con el sistema nuevo. Tarda unos segundos.</p></div>`;
   } else {
@@ -559,14 +560,14 @@ function pintarAnalisis() {
     <div class="card p2-an-h"><div><p class="label">${esc(nombreP)}</p><p class="hint">${DESC[k]}</p></div>${k === "armonia" && S.b2 ? `<div class="p2-vchips">${chip("frente", rs.frente)}${chip("perfil", rs.perfil)}</div>` : ""}</div>
     <div class="p2-an">
       <figure class="p2-an-foto">${sinCv ? `<div class="p2-img" data-foto="${deFoto}"></div>` : S.b2 && S.b2.puntos || deFoto === "perfil" ? `<canvas class="p2-cv" id="p2Cv" role="img" aria-label="Tu foto con la medida marcada"></canvas>` : `<div class="p2-img" data-foto="frente"></div>`}
-        ${k === "armonia" && !pv && !sinCv ? `<button type="button" class="p2-ajustar" data-ajustar="${vista}">⚙ Ajustar puntos</button>` : ""}
+        ${k === "armonia" && !pv && !sinCv ? `<button type="button" class="p2-ajustar" data-ajustar="${vista}">${RI("puntos")} Ajustar puntos</button>` : ""}
         <figcaption><span class="p2-marca">RESALTA.CO</span><span><b>${esc(k === "armonia" ? `Armonía de ${vista}` : nombreP)}</b><small>Puntaje</small></span>${cerr ? `<span class="p2-num lg2"><i class="p2-cerr-p" aria-label="Bloqueado">•••</i><small>/10</small></span>` : `<span class="p2-num lg2">${f1(score)}<small>/10</small><em>${esc(frase(score, k))}</em></span>`}</figcaption></figure>
-      <div class="card p2-an-l"><div class="p2-h"><button type="button" class="p2-link" data-que="1">Qué es ${esc(nombreP.toLowerCase())} ⌄</button>${pv ? `<button type="button" class="p2-link" data-vp-lock>✦ Pregúntale a Resalta GPT${LK}</button>` : `<button type="button" class="p2-link" data-preguntar="Explícame mi ${esc(nombreP.toLowerCase())}">✦ Pregúntale a Resalta GPT →</button>`}</div>
+      <div class="card p2-an-l"><div class="p2-h"><button type="button" class="p2-link" data-que="1">Qué es ${esc(nombreP.toLowerCase())}${RI("chevron-abajo")}</button>${pv ? `<button type="button" class="p2-link" data-vp-lock>✦ Pregúntale a Resalta GPT${LK}</button>` : `<button type="button" class="p2-link" data-preguntar="Explícame mi ${esc(nombreP.toLowerCase())}">${RI("destello")} Pregúntale a Resalta GPT ${RI("flecha-der")}</button>`}</div>
         <div class="p2-que" hidden><p class="hint">${DESC[k]}</p></div>
         <div class="p2-h"><h3>${esc(titulo)}</h3><span class="hint">${esc(sub)}</span></div>
         <div class="p2-meds">${lista}</div></div>
     </div>
-    ${cerr ? `<div class="p2-abrir"><button type="button" class="btn btn-primary" data-vp-lock>🔒 ${k === "armonia" ? "Desbloquear mi perfil" : `Desbloquear ${esc(nombreP.toLowerCase())}`}</button></div>` : pv ? `<div class="card p2-vp-lock"><div><p class="label">Bloqueado en la vista previa</p><h3>Tu perfil, angularidad, dimorfismo y rasgos</h3><p class="hint">${rs.medidas_perfil ? rs.medidas_perfil + " medidas de perfil, " : ""}cada rasgo evaluado, tu calificación general, tu potencial y tu plan.</p></div><button type="button" class="btn btn-primary" data-vp-lock>Ver mi análisis completo <span aria-hidden="true">→</span></button></div>` : ""}
+    ${cerr ? `<div class="p2-abrir"><button type="button" class="btn btn-primary" data-vp-lock>${RI("candado")} ${k === "armonia" ? "Desbloquear mi perfil" : `Desbloquear ${esc(nombreP.toLowerCase())}`}</button></div>` : pv ? `<div class="card p2-vp-lock"><div><p class="label">Bloqueado en la vista previa</p><h3>Tu perfil, angularidad, dimorfismo y rasgos</h3><p class="hint">${rs.medidas_perfil ? rs.medidas_perfil + " medidas de perfil, " : ""}cada rasgo evaluado, tu calificación general, tu potencial y tu plan.</p></div><button type="button" class="btn btn-primary" data-vp-lock>Ver mi análisis completo <span aria-hidden="true">→</span></button></div>` : ""}
 `;
   fotos();
   // the bar of sections starts on the left and only moves if the chosen one is out of sight
@@ -577,7 +578,7 @@ function pintarAnalisis() {
 }
 function filaMedida(m) {
   const ps = pasosPara(m);
-  return `<details class="p2-med" data-id="${esc(m.id)}"><summary><span class="p2-med-n">${esc(m.nombre)}<em class="p2-val ${color(m.puntaje)}">${esc(valorTxt(m))}</em></span>${barra(m)}<span class="p2-med-p ${color(m.puntaje)}">${f1(m.puntaje)}</span><i class="p2-chev">›</i></summary>
+  return `<details class="p2-med" data-id="${esc(m.id)}"><summary><span class="p2-med-n">${esc(m.nombre)}<em class="p2-val ${color(m.puntaje)}">${esc(valorTxt(m))}</em></span>${barra(m)}<span class="p2-med-p ${color(m.puntaje)}">${f1(m.puntaje)}</span><i class="p2-chev">${RI("chevron-der")}</i></summary>
     <div class="p2-det"><canvas class="p2-det-cv" role="img" aria-label="${esc(m.nombre)} marcada en tu foto"></canvas>
       <div class="p2-det-g"><div><small>TU VALOR</small><b>${esc(valorTxt(m))}</b></div><div><small>RANGO IDEAL</small><b>${m.ideal[0]} – ${m.ideal[1]}${m.unidad === "°" ? "°" : m.unidad === "%" ? "%" : m.unidad === "mm" ? " mm" : ""}</b></div><div><small>PUNTAJE</small><b class="${color(m.puntaje)}">${f1(m.puntaje)} / 10</b></div></div>
       <p class="hint"><b>Qué mide.</b> ${esc(m.nombre)} (${esc(m.tecnico)}).${m.defecto ? ` <b>Qué puede indicar.</b> ${esc(m.defecto)}.` : " Está dentro o cerca de su rango ideal."}</p>
@@ -594,7 +595,7 @@ function curvaMedida(m) {
   return `<svg viewBox="0 0 ${W} ${H}" class="p2-cm" role="img" aria-label="Curva de calificación"><path d="${d}" class="c"/><line x1="${vx}" x2="${vx}" y1="8" y2="${H - 18}" class="tu"/><circle cx="${vx}" cy="${y(m.puntaje)}" r="4" class="tu"/><text x="${x(e0)}" y="${H - 4}">${e0.toFixed(2).replace(/\.?0+$/, "")}</text><text x="${x(e1)}" y="${H - 4}" text-anchor="end">${e1.toFixed(2).replace(/\.?0+$/, "")}</text><text x="${(x(lo) + x(hi)) / 2}" y="${H - 4}" text-anchor="middle" class="id">ideal</text></svg>`;
 }
 function filaRasgo(x, g) {
-  return `<details class="p2-med"><summary><span class="p2-med-n">${esc(x.nombre)}</span>${barra10(x.puntaje)}<span class="p2-med-p ${color(x.puntaje)}">${f1(x.puntaje)}</span><i class="p2-chev">›</i></summary><div class="p2-det"><p class="hint">${esc(x.nota)}</p></div></details>`;
+  return `<details class="p2-med"><summary><span class="p2-med-n">${esc(x.nombre)}</span>${barra10(x.puntaje)}<span class="p2-med-p ${color(x.puntaje)}">${f1(x.puntaje)}</span><i class="p2-chev">${RI("chevron-der")}</i></summary><div class="p2-det"><p class="hint">${esc(x.nota)}</p></div></details>`;
 }
 
 // ---------- 9.3 Plan
@@ -618,12 +619,12 @@ function tarjeta5(p, i, basico) {
   const bloqueado = basico && p.tipo !== "basico", c = p.cat || catDe(p), H = hechos(), hecho = H.has(p.id), [tn, tc] = TIPO5[p.tipo] || TIPO5.basico;
   const linea = [c && c.t, c && c.rec && c.rec !== "Ninguna" ? `recuperación: ${c.rec.toLowerCase()}` : ""].filter(Boolean).join(" · ");
   return `<li class="p2-step p5-c ${bloqueado ? "borroso" : ""}${hecho ? " hecho" : ""}" draggable="${bloqueado ? "false" : "true"}" data-paso="${esc(p.id)}">
-    <div class="p5-c-h"><button type="button" class="p5-n" ${bloqueado ? "" : `data-hecho="${esc(p.id)}"`} aria-pressed="${hecho}" aria-label="Marcar como hecho">${hecho ? "✓" : i + 1}</button><span class="p5-tipo ${tc}">${tn}</span>${bloqueado ? "" : `<button type="button" class="p5-x" data-quitar="${esc(p.id)}" aria-label="Quitar del plan">×</button>`}</div>
+    <div class="p5-c-h"><button type="button" class="p5-n" ${bloqueado ? "" : `data-hecho="${esc(p.id)}"`} aria-pressed="${hecho}" aria-label="Marcar como hecho">${hecho ? RI("check") : i + 1}</button><span class="p5-tipo ${tc}">${tn}</span>${bloqueado ? "" : `<button type="button" class="p5-x" data-quitar="${esc(p.id)}" aria-label="Quitar del plan">${RI("cerrar")}</button>`}</div>
     <div class="p5-c-t"><b>${esc(p.titulo)}</b>${p.sube > 0 ? `<em>+${f2(p.sube)}</em>` : ""}</div>
     ${c ? `<p class="p5-precio">${esc(rango(c.id))}</p>` : ""}
     ${linea ? `<p class="p5-linea">${esc(linea)}</p>` : ""}
     ${p.areas && p.areas.length ? `<ul class="p5-ok">${p.areas.slice(0, 3).map(x => `<li>${esc(problema(x))}</li>`).join("")}</ul>` : c && c.que ? `<p class="p5-linea">${esc(c.que)}</p>` : ""}
-    ${!bloqueado && S.o.tier === "hard" && (p.tipo === "min_inv" || p.tipo === "cirugia") && c && c.sim ? `<button type="button" class="p2-link p5-sim" data-ir="simular" data-sim="${esc(c.sim)}">◐ Verlo en mi cara →</button>` : ""}
+    ${!bloqueado && S.o.tier === "hard" && (p.tipo === "min_inv" || p.tipo === "cirugia") && c && c.sim ? `<button type="button" class="p2-link p5-sim" data-ir="simular" data-sim="${esc(c.sim)}">${RI("simular")} Verlo en mi cara ${RI("flecha-der")}</button>` : ""}
     ${!bloqueado && c && c.ojo ? `<p class="p5-ojo">${esc(c.ojo)}</p>` : ""}
   </li>`;
 }
@@ -644,25 +645,25 @@ function pintarPlan() {
   const cubre = (() => { const zs = new Set(act.flatMap(p => p.cat ? p.cat.z : [])), iss = problemas(), tot = iss.reduce((t, q) => t + q.resta, 0) || 1; return Math.round(iss.filter(q => q.zs.some(z => zs.has(z))).reduce((t, q) => t + q.resta, 0) / tot * 100); })();
   const grafica = S.graficaPlan || "poblacion";
   box.innerHTML = `<section class="card p5-plan">
-      <div class="p5-h"><h3><span class="p5-ic" aria-hidden="true">↗</span> Tu plan</h3><span class="p5-sel">${act.length} acciones</span></div>
+      <div class="p5-h"><h3><span class="p5-ic">${RI("sube")}</span>Tu plan</h3><span class="p5-sel">${act.length} acciones</span></div>
       ${tabs("plan", k, [["general", "General"], ...PIL])}
       <div class="p5-nums">
         <div><p class="label">${esc(nomK)} hoy</p><b class="p5-v ${color(mk.hoy)}">${f1(mk.hoy)}</b></div>
-        <span class="p5-fl" aria-hidden="true">→</span>
-        <div class="p5-pot"><p class="label">⚡ Tu potencial</p><div class="p5-vr"><b class="p5-v ${color(mk.max)}">${f1(mk.max)}</b>${mk.max != null && mk.hoy != null && mk.max > mk.hoy ? `<span class="p5-delta">+${(mk.max - mk.hoy).toFixed(1)}</span>` : ""}</div><small>Lo máximo alcanzable</small></div>
+        <span class="p5-fl">${RI("flecha-der")}</span>
+        <div class="p5-pot"><p class="label">${RI("rayo")} Tu potencial</p><div class="p5-vr"><b class="p5-v ${color(mk.max)}">${f1(mk.max)}</b>${mk.max != null && mk.hoy != null && mk.max > mk.hoy ? `<span class="p5-delta">+${(mk.max - mk.hoy).toFixed(1)}</span>` : ""}</div><small>Lo máximo alcanzable</small></div>
       </div>
       <div class="p5-cuerpo">
         <div class="p5-fotos">${[["frente", "Frente"], ["perfil", "Perfil"]].map(([q, t]) => { const val = k === "armonia" || k === "general" ? ((S.b2 && S.b2.resumen) || {})[q] : null; return `<figure><div class="p5-foto" data-foto="${q}"></div><figcaption>${t}${val != null ? `<b>${f1(val)}</b>` : ""}</figcaption></figure>`; }).join("")}</div>
         <div class="p5-graf">
-          <div class="p5-gt" role="tablist"><button type="button" data-grafica="poblacion" class="${grafica === "poblacion" ? "on" : ""}">▥ Población</button><button type="button" data-grafica="impacto" class="${grafica === "impacto" ? "on" : ""}">≋ Impacto</button></div>
+          <div class="p5-gt" role="tablist"><button type="button" data-grafica="poblacion" class="${grafica === "poblacion" ? "on" : ""}">${RI("campana")} Población</button><button type="button" data-grafica="impacto" class="${grafica === "impacto" ? "on" : ""}">${RI("barras")} Impacto</button></div>
           ${grafica === "impacto" ? `<div class="p5-imp">${[...act].sort((a, b) => (b.sube || 0) - (a.sube || 0)).slice(0, 8).map(p => `<div class="p5-imp-r"><span>${esc(p.titulo)}</span><i><b style="width:${Math.round((p.sube || 0) / maxS * 100)}%"></b></i><em>+${f2(p.sube || 0)}</em></div>`).join("")}</div>`
             : curvaSVG(k, [{ v: mk.max, t: `POTENCIAL · ${f1(mk.max)} · ${lugar(mk.max)}`, c: "pot" }, { v: mk.hoy, t: `${nomK.toUpperCase()} · ${f1(mk.hoy)} · ${lugar(mk.hoy)}`, c: "tu" }], [mk.hoy, mk.max])}
         </div>
       </div>
-      <div class="p5-pie"><span>▤ <b>${act.length}</b> acciones</span>${hi ? `<span>$ <b>${esc(dinero(lo))} – ${esc(dinero(hi))}</b></span>` : ""}<span>◈ <b class="p5-cob">${cubre}%</b> de lo que te resta, cubierto</span></div>
+      <div class="p5-pie"><span>${RI("lista")} <b>${act.length}</b> acciones</span>${hi ? `<span>$ <b>${esc(dinero(lo))} – ${esc(dinero(hi))}</b></span>` : ""}<span>${RI("escudo")} <b class="p5-cob">${cubre}%</b> de lo que te resta, cubierto</span></div>
     </section>
     <section class="p5-tl">
-      <div class="p5-tl-h"><div><h2 class="p2-t">Tu línea de tiempo</h2><p class="hint">De lo que más te sube a lo que menos. Arrastra una tarjeta para cambiar el orden y marca el número cuando la hagas.</p></div><button type="button" class="btn btn-primary p2-btn-s" data-agregar="1">+ Agregar acciones</button></div>
+      <div class="p5-tl-h"><div><h2 class="p2-t">Tu línea de tiempo</h2><p class="hint">De lo que más te sube a lo que menos. Arrastra una tarjeta para cambiar el orden y marca el número cuando la hagas.</p></div><button type="button" class="btn btn-primary p2-btn-s" data-agregar="1">${RI("mas")} Agregar acciones</button></div>
       <div class="p5-modo"><div class="p3-modo p3-modo3" role="tablist" aria-label="Tipo de plan">${[["habitos", "Solo hábitos"], ["agujas", "+ Agujas"], ["todo", "+ Cirugía"]].map(([v, n]) => `<button type="button" role="tab" aria-selected="${modo === v}" class="${modo === v ? "on" : ""}" data-modo2="${v}">${n}</button>`).join("")}</div></div>
       ${act.length ? `<ol class="p2-tl p5-grid" id="p2Tl">${lista.map((p, i) => tarjeta5(p, i, basico)).join("")}</ol>` : `<p class="hint p2-nota">Tu plan está vacío. Usa Agregar acciones para armarlo.</p>`}
       ${basico ? ventaInline("plan") : ""}
@@ -679,7 +680,7 @@ function verAccion(id) {
   const cajas = [["PRECIO APROX.", c ? rango(c.id) : "–"], ["RESULTADOS", (c && c.t) || "–"], ["RECUPERACIÓN", (c && c.rec) || "Ninguna"], ["EFECTIVIDAD", c ? EF[c.ef][0] : "–"]];
   const box = $("#p2Modal .p2-modal-c");
   box.innerHTML = `<div class="p5d">
-    <div class="p2-h"><span class="p5-tipo ${tc}">${tn}</span><button type="button" class="p2-x" data-cerrar-modal aria-label="Cerrar">×</button></div>
+    <div class="p2-h"><span class="p5-tipo ${tc}">${tn}</span><button type="button" class="p2-x" data-cerrar-modal aria-label="Cerrar">${RI("cerrar")}</button></div>
     <div class="p5d-t"><h3>${esc(p.titulo)}</h3>${p.sube > 0 ? `<span class="p5d-sube">+${f2(p.sube)}<small>a tu general</small></span>` : ""}</div>
     ${c && c.que ? `<p class="p5d-que">${esc(c.que)}</p>` : ""}
     ${p.F > 0.005 || p.Pf > 0.005 || por.length ? `<div class="p5d-imp">${p.F > 0.005 ? `<div><small>FRENTE</small><b>+${f2(p.F)}</b></div>` : ""}${p.Pf > 0.005 ? `<div><small>PERFIL</small><b>+${f2(p.Pf)}</b></div>` : ""}${por.map(([n, v]) => `<div><small>${esc(n.toUpperCase())}</small><b>+${f2(v)}</b></div>`).join("")}</div>` : ""}
@@ -688,9 +689,9 @@ function verAccion(id) {
     ${c && c.como ? `<p class="label p2-sub">Cómo funciona</p><p class="hint p5d-p">${esc(c.como)}</p>` : ""}
     ${p.considerar ? `<p class="label p2-sub">Antes de decidir</p><p class="hint p5d-p">${esc(p.considerar)}</p>` : ""}
     ${c && c.ojo ? `<p class="label p2-sub">Ten en cuenta</p><p class="hint p5d-p">${esc(c.ojo)}</p>` : ""}
-    <div class="p5d-b">${S.o.tier === "hard" && proc && c && c.sim ? `<button type="button" class="btn btn-primary" data-ir="simular" data-sim="${esc(c.sim)}">◐ Verlo en mi cara</button>` : ""}
-      <button type="button" class="btn btn-ghost" data-hecho-m="${esc(p.id)}">${hecho ? "✓ Hecho" : "Marcar como hecho"}</button>
-      <button type="button" class="btn btn-ghost" data-preguntar="Háblame de ${esc(p.titulo.toLowerCase())} para mi cara">✦ Pregúntale a Resalta GPT</button>
+    <div class="p5d-b">${S.o.tier === "hard" && proc && c && c.sim ? `<button type="button" class="btn btn-primary" data-ir="simular" data-sim="${esc(c.sim)}">${RI("simular")} Verlo en mi cara</button>` : ""}
+      <button type="button" class="btn btn-ghost" data-hecho-m="${esc(p.id)}">${hecho ? `${RI("check")} Hecho` : "Marcar como hecho"}</button>
+      <button type="button" class="btn btn-ghost" data-preguntar="Háblame de ${esc(p.titulo.toLowerCase())} para mi cara">${RI("destello")} Pregúntale a Resalta GPT</button>
       <button type="button" class="p2-link p5d-q" data-quitar="${esc(p.id)}" data-cerrar-modal>Quitar del plan</button></div>
     ${proc ? `<p class="hint p5d-nota">Es información para orientarte, no una indicación médica. Un procedimiento se decide con un médico certificado.</p>` : ""}
   </div>`;
@@ -728,7 +729,7 @@ function look() {
     out.push({ id: "piel", t: "Tu rutina de piel", nombre: "Para tu tipo de piel", porque: String(piel.lectura || "").split(/(?<=\.)\s/).slice(0, 2).join(" "), rutina: { man: man.map(limpia), noc: noc.map(limpia), otras: otras.map(limpia) }, pide: acc, pideT: "Tu rutina" });
   }
   if (cejas.length) { const kk = cejasDe(cejas.join(" ")); out.push({ id: "cejas", t: "Tus cejas", k: kk, dib: dibujoCejas(kk), nombre: nombreDe(kk), porque: razon(cejas[0]), pide: cejas, pideT: "Cómo arreglarlas", chico: true }); }
-  if (barba.length && m) out.push({ id: "barba", t: "Tu maquillaje", dib: `<span class="p3-look-ic" aria-hidden="true">◐</span>`, nombre: barba[0].split(/[.,;:]/)[0], pide: barba, pideT: "Cómo hacerlo", chico: true });
+  if (barba.length && m) out.push({ id: "barba", t: "Tu maquillaje", dib: `<span class="p3-look-ic">${RI("simular")}</span>`, nombre: barba[0].split(/[.,;:]/)[0], pide: barba, pideT: "Cómo hacerlo", chico: true });
   const pal = Array.isArray(col.paleta) ? col.paleta : [];
   if (pal.length) out.push({ id: "color", t: "Tus colores", chico: true, dib: `<span class="p3-sws-g">${pal.slice(0, 6).map(c => `<i style="background:${/^#[0-9a-f]{6}$/i.test(c.hex) ? c.hex : "#ccc"}"></i>`).join("")}</span>`, nombre: col.subtono ? `Subtono ${col.subtono}` : "Tu paleta", pal, evitaC: Array.isArray(col.evitar) ? col.evitar : [] });
   return out;
@@ -738,13 +739,13 @@ function lookHTML() {
   const grande = xs.filter(x => !x.chico), chico = xs.filter(x => x.chico);
   const tarjeta = x => x.rutina ? `<article class="card p4-lk p4-piel">
       <div class="p4-lk-b"><p class="label">${esc(x.t)}</p><h3>${esc(x.nombre)}</h3>${x.porque ? `<p class="p4-pq"><b>Por qué.</b> ${esc(x.porque)}</p>` : ""}
-        <div class="p4-rut">${x.rutina.man.length ? `<div><p class="p4-rut-t">☀ Mañana</p>${x.rutina.man.map(t => `<p>${esc(t)}</p>`).join("")}</div>` : ""}${x.rutina.noc.length ? `<div><p class="p4-rut-t">☾ Noche</p>${x.rutina.noc.map(t => `<p>${esc(t)}</p>`).join("")}</div>` : ""}</div>
+        <div class="p4-rut">${x.rutina.man.length ? `<div><p class="p4-rut-t">${RI("sol")} Mañana</p>${x.rutina.man.map(t => `<p>${esc(t)}</p>`).join("")}</div>` : ""}${x.rutina.noc.length ? `<div><p class="p4-rut-t">${RI("luna")} Noche</p>${x.rutina.noc.map(t => `<p>${esc(t)}</p>`).join("")}</div>` : ""}</div>
         ${x.rutina.otras.length ? `<ul class="p4-extra">${x.rutina.otras.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
         <p class="hint p4-nota">Productos de venta libre. Si tienes acné fuerte o una mancha que cambia, ve con un dermatólogo.</p></div></article>`
     : `<article class="card p4-lk">${x.foto ? `<div class="p4-lk-f"><img src="${esc(x.foto)}" alt="${esc(x.nombre)}" loading="lazy"><span class="p4-lk-d">${x.dib}</span></div>` : ""}
       <div class="p4-lk-b"><p class="label">${esc(x.t)}</p><h3>${esc(x.nombre)}</h3>${x.porque ? `<p class="p4-pq"><b>Por qué te va.</b> ${esc(x.porque)}</p>` : ""}
         ${x.pide && x.pide.length > 1 ? `<p class="p4-pt">${esc(x.pideT)}</p><ul class="p4-l">${x.pide.slice(1, 3).map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
-        <button type="button" class="p2-link" data-look="${x.id}">Ver cómo pedirlo →</button></div></article>`;
+        <button type="button" class="p2-link" data-look="${x.id}">Ver cómo pedirlo ${RI("flecha-der")}</button></div></article>`;
   return `<section class="p3-sec p4-look"><div class="p3-sec-h"><div><h2 class="p2-t">Tu look</h2><p class="hint">Lo primero, y lo que más rápido cambia cómo te ves: elegido para la forma de tu cara.</p></div></div>
     <div class="p4-grid">${grande.map(tarjeta).join("")}</div>
     ${chico.length ? `<div class="p3-look p4-chicos">${chico.map(x => `<button type="button" class="card p3-look-c" data-look="${x.id}"><span class="p3-look-d">${x.dib}</span><small>${esc(x.t)}</small><b>${esc(x.nombre)}</b></button>`).join("")}</div>` : ""}</section>`;
@@ -753,7 +754,7 @@ function verLook(id) {
   const x = look().find(q => q.id === id); if (!x) return;
   const sw = cs => cs.map(c => `<span class="p2-sw"><i style="background:${/^#[0-9a-f]{6}$/i.test(c.hex) ? c.hex : "#ccc"}"></i>${esc(c.nombre)}</span>`).join("");
   const c = $("#p2Modal .p2-modal-c");
-  c.innerHTML = `<div class="p2-h"><h3>${esc(x.t)}</h3><button type="button" class="p2-x" data-cerrar-modal aria-label="Cerrar">×</button></div>
+  c.innerHTML = `<div class="p2-h"><h3>${esc(x.t)}</h3><button type="button" class="p2-x" data-cerrar-modal aria-label="Cerrar">${RI("cerrar")}</button></div>
     <div class="p3-lk">${x.foto ? `<img class="p4-lk-mf" src="${esc(x.foto)}" alt="${esc(x.nombre)}">` : x.dib ? `<div class="p3-lk-d">${x.dib}</div>` : ""}<div><b class="p3-lk-n">${esc(x.nombre)}</b>${x.porque ? `<p class="hint">${esc(x.porque)}</p>` : ""}
       ${x.pal ? `<div class="p2-sws">${sw(x.pal)}</div>${x.evitaC.length ? `<p class="label p2-sub">Mejor evita</p><div class="p2-sws">${sw(x.evitaC)}</div>` : ""}` : ""}
     </div></div>
@@ -767,21 +768,21 @@ function verLook(id) {
 function pasoHTML(p, i, basico) {
   const bloqueado = basico && p.tipo !== "basico", H = hechos(), hecho = H.has(p.id), c = catDe(p);
   const fp = (p.F > 0.005 || p.Pf > 0.005) ? `<span class="p3-fp mono">F +${f2(p.F)} · P +${f2(p.Pf)}</span>` : "";
-  const meta = [c ? `<span title="Costo">${COSTO[c.costo]}${c.costo ? "" : ""}</span>` : "", c && c.t ? `<span>◷ ${esc(c.t)}</span>` : "", c && c.rec ? `<span>Recuperación: ${esc(c.rec)}</span>` : ""].filter(Boolean).join("");
+  const meta = [c ? `<span title="Costo">${COSTO[c.costo]}${c.costo ? "" : ""}</span>` : "", c && c.t ? `<span>${RI("reloj")} ${esc(c.t)}</span>` : "", c && c.rec ? `<span>Recuperación: ${esc(c.rec)}</span>` : ""].filter(Boolean).join("");
   const proc = p.tipo === "min_inv" || p.tipo === "cirugia";
   return `<li class="p2-step ${bloqueado ? "borroso" : ""}${hecho ? " hecho" : ""}" draggable="${bloqueado ? "false" : "true"}" data-paso="${esc(p.id)}">${bloqueado ? `<span class="p2-n">${i + 1}</span>` : `<button type="button" class="p3-box p3-box-n" data-hecho="${esc(p.id)}" aria-pressed="${hecho}" aria-label="Marcar como hecho"><span>${i + 1}</span></button>`}
     <details class="card"><summary>
-      <div class="p2-step-t"><b>${esc(p.titulo)}</b><span class="p2-tipo ${p.tipo}">${esc(NIVEL_N[p.tipo].toUpperCase())}</span>${p.sube > 0 ? `<span class="p2-imp mono" title="${esc(Object.entries(p.porPilar || {}).map(([k, v]) => `${(PIL.find(q => q[0] === k) || [k, k])[1]} +${f2(v / 4)}`).join(" · "))}">+${f2(p.sube)}</span>` : ""}${fp}${S._top && S._top.has(p.id) ? `<span class="p3-mas">★ De lo que más te sube</span>` : ""}</div>
+      <div class="p2-step-t"><b>${esc(p.titulo)}</b><span class="p2-tipo ${p.tipo}">${esc(NIVEL_N[p.tipo].toUpperCase())}</span>${p.sube > 0 ? `<span class="p2-imp mono" title="${esc(Object.entries(p.porPilar || {}).map(([k, v]) => `${(PIL.find(q => q[0] === k) || [k, k])[1]} +${f2(v / 4)}`).join(" · "))}">+${f2(p.sube)}</span>` : ""}${fp}${S._top && S._top.has(p.id) ? `<span class="p3-mas">${RI("estrella")} De lo que más te sube</span>` : ""}</div>
       <p class="hint">${esc(p.cat ? p.cat.que : p.proc ? p.texto : p.texto || p.fase)}</p>
       ${meta ? `<p class="p3-meta">${meta}</p>` : ""}
-      ${bloqueado ? "" : `<span class="p2-acc"><button type="button" class="p2-x" data-quitar="${esc(p.id)}" aria-label="Quitar del plan">×</button></span>`}<span class="p2-mas-s">Más ⌄</span></summary>
+      ${bloqueado ? "" : `<span class="p2-acc"><button type="button" class="p2-x" data-quitar="${esc(p.id)}" aria-label="Quitar del plan">${RI("cerrar")}</button></span>`}<span class="p2-mas-s">Más ${RI("chevron-abajo")}</span></summary>
       <div class="p2-step-b">
-        ${p.areas && p.areas.length ? `<p class="label p2-sub">Lo que atiende</p><p class="p2-corr">${p.areas.map(x => `<span>✓ ${esc(problema(x))}</span>`).join("")}</p>` : ""}
+        ${p.areas && p.areas.length ? `<p class="label p2-sub">Lo que atiende</p><p class="p2-corr">${p.areas.map(x => `<span>${RI("check")} ${esc(problema(x))}</span>`).join("")}</p>` : ""}
         ${c ? `<div class="p3-cajas"><div><small>EFECTIVIDAD</small><b>${esc(EF[c.ef][0])}</b></div><div><small>RESULTADOS</small><b>${esc(c.t || "–")}</b></div><div><small>RECUPERACIÓN</small><b>${esc(c.rec || "Ninguna")}</b></div></div>` : ""}
         ${c && c.como ? `<p class="hint"><b>Cómo funciona.</b> ${esc(c.como)}</p>` : ""}
         ${!p.cat && p.texto && p.texto !== p.fase && !p.proc ? `<p class="hint">${esc(p.texto)}</p>` : ""}
         ${p.proc && p.considerar ? `<p class="hint"><b>Antes de decidir.</b> ${esc(p.considerar)}</p>` : c && c.ojo ? `<p class="hint"><b>Ten en cuenta.</b> ${esc(c.ojo)}</p>` : ""}
-        <div class="p2-step-a">${S.o.tier === "hard" && proc ? `<button type="button" class="btn btn-primary p2-btn-s" data-ir="simular" data-sim="${esc(c && c.sim ? c.sim : p.titulo)}">◐ Verlo en mi cara</button>` : ""}<button type="button" class="btn btn-ghost p2-btn-s" data-preguntar="Cuéntame más sobre esta acción de mi plan: ${esc(p.titulo)}">✦ Pregúntale a Resalta GPT</button></div>
+        <div class="p2-step-a">${S.o.tier === "hard" && proc ? `<button type="button" class="btn btn-primary p2-btn-s" data-ir="simular" data-sim="${esc(c && c.sim ? c.sim : p.titulo)}">${RI("simular")} Verlo en mi cara</button>` : ""}<button type="button" class="btn btn-ghost p2-btn-s" data-preguntar="Cuéntame más sobre esta acción de mi plan: ${esc(p.titulo)}">${RI("destello")} Pregúntale a Resalta GPT</button></div>
       </div></details></li>`;
 }
 function arrastre() { $$("#p2Plan .p2-tl").forEach(arrastreEn); }
@@ -946,7 +947,7 @@ document.addEventListener("click", async e => {
   const ir = t.closest("[data-ir]");
   if (ir && t.closest("#p2Res,#p2An,#p2Plan,#p2Modal")) {
     // "Verlo en mi cara" opens the simulator with that treatment already applied
-    if (ir.dataset.sim) { window.rsSimPedido = ir.dataset.sim; import("/assets/js/simular.js?v=65").then(m => m.pedir(ir.dataset.sim)).catch(() => {}); }
+    if (ir.dataset.sim) { window.rsSimPedido = ir.dataset.sim; import("/assets/js/simular.js?v=66").then(m => m.pedir(ir.dataset.sim)).catch(() => {}); }
     S.irA(ir.dataset.ir); return;
   }
 });
@@ -962,10 +963,10 @@ function agregar(nv) {
   const xs = [...ps.filter(p => p.fuera && p.tipo === nivelAg), ...catalogo().filter(c => c.tipo === nivelAg && !en.has(c.id))].sort((a, b) => (b.sube || 0) - (a.sube || 0));
   const cerrado = basico && (nivelAg === "min_inv" || nivelAg === "cirugia");
   const c = $("#p2Modal .p2-modal-c");
-  c.innerHTML = `<div class="p2-h"><div><h3>Agregar acciones</h3><p class="hint">Elige qué sumar a tu plan. El número es lo que te subiría en tu cara.</p></div><button type="button" class="p2-x" data-cerrar-modal aria-label="Cerrar">×</button></div>
+  c.innerHTML = `<div class="p2-h"><div><h3>Agregar acciones</h3><p class="hint">Elige qué sumar a tu plan. El número es lo que te subiría en tu cara.</p></div><button type="button" class="p2-x" data-cerrar-modal aria-label="Cerrar">${RI("cerrar")}</button></div>
     <div class="p2-chips p3-ag-t">${NIVELES.filter(([k]) => enModo({ tipo: k })).map(([k, n]) => `<button type="button" data-nivel-ag="${k}" class="${k === nivelAg ? "on" : ""}">${esc(n)} <small>${cuantos(k)}</small></button>`).join("")}</div>
     <p class="hint p3-ag-d">${esc(NIVELES.find(q => q[0] === nivelAg)[2])}</p>
-    ${cerrado ? ventaInline("hard") : xs.length ? `<div class="p3-ag">${xs.map(p => { const cc = catDe(p); return `<div class="p3-ag-r"><div><b>${esc(p.titulo)}</b><p class="hint">${esc(p.cat ? p.cat.que : p.texto || "")}</p><p class="p3-meta">${cc ? `<span>${COSTO[cc.costo]}</span>` : ""}${cc && cc.t ? `<span>◷ ${esc(cc.t)}</span>` : ""}${cc && cc.ef === "limitada" ? `<span class="p3-ev">Evidencia limitada</span>` : ""}</p></div><span class="p3-ag-g mono ${p.sube > 0.005 ? "verde" : ""}">${p.sube > 0.005 ? "+" + f2(p.sube) : "—"}</span><button type="button" class="btn btn-ghost p2-btn-s" data-sumar="${esc(p.id)}">+ Agregar</button></div>`; }).join("")}</div>` : `<p class="hint">Ya tienes todo lo de este nivel en tu plan.</p>`}`;
+    ${cerrado ? ventaInline("hard") : xs.length ? `<div class="p3-ag">${xs.map(p => { const cc = catDe(p); return `<div class="p3-ag-r"><div><b>${esc(p.titulo)}</b><p class="hint">${esc(p.cat ? p.cat.que : p.texto || "")}</p><p class="p3-meta">${cc ? `<span>${COSTO[cc.costo]}</span>` : ""}${cc && cc.t ? `<span>${RI("reloj")} ${esc(cc.t)}</span>` : ""}${cc && cc.ef === "limitada" ? `<span class="p3-ev">Evidencia limitada</span>` : ""}</p></div><span class="p3-ag-g mono ${p.sube > 0.005 ? "verde" : ""}">${p.sube > 0.005 ? "+" + f2(p.sube) : "—"}</span><button type="button" class="btn btn-ghost p2-btn-s" data-sumar="${esc(p.id)}">+ Agregar</button></div>`; }).join("")}</div>` : `<p class="hint">Ya tienes todo lo de este nivel en tu plan.</p>`}`;
   $("#p2Modal").hidden = false;
 }
 function sumar(id) {
@@ -1154,12 +1155,12 @@ export function tarjetaChat(tipo, id) {
     const m = x.tipo === "medida" && S.b2 ? [...(S.b2.frente || []), ...(S.b2.perfil || [])].find(y => y.id === x.id) : null;
     const html = `<div class="rg-card rg-prob ${s}">${m ? `<canvas class="rg-cv" aria-hidden="true"></canvas>` : `<div class="p2-img rg-cv" data-foto="frente"></div>`}
       <div class="rg-card-t"><span class="p2-sev ${s}">${SEV_T[s].toUpperCase()}</span><b>${esc(problema(x))}</b><small class="mono rojo">${f2(resta)} pts de ${esc(pil)}</small></div>
-      <button type="button" class="p2-link" data-ver="${esc(pk)}|${esc(x.id || x.nombre)}">Ver en mi cara →</button></div>`;
+      <button type="button" class="p2-link" data-ver="${esc(pk)}|${esc(x.id || x.nombre)}">Ver en mi cara ${RI("flecha-der")}</button></div>`;
     return { html, despues: el => { const cv = el.querySelector("canvas.rg-cv"); if (cv && m) requestAnimationFrame(() => dibujarMedida(cv, m.vista, m)); else fotos(); } };
   }
   if (tipo === "paso") {
     const p = pasos().find(y => y.id === id); if (!p) return null;
-    const html = `<div class="rg-card rg-paso"><span class="p2-tipo ${p.tipo}">${TIPO_L[p.tipo]}</span><b>${esc(p.titulo)}</b>${p.sube > 0 ? `<span class="rg-sube mono">↗ +${f2(p.sube)} pts</span>` : ""}
+    const html = `<div class="rg-card rg-paso"><span class="p2-tipo ${p.tipo}">${TIPO_L[p.tipo]}</span><b>${esc(p.titulo)}</b>${p.sube > 0 ? `<span class="rg-sube mono">${RI("sube")} +${f2(p.sube)} pts</span>` : ""}
       <span class="rg-plan">${p.fuera ? `<button type="button" class="p2-link" data-volver="${esc(p.id)}">Agregar a mi plan</button>` : `<em class="p2-enplan">EN TU PLAN</em>`}</span></div>`;
     return { html, despues: () => {} };
   }

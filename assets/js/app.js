@@ -3,6 +3,7 @@
   // logged-in state right away (Supabase keeps the session in localStorage), so the nav buttons
   // don't swap a moment after the page loads; getUser() below confirms it
   try { if (localStorage.getItem("sb-jxluabbugwdonqchbaxm-auth-token")) document.documentElement.classList.add("authed"); } catch (e) {}
+  const RI = (n, c = "") => `<svg class="ri${c ? " " + c : ""}" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#${n}"/></svg>`;
   const C = window.RESALTA || {};
   const configured = !!(C.SUPABASE_URL && C.SUPABASE_ANON_KEY && window.supabase);
   const sb = configured ? window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY) : null;
@@ -907,7 +908,7 @@
       qs.forEach((q, k) => q.classList.toggle("on", k === qi));
       const q = qs[qi]; unaVez("onboarding_pregunta", q.dataset.k);
       cabecera(q.dataset.etapa, "preguntas");
-      $("#o2QSig").innerHTML = qi === qs.length - 1 ? 'Ver mi resultado <span aria-hidden="true">→</span>' : 'Continuar <span aria-hidden="true">→</span>';
+      $("#o2QSig").innerHTML = qi === qs.length - 1 ? 'Ver mi resultado ' + RI("flecha-der") : 'Continuar <span aria-hidden="true">→</span>';
       if (qi === qs.length - 1) chip(true);
       botonQ();
       const inp = q.querySelector("input,textarea,select"); if (inp && matchMedia("(pointer:fine)").matches) setTimeout(() => inp.focus({ preventScroll: true }), 60);
@@ -1612,7 +1613,7 @@
       { const k = ["g", "r"][simDemo.i] || "g"; $("#vpsAntesImg").src = `/assets/img/sim-demo/${k}-antes.jpg`; $("#vpsDespImg").src = `/assets/img/sim-demo/${k}-desp.jpg`; }
       $("#vpsPanel").innerHTML = `<div class="vps-b"><p class="vps-k">Tratamiento</p><h3>${esc(d.n)}</h3><p class="hint">${esc(d.tipo)}</p><div class="vps-movs">${d.mov.map(([n, v]) => `<div class="vps-mov"><span>${esc(n)}</span><b>${esc(v)}</b></div>`).join("")}</div></div>
         <div class="vps-b vps-b2"><p class="label">Armonía</p><p class="vps-sc"><span>${f2(d.arm[0])}</span> → <b>${f2(d.arm[1])}</b><em>${sube(...d.arm)}</em></p><p class="hint">Perfil ${f2(d.per[0])} → ${f2(d.per[1])} <b class="vps-ok">${sube(...d.per)}</b></p></div>
-        <p class="vps-b vps-corto"><span aria-hidden="true">✓</span> <b>${d.med.length} medidas</b> pasan a su rango ideal</p>
+        <p class="vps-b vps-corto">${RI("check")} <b>${d.med.length} medidas</b> pasan a su rango ideal</p>
         <div class="vps-b vps-largo"><p class="label">Medidas que se mueven</p>${d.med.map(([n, a, b]) => `<div class="vps-m"><span>${esc(n)}</span><span class="mono"><s>${esc(a)}</s> → <b>${esc(b)}</b></span><i>Ideal</i></div>`).join("")}</div>`;
     }
     // the Resalta GPT sales page: the first answer uses the person's real weakest front measure (they already see it
@@ -1625,7 +1626,7 @@
     function pintarGpt() {
       const b2 = vpOrder && vpOrder.medidas && vpOrder.medidas.beta2;
       const m = ((b2 && b2.frente) || []).filter(x => x.valor != null && typeof x.puntaje === "number").sort((a, b) => a.puntaje - b.puntaje)[0];
-      const yo = q => `<div class="vpg-yo"><p>${esc(q)}</p></div>`, ia = h => `<div class="vpg-ia"><span class="vpg-logo" aria-hidden="true">✦</span><div>${h}</div></div>`;
+      const yo = q => `<div class="vpg-yo"><p>${esc(q)}</p></div>`, ia = h => `<div class="vpg-ia"><span class="vpg-logo">${RI("destello")}</span><div>${h}</div></div>`;
       const col = p => p < 5 ? "rojo" : p < 7 ? "ambar" : "verde", mujer = b2 && b2.sexo === "mujer";
       const fr = ((b2 && b2.frente) || []).filter(x => typeof x.puntaje === "number"), bien = fr.filter(x => x.puntaje >= 7).length;
       const ej = '<span class="vpg-ej">Ejemplo</span>';
@@ -1765,7 +1766,7 @@
     });
     function vpTab(t) {
       marcaTab(t); quitarCta();
-      if (t === "analisis" && vpOrder && !vpAnMontado) vpAnMontado = import("/assets/js/panel2.js?v=73").then(async m => { await m.montarPrevia({ o: vpOrder, sb, user, fecha: fecha(vpOrder.created_at), box: $("#p2AnVP") }); return m; }).catch(e => { console.warn("previa analisis", e); vpAnMontado = null; });
+      if (t === "analisis" && vpOrder && !vpAnMontado) vpAnMontado = import("/assets/js/panel2.js?v=75").then(async m => { await m.montarPrevia({ o: vpOrder, sb, user, fecha: fecha(vpOrder.created_at), box: $("#p2AnVP") }); return m; }).catch(e => { console.warn("previa analisis", e); vpAnMontado = null; });
       $("#vpRes").hidden = t !== "inicio"; $("#vpAn").hidden = t !== "analisis"; $("#vpPlan").hidden = t !== "plan"; $("#vpSim").hidden = t !== "simular"; $("#vpGpt").hidden = t !== "chat"; if (t === "simular") demoSim(); if (t === "chat") demoGpt(); if (t === "plan") planVP();
       $$("#vp [data-vp-tab]").forEach(b => { if (b.closest(".vp-tabs")) b.classList.toggle("on", b.dataset.vpTab === t); });
       $$("#appTabs [data-t]").forEach(b => b.classList.toggle("on", b.dataset.t === t));
@@ -1776,7 +1777,7 @@
       vpOrder = o; marcaInicio();
       document.documentElement.classList.add("con-reporte", "con-previa");
       $$("#orders .order").forEach(r => r.classList.toggle("actual", r.dataset.order === o.id)); pildoraAnalisis();
-      $$("#appTabs [data-t]").forEach(b => { if (b.dataset.t !== "inicio" && b.dataset.t !== "analisis" && !b.querySelector(".lk")) b.insertAdjacentHTML("beforeend", ' <span class="lk" aria-hidden="true">🔒</span>'); });
+      $$("#appTabs [data-t]").forEach(b => { if (b.dataset.t !== "inicio" && b.dataset.t !== "analisis" && !b.querySelector(".lk")) b.insertAdjacentHTML("beforeend", ' <span class="lk">' + RI("candado") + '</span>'); });
       fijarNivel(o.answers || {}, o.id);
       const b2 = o.medidas.beta2, rs = b2.resumen || {};
       $("#vp").hidden = false; 
@@ -1801,18 +1802,18 @@
       {
         const todas = [...(b2.frente || []), ...(b2.perfil || [])].filter(m => m.valor != null && typeof m.puntaje === "number");
         const buenas = todas.filter(m => m.puntaje >= 7).sort((p, q) => q.puntaje - p.puntaje), malas = todas.filter(m => m.puntaje < 7).sort((p, q) => p.puntaje - q.puntaje);
-        const tabs = `<div class="vt-tabs"><button type="button" class="on">Armonía</button>${["Angularidad", "Dimorfismo", "Rasgos"].map(n => `<button type="button" data-vp-pil="${n.toLowerCase()}">${n} <span class="lk" aria-hidden="true">🔒</span></button>`).join("")}</div>`;
+        const tabs = `<div class="vt-tabs"><button type="button" class="on">Armonía</button>${["Angularidad", "Dimorfismo", "Rasgos"].map(n => `<button type="button" data-vp-pil="${n.toLowerCase()}">${n} <span class="lk">${RI("candado")}</span></button>`).join("")}</div>`;
         const oculto = ["Proporción que se desbloquea", "Ángulo que se desbloquea", "Medida de tu perfil"];
         const fila = (m, i, buena) => {
           const vis = i === 2 && m.vista === "frente", tag = buena ? (m.puntaje >= 9.5 ? ["Ideal", "ok"] : ["Bien", "ok"]) : m.puntaje < 3 ? ["Severo", "sev"] : m.puntaje < 5 ? ["Moderado", "mod"] : ["Leve", "lev"];
-          return `<div class="vt-f${vis ? "" : " vt-lock"}"${vis ? "" : " data-vp-lock"}><span class="vt-tag ${tag[1]}">${tag[0]}</span><b class="${vis ? "" : "borroso"}">${vis ? esc(buena ? m.nombre : (m.defecto || m.nombre)) : oculto[i % 3]}</b>${vis ? "" : '<i class="vt-cand" aria-hidden="true">🔒</i>'}<span class="mono vt-p ${buena ? "ok" : "no"}">${m.puntaje.toFixed(1)}</span></div>`;
+          return `<div class="vt-f${vis ? "" : " vt-lock"}"${vis ? "" : " data-vp-lock"}><span class="vt-tag ${tag[1]}">${tag[0]}</span><b class="${vis ? "" : "borroso"}">${vis ? esc(buena ? m.nombre : (m.defecto || m.nombre)) : oculto[i % 3]}</b>${vis ? "" : `<i class="vt-cand">${RI("candado")}</i>`}<span class="mono vt-p ${buena ? "ok" : "no"}">${m.puntaje.toFixed(1)}</span></div>`;
         };
         // the third row shows a real front measure; the first two stay locked
         const tres = xs => { const fr = xs.find((m, i) => i >= 2 && m.vista === "frente"); const top = xs.filter(m => m !== fr).slice(0, 2); return fr ? [...top, fr] : xs.slice(0, 3); };
-        const caja = (t, xs, buena, txt) => xs.length ? `<section class="card vt"><div class="vt-h"><h3>${t}</h3><button type="button" class="btn btn-primary vt-b" data-vp-lock>🔒 ${txt}</button></div>${tabs}<div class="vt-l">${tres(xs).map((m, i) => fila(m, i, buena)).join("")}</div>${xs.length > 3 ? `<button type="button" class="vt-mas ${buena ? "ok" : "no"}" data-vp-lock>Ver ${xs.length - 3} más ⌄</button>` : ""}</section>` : "";
+        const caja = (t, xs, buena, txt) => xs.length ? `<section class="card vt"><div class="vt-h"><h3>${t}</h3><button type="button" class="btn btn-primary vt-b" data-vp-lock>${RI("candado")} ${txt}</button></div>${tabs}<div class="vt-l">${tres(xs).map((m, i) => fila(m, i, buena)).join("")}</div>${xs.length > 3 ? `<button type="button" class="vt-mas ${buena ? "ok" : "no"}" data-vp-lock>Ver ${xs.length - 3} más ${RI("chevron-abajo")}</button>` : ""}</section>` : "";
         const PASOS = [["Básico", "Cambio de arreglo para la forma de tu cara"], ["Sin cirugía", "Tratamiento para la zona que más te resta"], ["Cirugía", "Procedimiento que se suele considerar en tu caso"]];
         const plan = `<section class="card vt"><div class="vt-h"><div><h3>Tu plan</h3><p class="hint">Tus pasos en orden, con lo que te sube cada uno.</p></div></div>
-          <ol class="vt-pasos">${PASOS.map(([n, x], i) => `<li data-vp-lock><span class="vt-i">${i + 1}</span><span class="vt-tag ${i === 2 ? "sev" : "ok"}">${n}</span><b class="borroso">${x}</b><span class="mono borroso vt-p">•••</span></li>`).join("")}</ol><button type="button" class="btn btn-primary vt-fin" data-vp-tab="plan">🔒 Ver tu plan</button></section>`;
+          <ol class="vt-pasos">${PASOS.map(([n, x], i) => `<li data-vp-lock><span class="vt-i">${i + 1}</span><span class="vt-tag ${i === 2 ? "sev" : "ok"}">${n}</span><b class="borroso">${x}</b><span class="mono borroso vt-p">•••</span></li>`).join("")}</ol><button type="button" class="btn btn-primary vt-fin" data-vp-tab="plan">${RI("candado")} Ver tu plan</button></section>`;
         $("#vpTeas").innerHTML = caja("Tus fortalezas", buenas, true, `Ver tus ${buenas.length} fortalezas`) + caja("Lo que puedes mejorar", malas, false, `Ver lo que te resta (${malas.length})`) + plan;
       }
       // the free analysis is the paid Análisis tab (panel2.js) with only the front harmony numbers open
@@ -1986,7 +1987,7 @@
       if (!box.querySelector(".order.actual")) rows[0].classList.add("actual");
       let abiertaL = false; try { abiertaL = localStorage.getItem("rs_lista_abierta") === "1"; } catch (e) {}
       box.classList.toggle("plegada", !abiertaL);
-      tg.hidden = false; tg.textContent = abiertaL ? "Ocultar ⌃" : `Ver todos (${rows.length}) ⌄`;
+      tg.hidden = false; tg.innerHTML = abiertaL ? `Ocultar ${RI("chevron-arriba")}` : `Ver todos (${rows.length}) ${RI("chevron-abajo")}`;
       tg.onclick = () => { try { localStorage.setItem("rs_lista_abierta", abiertaL ? "0" : "1"); } catch (e) {} plegarLista(); };
     }
     async function abrir(o, scroll) {
@@ -2196,7 +2197,7 @@
     };
     const botonSim = (d, sim) => {
       const w = document.createElement("div"); w.className = "chat-sim";
-      w.innerHTML = '<button type="button" class="btn btn-primary">◐ Ver cómo me vería</button><div class="chat-sim-r" hidden></div>';
+      w.innerHTML = '<button type="button" class="btn btn-primary">' + RI("simular") + ' Ver cómo me vería</button><div class="chat-sim-r" hidden></div>';
       const b = w.querySelector("button"), r = w.querySelector(".chat-sim-r");
       b.onclick = async () => {
         b.disabled = true; b.textContent = "Generando, tarda unos 20 segundos…";
@@ -2207,7 +2208,7 @@
           r.hidden = false; r.innerHTML = `<img src="${res.imagen}" alt="Tu foto con el cambio aplicado"><p class="hint">Imagen generada con IA. Se guardó en Simular.</p>`;
           b.hidden = true;
         } catch (e) {
-          b.disabled = false; b.textContent = "◐ Ver cómo me vería";
+          b.disabled = false; b.innerHTML = RI("simular") + " Ver cómo me vería";
           r.hidden = false; r.innerHTML = `<p class="hint">${e.message === "limite" ? "Llegaste al límite de imágenes de hoy." : "No pudimos generar la imagen ahorita."}</p>`;
         }
       };
@@ -2237,7 +2238,7 @@
       pintarTexto(d, txt);
       if (sim) botonSim(d, sim);
       const pie = document.createElement("div"); pie.className = "rg-pie";
-      pie.innerHTML = `<small class="rg-hora">${hora(cuando)}</small><button type="button" data-voto="1" aria-label="Buena respuesta">👍</button><button type="button" data-voto="-1" aria-label="Mala respuesta">👎</button>`;
+      pie.innerHTML = `<small class="rg-hora">${hora(cuando)}</small><button type="button" data-voto="1" aria-label="Buena respuesta">${RI("like")}</button><button type="button" data-voto="-1" aria-label="Mala respuesta">${RI("dislike")}</button>`;
       pie.onclick = e => { const v = e.target.closest("[data-voto]"); if (!v) return; registrar("chat_voto", { paso: "resalta_gpt", score: +v.dataset.voto }); pie.innerHTML = '<span class="hint">Gracias, nos ayuda a mejorarlo.</span>'; };
       d.appendChild(pie);
       if (ultima && sigue.length) {
@@ -2358,7 +2359,7 @@
       box.dataset.ok = "1";
       if (!lista.length) { box.innerHTML = '<p class="hint">Todavía no tienes conversaciones. Empieza una con Nuevo chat.</p>'; return; }
       const f = d => new Date(d).toLocaleDateString("es-MX", { day: "numeric", month: "long" }) + " · " + new Date(d).toLocaleTimeString("es-MX", { hour: "numeric", minute: "2-digit" });
-      box.innerHTML = lista.map(c => { const n = Math.ceil(c.mensajes / 2); return `<div class="rg-conv${c.conv === chatConv ? " on" : ""}"><button type="button" class="rg-conv-b" data-conv="${esc(c.conv)}"><b>${esc(c.titulo || "Conversación")}</b>${c.ultima ? `<span>${esc(limpio(c.ultima).slice(0, 140))}</span>` : ""}<small>${f(c.ultimo)} · ${n} ${n === 1 ? "pregunta" : "preguntas"}</small></button><button type="button" class="rg-conv-x" data-borrar-conv="${esc(c.conv)}" aria-label="Borrar esta conversación" title="Borrar">×</button></div>`; }).join("");
+      box.innerHTML = lista.map(c => { const n = Math.ceil(c.mensajes / 2); return `<div class="rg-conv${c.conv === chatConv ? " on" : ""}"><button type="button" class="rg-conv-b" data-conv="${esc(c.conv)}"><b>${esc(c.titulo || "Conversación")}</b>${c.ultima ? `<span>${esc(limpio(c.ultima).slice(0, 140))}</span>` : ""}<small>${f(c.ultimo)} · ${n} ${n === 1 ? "pregunta" : "preguntas"}</small></button><button type="button" class="rg-conv-x" data-borrar-conv="${esc(c.conv)}" aria-label="Borrar esta conversación" title="Borrar">${RI("cerrar")}</button></div>`; }).join("");
     }
     // The chat is part of the Plan Completo. Esencial orders paid before it moved there keep it.
     const CHAT_DESDE = new Date("2026-11-17T06:00:00Z");
@@ -2787,7 +2788,7 @@
         return;
       }
       if (!sim && actual) {
-        sim = import("/assets/js/simular.js?v=65").then(m => m.iniciar(actual)).then(() => { $("#simWait").hidden = true; $("#simBox").hidden = false; })
+        sim = import("/assets/js/simular.js?v=66").then(m => m.iniciar(actual)).then(() => { $("#simWait").hidden = true; $("#simBox").hidden = false; })
           .catch(e => { sim = null; $("#simWait").hidden = true; msg($("#simMsg"), e && e.message === "sin_foto" ? "No encontramos tu foto de frente para simular." : "No pudimos preparar el simulador. Vuelve a intentarlo en un momento."); });
       }
     }
@@ -2987,7 +2988,7 @@
 
       // Beta 2 panel (Figma 9.1 to 9.6): Resumen, Análisis and Plan are drawn from this same report
       try {
-        const m = await import("/assets/js/panel2.js?v=73"); P2 = m;
+        const m = await import("/assets/js/panel2.js?v=75"); P2 = m;
         await m.montar({ r, o, sb, user, irA, moneda, planNombre: (C.PLAN_NAMES || {})[o.tier] || "", fecha: fecha(o.paid_at || o.created_at), chatIncluido: chatIncluido(o),
           guardarPerfil: async (p, foto) => { const datos = { ...compactarPerfil(p), foto: foto || "perfil_izq" }; await fnCall("generar-reporte", { order_id: o.id, accion: "ajustar", vista: "perfil", datos }); o.medidas.perfil = datos; },
           preguntar: q => { irA("chat"); if (chatIncluido(o)) setTimeout(() => { $("#chatIn").value = q; $("#chatIn").focus(); }, 60); },

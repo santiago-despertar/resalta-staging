@@ -1,0 +1,177 @@
+/* Resalta Glass: the app's surface system (panel, reporte, plan, visor, gracias).
+   Only looks change here: same layout, same flows. Loaded after site.css. */
+
+:root{
+  /* page */
+  --g-page:#E8EDF2;
+  /* glass fills, from most to least opaque */
+  --g-fill-hi:rgba(255,255,255,.80);
+  --g-fill:rgba(255,255,255,.60);
+  --g-fill-lo:rgba(255,255,255,.42);
+  /* recessed wells (segmented controls, tags, tracks) */
+  --g-well:rgba(32,48,66,.055);
+  /* hairlines */
+  --g-edge:rgba(32,48,66,.09);
+  --g-edge-2:rgba(32,48,66,.14);
+  /* the bright top edge every glass surface has */
+  --g-hl:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 .5px rgba(255,255,255,.55);
+  /* depth */
+  --g-sh-1:0 1px 1px rgba(23,35,50,.04),0 3px 10px -4px rgba(23,35,50,.10);
+  --g-sh-2:0 1px 2px rgba(23,35,50,.04),0 10px 28px -14px rgba(23,35,50,.16),0 28px 56px -36px rgba(36,70,110,.20);
+  --g-sh-3:0 2px 4px rgba(23,35,50,.05),0 18px 40px -16px rgba(23,35,50,.24),0 40px 80px -40px rgba(36,70,110,.28);
+  --g-blur:saturate(1.7) blur(20px);
+  /* dark controls */
+  --g-ink:linear-gradient(180deg,#3A4552 0%,#20272F 100%);
+  --g-ink-hl:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.25);
+  /* radii: one scale for the whole app */
+  --r-xs:8px; --r-s:12px; --r-m:16px; --r-l:22px;
+  /* icons */
+  --ico:1.15em;
+}
+
+/* ---------- icons ---------- */
+.ri{display:inline-block;width:var(--ico);height:var(--ico);flex:none;vertical-align:-.2em;overflow:visible}
+.btn .ri{width:18px;height:18px;vertical-align:0}
+.ri-s{--ico:.95em}
+.ri-l{--ico:1.35em}
+
+/* ---------- page ---------- */
+:is(body[data-page=panel],body[data-page=reporte],body[data-page=plan],body[data-page=visor],body[data-page=gracias]){
+  --surface-raised:var(--g-fill);
+  --surface:rgba(255,255,255,.38);
+  --line:var(--g-edge);
+  --mist:var(--g-well);
+  background:var(--g-page);
+  position:relative;
+}
+:is(body[data-page=panel],body[data-page=reporte],body[data-page=plan],body[data-page=visor],body[data-page=gracias])::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(70vw 55vh at 8% -6%,rgba(176,208,244,.55),transparent 62%),
+    radial-gradient(60vw 50vh at 100% 8%,rgba(214,230,250,.70),transparent 60%),
+    radial-gradient(80vw 60vh at 50% 108%,rgba(196,210,226,.60),transparent 62%),
+    linear-gradient(180deg,#EFF3F7 0%,#E6ECF2 100%);
+}
+:is(body[data-page=panel],body[data-page=reporte],body[data-page=plan],body[data-page=visor],body[data-page=gracias]) :is(.site-footer,footer){background:transparent}
+
+/* ---------- surfaces ---------- */
+:is(body[data-page=panel],body[data-page=reporte],body[data-page=plan],body[data-page=visor],body[data-page=gracias]) :is(.card,.p5-c,.sm-sec,.rg-card){
+  background:var(--g-fill);
+  border:1px solid var(--g-edge);
+  border-radius:var(--r-l);
+  box-shadow:var(--g-hl),var(--g-sh-2);
+  -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);
+}
+/* cards that are buttons lift a little on hover */
+body[data-page=panel] :is(button.card,.p2-pil,.p5-c,.p3-top-c,.p3-look-c){transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+@media (hover:hover){
+  body[data-page=panel] :is(button.card,.p2-pil,.p3-top-c,.p3-look-c):hover{transform:translateY(-2px);border-color:var(--g-edge-2);box-shadow:var(--g-hl),var(--g-sh-3)}
+}
+/* inner surfaces: lighter glass, no blur (they sit on glass already) */
+body[data-page=panel] :is(.p2-list,.p5d-l,.sm-tb,.sm-sc,.sm-x,.sm-t,.p3-top-c,.p3-look-c,.p2-tj,.p2-vchip,.p2-mini,.p2-paso){
+  background:var(--g-fill-lo);border-color:var(--g-edge);box-shadow:var(--g-hl)
+}
+body[data-page=panel] :is(.p2-list,.p5d-l){border-radius:var(--r-m)}
+body[data-page=panel] .p2-row{background:transparent;border-bottom-color:var(--g-edge)}
+body[data-page=panel] .p2-row[open]{background:rgba(255,255,255,.45)}
+body[data-page=panel] .p2-row summary:hover{background:rgba(255,255,255,.4)}
+body[data-page=panel] .p2-foto{border:0;border-radius:var(--r-m);box-shadow:0 0 0 1px var(--g-edge),var(--g-sh-1)}
+
+/* ---------- controls ---------- */
+/* dark chips and primary buttons: inked glass */
+:is(body[data-page=panel],body[data-page=reporte],body[data-page=plan],body[data-page=gracias]) .btn-primary,
+body[data-page=panel] :is(.p2-chips button.on,.p5-chips button.on){
+  background:var(--g-ink);color:#fff;border-color:transparent;box-shadow:var(--g-ink-hl),0 4px 12px -6px rgba(20,28,36,.55)
+}
+:is(body[data-page=panel],body[data-page=reporte],body[data-page=plan],body[data-page=gracias]) .btn-primary:hover{background:linear-gradient(180deg,#44505E 0%,#262E37 100%)}
+:is(body[data-page=panel],body[data-page=reporte],body[data-page=plan],body[data-page=gracias]) .btn-ghost{
+  background:var(--g-fill-hi);border-color:var(--g-edge-2);box-shadow:var(--g-hl),var(--g-sh-1)
+}
+body[data-page=panel] .p2-chips button:not(.on):hover{background:var(--g-well);color:var(--ink)}
+/* segmented controls: a recessed well with a raised glass thumb */
+body[data-page=panel] :is(.p2-seg,.p2-modo,.sm-modo){background:var(--g-well);box-shadow:inset 0 1px 2px rgba(23,35,50,.07)}
+body[data-page=panel] :is(.p2-seg>button.on,.p2-seg-a.on,.p2-modo button.on){
+  background:var(--g-fill-hi);color:var(--ink);box-shadow:var(--g-hl),0 1px 2px rgba(23,35,50,.08),0 3px 10px -3px rgba(23,35,50,.14)
+}
+/* tags and small pills */
+body[data-page=panel] :is(.p2-tag,.p2-plan,.p2-imp){background:rgba(255,255,255,.62);border:1px solid var(--g-edge);color:var(--ink-muted)}
+body[data-page=panel] :is(.p5-chip,.p3-ver,.sm-a,.sim-pre,.sm-ico){background:var(--g-fill-hi);border-color:var(--g-edge-2);box-shadow:var(--g-hl)}
+body[data-page=panel] .p2-mas{background:var(--g-well);border-radius:var(--r-s)}
+body[data-page=panel] .p2-mas:hover{background:rgba(32,48,66,.08)}
+body[data-page=panel] .sm-busca{background:var(--g-fill-hi);border-color:var(--g-edge-2)}
+body[data-page=panel] .p3-box{background:var(--g-fill-hi);border-color:var(--g-edge-2)}
+/* numbered steps */
+body[data-page=panel] .p2-n{background:var(--g-ink);box-shadow:var(--g-ink-hl)}
+
+/* ---------- app chrome ---------- */
+@media (max-width:900px){
+  body[data-page=panel] .dash-nav{
+    background:rgba(236,241,246,.72);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);
+    border-bottom:1px solid var(--g-edge);box-shadow:0 1px 0 rgba(255,255,255,.6) inset
+  }
+  body[data-page=panel] .dash-nav button.active{background:var(--g-fill-hi);box-shadow:var(--g-hl),0 1px 2px rgba(23,35,50,.08),0 3px 10px -4px rgba(23,35,50,.16);color:var(--ink)}
+  body[data-page=panel] .site-header::before{background:linear-gradient(180deg,#EFF3F7,rgba(239,243,247,0))}
+}
+
+/* ---------- chat ---------- */
+body[data-page=panel] .rg .chat-form{background:var(--g-fill-hi);border-color:var(--g-edge-2);box-shadow:var(--g-hl),var(--g-sh-2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
+body[data-page=panel] :is(.rg-pill,.rg .chat-sug button){background:var(--g-fill-hi);border:1px solid var(--g-edge);box-shadow:var(--g-hl)}
+body[data-page=panel] :is(.rg-logo,.rg-enviar){background:var(--g-ink);box-shadow:var(--g-ink-hl)}
+
+/* ---------- motion: respect the system setting ---------- */
+@media (prefers-reduced-motion:reduce){
+  body[data-page=panel] :is(button.card,.p2-pil,.p5-c,.p3-top-c,.p3-look-c){transition:none}
+}
+
+/* ---------- icon placements ---------- */
+/* section titles: one size, one color, optically centered on the text */
+:is(.p2-h,.p5-h) h3{display:flex;align-items:center;gap:10px}
+:is(.p2-ic,.p5-ic){display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;font-size:0;letter-spacing:0;color:var(--slate-deep);
+  background:var(--g-fill-hi);box-shadow:var(--g-hl),0 0 0 1px var(--g-edge),0 2px 6px -2px rgba(23,35,50,.12)}
+:is(.p2-ic,.p5-ic) .ri{width:17px;height:17px}
+/* chevrons and arrows in rows, pills and links */
+.p2-pil-t{align-items:center}
+.p2-pil-t i{display:inline-grid;place-items:center;color:var(--ink-muted)}
+.p2-pil-t i .ri{width:16px;height:16px}
+.p2-chev{display:inline-grid;place-items:center}
+.p2-chev .ri{width:16px;height:16px}
+.p2-mej2-it i{display:inline-grid;place-items:center;font-style:normal}
+.p2-mej2-it i .ri{width:15px;height:15px}
+:is(.p2-mas,.p2-link,.p2-mas-s,.p5-fl,.p2-flecha,.sim-fl) .ri{width:15px;height:15px}
+.p2-mas,.p2-link{display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.p2-link{justify-content:flex-start}
+.p2-flecha,.p5-fl,.sim-fl{display:inline-grid;place-items:center;color:var(--ink-muted)}
+:is(.p5-fl,.p2-flecha) .ri{width:20px;height:20px}
+/* locks */
+.lk{display:inline-grid;place-items:center;vertical-align:-.15em;font-size:inherit!important;opacity:.7}
+.lk .ri{width:.9em;height:.9em}
+.p2-num.xs .ri{width:15px;height:15px;color:var(--ink-muted)}
+/* small labels with an icon in front (TU POTENCIAL, Mañana, Noche, cost lines) */
+:is(small,.label,.p4-rut-t,.p3-mas,.p2-corr span,.p5-pie span,.rg-sube,.p2-aviso) > .ri{width:1.15em;height:1.15em;vertical-align:-.22em;margin-right:2px}
+.p2-aviso{display:flex;align-items:flex-start;gap:8px}
+.p2-aviso>.ri{margin-top:2px;flex:none;color:#8A6420}
+/* dark marks (Resalta GPT logo, send) carry a white icon */
+:is(.rg-logo,.vpg-logo){color:#fff}
+:is(.rg-logo,.vpg-logo) .ri{width:15px;height:15px}
+.rg-logo-xl .ri{width:26px;height:26px}
+/* round icon buttons */
+:is(.sm-ico,.p2-x,.vpm-x,.esc-x){display:inline-grid;place-items:center}
+:is(.sm-ico,.vpm-x) .ri{width:18px;height:18px}
+.p2-x .ri{width:16px;height:16px}
+.rg-pill{display:inline-flex;align-items:center;gap:6px}
+.rg-pill .ri{width:15px;height:15px}
+[data-voto]{display:inline-grid;place-items:center}
+[data-voto] .ri{width:16px;height:16px}
+.sm-a button .ri{width:12px;height:12px}
+.rg-enviar{display:grid;place-items:center;color:#fff}
+.rg-enviar .ri{width:18px;height:18px}
+.rg-marca b{white-space:nowrap}
+@media (max-width:520px){
+  .rg-pill{width:36px;height:36px;padding:0;justify-content:center;border-radius:50%}
+  .rg-pill .ri{width:17px;height:17px}
+  .rg-pill-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  #rgVolver{width:auto;padding:0 14px;border-radius:999px}
+}
+/* plan type switch: labels on one line on phones */
+.p3-modo button{white-space:nowrap}
+@media (max-width:420px){.p3-modo3 button{min-width:0;padding:8px 10px;font-size:13.5px}}

@@ -3,6 +3,7 @@
 // treatments are ready-made combinations of movements whose values are searched for this face.
 import { analizar, medir, resumen } from "/assets/js/medidas.js?v=25";
 import { analizarPerfil, medirPuntos } from "/assets/js/perfil.js?v=30";
+const RI = (n, c = "") => `<svg class="ri${c ? " " + c : ""}" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#${n}"/></svg>`;
 import * as AR from "/assets/js/armonia.js?v=4";
 
 const $ = (s) => document.querySelector(s);
@@ -372,7 +373,7 @@ function numeros() {
   const dG = (dF * (r.frente ? nF : 0) + dP * (r.perfil ? nP : 0)) / (((r.frente ? nF : 0) + (r.perfil ? nP : 0)) || 1);
   const g1 = g0 != null ? cl(g0 + dG) : null;
   const caja = (t, a, z) => a == null ? `<div class="sm-sc"><small>${t}</small><b class="mono">–</b></div>`
-    : `<div class="sm-sc"><small>${t}</small><span class="mono">${a.toFixed(1)}</span><i>→</i><b class="mono">${z.toFixed(1)}</b><em class="sm-d ${Math.abs(z - a) < 0.05 ? "" : z > a ? "sube" : "baja"}">${sg(z - a)}</em></div>`;
+    : `<div class="sm-sc"><small>${t}</small><span class="mono">${a.toFixed(1)}</span><i>${RI("flecha-der")}</i><b class="mono">${z.toFixed(1)}</b><em class="sm-d ${Math.abs(z - a) < 0.05 ? "" : z > a ? "sube" : "baja"}">${sg(z - a)}</em></div>`;
   $("#smScores").innerHTML = caja("Armonía", g0, g1) + caja("Frente", f0, f1) + caja("Perfil", V.perfil ? p0 : null, p1);
   $("#smFrenteN").innerHTML = f1 != null ? `<b class="mono">${f1.toFixed(1)}</b><em class="sm-d ${dF > 0.04 ? "sube" : dF < -0.04 ? "baja" : ""}">${sg(dF)}</em>` : "";
   $("#smPerfilN").innerHTML = p1 != null ? `<b class="mono">${p1.toFixed(1)}</b><em class="sm-d ${dP > 0.04 ? "sube" : dP < -0.04 ? "baja" : ""}">${sg(dP)}</em>` : "";
@@ -452,7 +453,7 @@ function pintarTratamientos() {
       const xs = items.filter(x => x.t[2] === z); if (!xs.length) return "";
       const on = xs.filter(x => activos.has(x.i)).length, mejor = Math.max(...xs.map(x => x.g ?? -1));
       const abre = q || tratAbiertas.has(z);
-      return `<details class="sm-z sm-tz"${abre ? " open" : ""} data-tz="${z}"><summary><b>${esc(n)}</b><small>${xs.length} ${xs.length === 1 ? "tratamiento" : "tratamientos"}</small>${on ? `<span class="sm-z-n">${on}</span>` : ""}${mejor >= 0.05 ? `<em class="sm-tz-g mono">hasta +${mejor.toFixed(1)}</em>` : ""}<i aria-hidden="true">⌄</i></summary><div class="sm-t-l">${xs.map(tarjeta).join("")}</div></details>`;
+      return `<details class="sm-z sm-tz"${abre ? " open" : ""} data-tz="${z}"><summary><b>${esc(n)}</b><small>${xs.length} ${xs.length === 1 ? "tratamiento" : "tratamientos"}</small>${on ? `<span class="sm-z-n">${on}</span>` : ""}${mejor >= 0.05 ? `<em class="sm-tz-g mono">hasta +${mejor.toFixed(1)}</em>` : ""}<i>${RI("chevron-abajo")}</i></summary><div class="sm-t-l">${xs.map(tarjeta).join("")}</div></details>`;
     }).join("") || '<p class="hint">No encontramos ese tratamiento.</p>';
   }
 }
@@ -521,7 +522,7 @@ function pintarZonas() {
   box.innerHTML = ZONAS.map(([z, n]) => {
     const ms = MOV.filter(m => m.z === z && disp(m)); if (!ms.length) return "";
     const n1 = ms.filter(m => mov[m.id]).length;
-    return `<details class="sm-z"${abierta === z ? " open" : ""} data-z="${z}"><summary><b>${esc(n)}</b>${n1 ? `<span class="sm-z-n">${n1}</span>` : ""}<i aria-hidden="true">⌄</i></summary><div class="sm-z-b">${ms.map(control).join("")}</div></details>`;
+    return `<details class="sm-z"${abierta === z ? " open" : ""} data-z="${z}"><summary><b>${esc(n)}</b>${n1 ? `<span class="sm-z-n">${n1}</span>` : ""}<i>${RI("chevron-abajo")}</i></summary><div class="sm-z-b">${ms.map(control).join("")}</div></details>`;
   }).join("");
   pintarTratCtl(); pintarMovil();
 }
@@ -549,8 +550,8 @@ function pintarActivos() {
   const xs = MOV.filter(m => mov[m.id]);
   const ex = EXTRAS.filter(e => extras.has(e.id));
   box.hidden = !xs.length && !ex.length;
-  box.innerHTML = xs.map(m => `<span class="sm-a"><b>${esc(m.n)}</b><small>${esc((ZONAS.find(z => z[0] === m.z) || [, ""])[1])}</small><span class="sm-paso"><button type="button" data-paso="${m.id}" data-d="-0.5" aria-label="Menos ${esc(m.n)}">−</button><em class="mono">${mmTxt(m, mov[m.id])}</em><button type="button" data-paso="${m.id}" data-d="0.5" aria-label="Más ${esc(m.n)}">+</button></span><button type="button" data-cero="${m.id}" aria-label="Quitar ${esc(m.n)}">×</button></span>`).join("")
-    + ex.map(e => `<span class="sm-a"><b>${esc(e.n)}</b><button type="button" data-x="${e.id}" aria-label="Quitar ${esc(e.n)}">×</button></span>`).join("");
+  box.innerHTML = xs.map(m => `<span class="sm-a"><b>${esc(m.n)}</b><small>${esc((ZONAS.find(z => z[0] === m.z) || [, ""])[1])}</small><span class="sm-paso"><button type="button" data-paso="${m.id}" data-d="-0.5" aria-label="Menos ${esc(m.n)}">−</button><em class="mono">${mmTxt(m, mov[m.id])}</em><button type="button" data-paso="${m.id}" data-d="0.5" aria-label="Más ${esc(m.n)}">+</button></span><button type="button" data-cero="${m.id}" aria-label="Quitar ${esc(m.n)}">${RI("cerrar")}</button></span>`).join("")
+    + ex.map(e => `<span class="sm-a"><b>${esc(e.n)}</b><button type="button" data-x="${e.id}" aria-label="Quitar ${esc(e.n)}">${RI("cerrar")}</button></span>`).join("");
 }
 
 // ---------- on a phone: the zones as a sideways row of cards; a card opens that zone in the same place, under the photos
@@ -559,7 +560,7 @@ function pintarMovil() {
   const box = $("#smMovil"); if (!box) return;
   const disp = m => (m.f && V.frente) || (m.p && V.perfil);
   const llave = (V.frente ? 1 : 0) + "" + (V.perfil ? 1 : 0), gan = i => (optimos[i + "|" + llave] || {}).gana;
-  const cabeza = n => `<button type="button" class="sm-m-back" data-zm="">← Todas las zonas</button><h4 class="sm-m-t">${esc(n)}</h4>`;
+  const cabeza = n => `<button type="button" class="sm-m-back" data-zm="">${RI("flecha-izq")} Todas las zonas</button><h4 class="sm-m-t">${esc(n)}</h4>`;
   if (!zonaM) {
     const cards = ZONAS.map(([z, n]) => {
       const ts = TRAT.map((t, i) => [t, i]).filter(([t]) => t[2] === z), ms = MOV.filter(m => m.z === z && disp(m));
