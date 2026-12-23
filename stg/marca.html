@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es-MX">
+<head><!--staging--><script src="/stg/staging.js"></script><meta name="robots" content="noindex,nofollow"><!--/staging-->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guía de marca · Resalta</title>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=1798060000">
+<link rel="stylesheet" href="/assets/css/glass.css?v=9">
+<style>
+.mk{max-width:1080px;margin:0 auto;padding:56px 24px 96px}
+.mk h1{font-size:clamp(40px,6vw,64px)}
+.mk h2{font-size:28px;margin:0 0 6px}
+.mk-sec{margin-top:28px;padding:28px}
+.mk-sec>p.hint{margin-bottom:22px;max-width:640px}
+.mk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.mk-sw{display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:16px;background:var(--g-fill-lo);border:1px solid var(--g-edge);box-shadow:var(--g-hl)}
+.mk-sw i{height:72px;border-radius:12px;margin-bottom:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.mk-sw b{font-weight:500} .mk-sw code{font:12px var(--font-mono);color:var(--ink-muted)} .mk-sw small{font-size:12.5px;color:var(--ink-muted);margin-top:4px}
+.mk-ics{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.mk-ic{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px 12px;border-radius:16px;background:var(--g-fill-lo);border:1px solid var(--g-edge);box-shadow:var(--g-hl)}
+.mk-ic span{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--g-fill-hi);box-shadow:var(--g-hl),0 0 0 1px var(--g-edge),0 3px 8px -3px rgba(23,35,50,.14);color:var(--ink)}
+.mk-ic .ri{width:22px;height:22px} .mk-ic figcaption{font:11.5px var(--font-mono);color:var(--ink-muted)}
+.mk-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mk-tipo>div{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid var(--g-edge)}
+.mk-tipo>div:first-child{border-top:0} .mk-tipo code{font:12px var(--font-mono);color:var(--ink-muted)}
+.mk-surf{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;padding:28px;border-radius:24px;background:linear-gradient(135deg,#C9DDF3,#E9EEF3 45%,#D3DEEA)}
+.mk-surf div{height:120px;padding:16px;border-radius:22px;border:1px solid var(--g-edge)}
+.mk-surf div b{display:block;font-weight:500} .mk-surf div code{font:12px var(--font-mono);color:var(--ink-muted)}
+.mk-reglas{margin:0;padding-left:18px;display:grid;gap:8px;color:var(--ink-muted)} .mk-reglas b{color:var(--ink);font-weight:500}
+@media (max-width:640px){.mk-sec{padding:20px}.mk-tipo>div{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body data-page="gracias">
+<main class="mk">
+  <p class="label">Resalta · Sistema de diseño</p>
+  <h1>Guía de marca</h1>
+  <p class="lead" style="margin-top:14px;max-width:620px">Cómo se ve Resalta: colores, vidrio, tipografía, íconos y componentes. Todo lo que ves aquí sale de los mismos estilos que usa el sitio, así que esta página siempre está al día.</p>
+
+  <section class="card mk-sec"><h2>Principios</h2><p class="hint">Lo que decide cada detalle.</p>
+    <ul class="mk-reglas">
+      <li><b>Calma y precisión.</b> Mucho aire, pocos colores, números grandes y claros.</li>
+      <li><b>Vidrio con luz.</b> Superficies translúcidas sobre un fondo azul suave, con un borde de luz arriba y sombras en capas.</li>
+      <li><b>Un solo sistema.</b> Mismos radios, mismos íconos y mismos controles en todas las pantallas.</li>
+      <li><b>La foto es la protagonista.</b> El vidrio enmarca la cara; nunca compite con ella.</li>
+    </ul>
+  </section>
+
+  <section class="card mk-sec"><h2>Color</h2><p class="hint">La paleta base. Verde, ámbar y rojo solo para calificaciones.</p><div class="mk-grid"><div class="mk-sw"><i style="background:#F3F1EC"></i><b>Superficie</b><code>--surface</code><code>#F3F1EC</code><small>Fondo del sitio público</small></div><div class="mk-sw"><i style="background:#16191D"></i><b>Tinta</b><code>--ink</code><code>#16191D</code><small>Texto principal</small></div><div class="mk-sw"><i style="background:#5B6470"></i><b>Tinta suave</b><code>--ink-muted</code><code>#5B6470</code><small>Texto secundario y etiquetas</small></div><div class="mk-sw"><i style="background:#6E7E8E"></i><b>Pizarra</b><code>--slate</code><code>#6E7E8E</code><small>Acentos y fotos</small></div><div class="mk-sw"><i style="background:#4A5866"></i><b>Pizarra profunda</b><code>--slate-deep</code><code>#4A5866</code><small>Botones y controles oscuros</small></div><div class="mk-sw"><i style="background:#4F82BC"></i><b>Azul profundo</b><code>--azul-deep</code><code>#4F82BC</code><small>Enlaces, foco y números del plan</small></div><div class="mk-sw"><i style="background:#CFE4FF"></i><b>Azul claro</b><code>--sand</code><code>#CFE4FF</code><small>Brillos y trazos sobre fotos</small></div><div class="mk-sw"><i style="background:#E3E7EA"></i><b>Niebla</b><code>--mist</code><code>#E3E7EA</code><small>Pozos y fondos de etiquetas</small></div>
+    <div class="mk-sw"><i style="background:linear-gradient(90deg,#3E7C5A,#3E7C5A 33%,#B4735F 33% 66%,#B04A4A 66%)"></i><b>Calificación</b><code>verde · ámbar · rojo</code><small>Bueno, medio y bajo. Nunca para decorar.</small></div></div>
+  </section>
+
+  <section class="card mk-sec"><h2>Vidrio</h2><p class="hint">Tres niveles de opacidad. Entre más importante la superficie, más opaca.</p>
+    <div class="mk-surf">
+      <div style="background:var(--g-fill-hi);box-shadow:var(--g-hl),var(--g-sh-2)"><b>Alto</b><code>--g-fill-hi · 80%</code><p class="hint" style="margin-top:8px">Menús, controles activos, campos.</p></div>
+      <div style="background:var(--g-fill);box-shadow:var(--g-hl),var(--g-sh-2);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)"><b>Medio</b><code>--g-fill · 60%</code><p class="hint" style="margin-top:8px">Tarjetas principales.</p></div>
+      <div style="background:var(--g-fill-lo);box-shadow:var(--g-hl)"><b>Bajo</b><code>--g-fill-lo · 42%</code><p class="hint" style="margin-top:8px">Listas y bloques dentro de una tarjeta.</p></div>
+    </div>
+    <div class="mk-tipo" style="margin-top:20px">
+      <div><code>--r-xs 8 · --r-s 12</code><span>Etiquetas, botones pequeños, campos.</span></div>
+      <div><code>--r-m 16</code><span>Listas y fotos dentro de una tarjeta.</span></div>
+      <div><code>--r-l 22</code><span>Tarjetas principales. Las píldoras siempre van redondas.</span></div>
+      <div><code>--g-sh-1 · 2 · 3</code><span>Sombras: bloques internos, tarjetas, menús y ventanas.</span></div>
+    </div>
+  </section>
+
+  <section class="card mk-sec"><h2>Tipografía</h2><p class="hint">Inter para todo, JetBrains Mono solo para medidas y valores.</p>
+    <div class="mk-tipo">
+      <div><code>Display · 300</code><span style="font:300 44px/1.1 var(--font-display);letter-spacing:-.02em">Hola, Diego</span></div>
+      <div><code>Número · 300</code><span class="p2-num verde" style="font-size:44px">8.8<small>/10</small></span></div>
+      <div><code>Título · 400 · 22</code><span style="font-size:22px">Tus medidas de frente</span></div>
+      <div><code>Texto · 400 · 16</code><span>Qué tan bien encajan tus proporciones entre sí.</span></div>
+      <div><code>Etiqueta · 500 · 13</code><span class="label">Plan completo</span></div>
+      <div><code>Mono · 400 · 14</code><span class="mono">148.5° · 1.34 · −1.5 mm</span></div>
+    </div>
+  </section>
+
+  <section class="card mk-sec"><h2>Íconos</h2><p class="hint">Retícula de 24 px, línea de 1.6, puntas redondas. Siempre en el color del texto. Se usan con <code class="mono" style="font-size:12px">&lt;svg class="ri"&gt;&lt;use href="/assets/img/iconos.svg#nombre"/&gt;&lt;/svg&gt;</code>. Nada de emojis en la interfaz.</p>
+    <div class="mk-ics"><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#flecha-der"/></svg></span><figcaption>flecha-der</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#flecha-izq"/></svg></span><figcaption>flecha-izq</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#flecha-arriba"/></svg></span><figcaption>flecha-arriba</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#flecha-abajo"/></svg></span><figcaption>flecha-abajo</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#sube"/></svg></span><figcaption>sube</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#abre"/></svg></span><figcaption>abre</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#chevron-abajo"/></svg></span><figcaption>chevron-abajo</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#chevron-arriba"/></svg></span><figcaption>chevron-arriba</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#chevron-der"/></svg></span><figcaption>chevron-der</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#chevron-izq"/></svg></span><figcaption>chevron-izq</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#check"/></svg></span><figcaption>check</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#cerrar"/></svg></span><figcaption>cerrar</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#mas"/></svg></span><figcaption>mas</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#candado"/></svg></span><figcaption>candado</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#destello"/></svg></span><figcaption>destello</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#rayo"/></svg></span><figcaption>rayo</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#tienda"/></svg></span><figcaption>tienda</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#escudo"/></svg></span><figcaption>escudo</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#aviso"/></svg></span><figcaption>aviso</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#info"/></svg></span><figcaption>info</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#ajustes"/></svg></span><figcaption>ajustes</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#puntos"/></svg></span><figcaption>puntos</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#reloj"/></svg></span><figcaption>reloj</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#historial"/></svg></span><figcaption>historial</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#editar"/></svg></span><figcaption>editar</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#reiniciar"/></svg></span><figcaption>reiniciar</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#descargar"/></svg></span><figcaption>descargar</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#subir"/></svg></span><figcaption>subir</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#camara"/></svg></span><figcaption>camara</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#usuario"/></svg></span><figcaption>usuario</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#salir"/></svg></span><figcaption>salir</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#cara"/></svg></span><figcaption>cara</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#perfil"/></svg></span><figcaption>perfil</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#barras"/></svg></span><figcaption>barras</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#campana"/></svg></span><figcaption>campana</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#capas"/></svg></span><figcaption>capas</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#sol"/></svg></span><figcaption>sol</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#luna"/></svg></span><figcaption>luna</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#estrella"/></svg></span><figcaption>estrella</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#like"/></svg></span><figcaption>like</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#dislike"/></svg></span><figcaption>dislike</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#simular"/></svg></span><figcaption>simular</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#lista"/></svg></span><figcaption>lista</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#calendario"/></svg></span><figcaption>calendario</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#chat"/></svg></span><figcaption>chat</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#regla"/></svg></span><figcaption>regla</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#basura"/></svg></span><figcaption>basura</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#tarjeta"/></svg></span><figcaption>tarjeta</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#enviar"/></svg></span><figcaption>enviar</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#ojo"/></svg></span><figcaption>ojo</figcaption></figure><figure class="mk-ic"><span><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#ubicacion"/></svg></span><figcaption>ubicacion</figcaption></figure></div>
+  </section>
+
+  <section class="card mk-sec"><h2>Componentes</h2><p class="hint">Los mismos en todo el sitio.</p>
+    <div class="mk-row"><button class="btn btn-primary" type="button">Ir a mi plan <svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#flecha-der"/></svg></button><button class="btn btn-ghost" type="button"><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#descargar"/></svg> Descargar PDF</button><button class="btn btn-primary" type="button" disabled>Desactivado</button></div>
+    <div class="mk-row" style="margin-top:18px"><div class="p2-chips"><button class="on" type="button">General</button><button type="button">Armonía</button><button type="button">Angularidad</button></div></div>
+    <div class="mk-row" style="margin-top:18px"><div class="p3-modo"><button class="on" type="button">Solo hábitos</button><button type="button">+ Agujas</button><button type="button">+ Cirugía</button></div></div>
+    <div class="mk-row" style="margin-top:18px"><span class="p2-tag">Top 9% · 1 de 11</span><span class="p2-sev" style="background:#EAF4EE;color:#2E6B4A">IDEAL</span><span class="p2-sev" style="background:#FBEDE7;color:#A85B3F">MODERADO</span><span class="p2-delta">+1.2</span></div>
+    <div class="mk-row" style="margin-top:18px;max-width:420px"><input type="text" placeholder="Busca un tratamiento" style="width:100%;height:44px;padding:0 14px;font:inherit"></div>
+  </section>
+</main>
+</body>
+</html>

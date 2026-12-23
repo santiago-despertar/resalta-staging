@@ -79,12 +79,12 @@ body[data-page=panel] .p2-foto{border:0;border-radius:var(--r-m);box-shadow:0 0 
 
 /* ---------- controls ---------- */
 /* dark chips and primary buttons: inked glass */
-:is(body[data-page=panel],body[data-page=reporte],body[data-page=plan],body[data-page=gracias]) .btn-primary,
+:is(body[data-page=panel],body[data-page=reporte],body[data-page=plan],body[data-page=gracias]) .btn-primary:not(.site-header .btn-primary),
 body[data-page=panel] :is(.p2-chips button.on,.p5-chips button.on){
   background:var(--g-ink);color:#fff;border-color:transparent;box-shadow:var(--g-ink-hl),0 4px 12px -6px rgba(20,28,36,.55)
 }
 :is(body[data-page=panel],body[data-page=reporte],body[data-page=plan],body[data-page=gracias]) .btn-primary:hover{background:linear-gradient(180deg,#44505E 0%,#262E37 100%)}
-:is(body[data-page=panel],body[data-page=reporte],body[data-page=plan],body[data-page=gracias]) .btn-ghost{
+:is(body[data-page=panel],body[data-page=reporte],body[data-page=plan],body[data-page=gracias]) .btn-ghost:not(.site-header .btn-ghost){
   background:var(--g-fill-hi);border-color:var(--g-edge-2);box-shadow:var(--g-hl),var(--g-sh-1)
 }
 body[data-page=panel] .p2-chips button:not(.on):hover{background:var(--g-well);color:var(--ink)}
@@ -175,3 +175,50 @@ body[data-page=panel] :is(.rg-logo,.rg-enviar){background:var(--g-ink);box-shado
 /* plan type switch: labels on one line on phones */
 .p3-modo button{white-space:nowrap}
 @media (max-width:420px){.p3-modo3 button{min-width:0;padding:8px 10px;font-size:13.5px}}
+
+/* ---------- tablets: photo and its measurements side by side, as on desktop ---------- */
+@media (min-width:640px) and (max-width:900px){
+  .p2-an{grid-template-columns:minmax(0,248px) minmax(0,1fr)}
+  .p2-an-foto{position:sticky;top:132px;max-width:none}
+  .p2-an-foto .p2-img{aspect-ratio:5/8}
+  .p2-med summary{grid-template-columns:minmax(0,1.3fr) minmax(64px,.8fr) 44px 12px;gap:10px}
+  .p2-gen{grid-template-columns:minmax(0,232px) minmax(0,1fr)}
+}
+
+/* ---------- simulator zone cards (phones and tablets): title on top, details at the bottom, first card keeps the page margin ---------- */
+@media (max-width:900px){
+  body[data-page=panel] .sm-zcs{scroll-padding-inline:24px}
+  body[data-page=panel] .sm-zc{justify-content:flex-start;background:var(--g-fill);border-color:var(--g-edge);box-shadow:var(--g-hl),var(--g-sh-1)}
+  body[data-page=panel] .sm-zc small{margin-top:auto}
+  body[data-page=panel] .sm-zc.on{border-color:var(--slate-deep);box-shadow:var(--g-hl),0 0 0 1px var(--slate-deep),var(--g-sh-1)}
+}
+
+/* ---------- menus ---------- */
+body[data-page=panel] .app-m{background:rgba(255,255,255,.82);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);border-radius:18px;box-shadow:var(--g-hl),var(--g-sh-3);padding:6px}
+body[data-page=panel] .app-m :is(button,a){border-radius:12px}
+body[data-page=panel] .app-m :is(button,a):hover,body[data-page=panel] .app-m button.on{background:rgba(32,48,66,.06)}
+body[data-page=panel] .app-yo-m :is(button,a) .ri{width:18px;height:18px;color:var(--ink-muted)}
+body[data-page=panel] .app-yo-m [data-yo=salir]{margin-top:4px;border-top:1px solid var(--g-edge);border-radius:0 0 12px 12px}
+body[data-page=panel] .app-m-nuevo .ri{width:16px;height:16px}
+/* modals */
+body[data-page=panel] .p2-modal{background:rgba(22,30,40,.34);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+body[data-page=panel] .p2-modal-c{background:rgba(250,251,253,.9);border-radius:24px;box-shadow:var(--g-hl),var(--g-sh-3)}
+
+/* ---------- fields ---------- */
+:is(body[data-page=panel],body[data-page=plan],body[data-page=reporte],body[data-page=gracias]) :is(input[type=text],input[type=email],input[type=password],input[type=number],input[type=search],select,textarea):not(.chat-form textarea){
+  background:rgba(255,255,255,.72);border:1px solid var(--g-edge-2);border-radius:var(--r-s);box-shadow:inset 0 1px 2px rgba(23,35,50,.05);transition:border-color .15s,box-shadow .15s,background .15s
+}
+:is(body[data-page=panel],body[data-page=plan],body[data-page=reporte],body[data-page=gracias]) :is(input,select,textarea):not(.chat-form textarea):focus{
+  outline:0;background:#fff;border-color:var(--azul-deep);box-shadow:0 0 0 4px rgba(79,130,188,.16)
+}
+
+/* ---------- modals: close button always top right, chips scroll inside the margins ---------- */
+.p2-modal-c>.p2-h{flex-wrap:nowrap;align-items:flex-start}
+.p2-modal-c>.p2-h .p2-x{flex:none;margin-top:2px}
+.p2-x{width:34px;height:34px;border-radius:50%;background:var(--g-fill-hi);border:1px solid var(--g-edge);box-shadow:var(--g-hl);color:var(--ink-muted);cursor:pointer}
+.p2-x:hover{color:var(--ink);background:#fff}
+.p3-ag-t{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-4px;padding:2px 4px}
+.p3-ag-t::-webkit-scrollbar{display:none}
+.p3-ag-t button{flex:none;white-space:nowrap}
+.p2-btn-s .ri{width:15px;height:15px}
+@media (max-width:640px){.p3-ag-t{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}}
