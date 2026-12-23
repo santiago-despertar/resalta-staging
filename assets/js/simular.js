@@ -3,7 +3,7 @@
 // treatments are ready-made combinations of movements whose values are searched for this face.
 import { analizar, medir, resumen } from "/assets/js/medidas.js?v=25";
 import { analizarPerfil, medirPuntos } from "/assets/js/perfil.js?v=30";
-const RI = (n, c = "") => `<svg class="ri${c ? " " + c : ""}" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#${n}"/></svg>`;
+const RI = (n, c = "") => `<svg class="ri${c ? " " + c : ""}" aria-hidden="true"><use href="/assets/img/iconos.svg?v=3#${n}"/></svg>`;
 import * as AR from "/assets/js/armonia.js?v=4";
 
 const $ = (s) => document.querySelector(s);

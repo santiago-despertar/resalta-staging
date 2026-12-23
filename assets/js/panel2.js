@@ -3,7 +3,7 @@
 // (pillars, items, plan, procedures) plus the harmony pillar measured with Matías's 66 measurements.
 
 import { NIVELES, EF, COSTO, CATALOGO, corteDe, barbaDe, cejasDe, lentesDe, evita, dibujoCorte, dibujoBarba, dibujoCejas, dibujoLentes, nombreDe, peinarDe, fotoDe, PRECIO } from "/assets/js/estilo.js?v=8";
-const RI = (n, c = "") => `<svg class="ri${c ? " " + c : ""}" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#${n}"/></svg>`;
+const RI = (n, c = "") => `<svg class="ri${c ? " " + c : ""}" aria-hidden="true"><use href="/assets/img/iconos.svg?v=3#${n}"/></svg>`;
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const f1 = v => (typeof v === "number" && isFinite(v) ? v.toFixed(1) : "–");
 const f2 = v => (typeof v === "number" && isFinite(v) ? v.toFixed(2) : "–");
@@ -292,8 +292,8 @@ function mejorar() {
             <p class="label p2-mej2-h">${x.tipo === "medida" ? "Medidas afectadas" : "Rasgo"} <i>${g.length}</i></p>
             ${g.map(y => `<button type="button" class="p2-mej2-it" data-ver="${esc(y.pilar)}|${esc(y.id || y.nombre)}"><span>${esc(y.nombre)}</span><b class="${color(y.puntaje)}">${f1(y.puntaje)}</b><i>${RI("chevron-der")}</i></button>`).join("")}
             <p class="label p2-mej2-h">Acciones en tu plan <i>${ps.length}</i></p>
-            ${ps.length ? ps.map(p => `<div class="p2-mej2-acc"><span>${esc(p.titulo)}</span><span class="p2-mej2-tags"><em class="p2-enplan">EN TU PLAN</em><span class="p2-tipo ${p.tipo}">${TIPO_L[p.tipo]}</span></span></div>`).join("") + (S.o.tier === "hard" ? `<button type="button" class="p2-link" data-ir="simular">Simularlo en mi cara →</button>` : "")
-              : `<p class="hint">Todavía no hay un paso de tu plan para esto.</p><button type="button" class="p2-link" data-preguntar="¿Qué puedo hacer con ${esc(nombre.toLowerCase())}?">Pregúntale a Resalta GPT →</button>`}
+            ${ps.length ? ps.map(p => `<div class="p2-mej2-acc"><span>${esc(p.titulo)}</span><span class="p2-mej2-tags"><em class="p2-enplan">EN TU PLAN</em><span class="p2-tipo ${p.tipo}">${TIPO_L[p.tipo]}</span></span></div>`).join("") + (S.o.tier === "hard" ? `<button type="button" class="p2-link" data-ir="simular">Simularlo en mi cara ${RI("flecha-der")}</button>` : "")
+              : `<p class="hint">Todavía no hay un paso de tu plan para esto.</p><button type="button" class="p2-link" data-preguntar="¿Qué puedo hacer con ${esc(nombre.toLowerCase())}?">${RI("destello")} Pregúntale a Resalta GPT ${RI("flecha-der")}</button>`}
           </div>
         </div></details>`;
     }).join("") : `<p class="hint p2-vacio">Todo este pilar está en buen rango.</p>`}</div>
@@ -544,7 +544,7 @@ function pintarAnalisis() {
     const ver = S.abiertos.an ? ok : ok.slice(0, 11);
     const falta = S.b2 && vista === "perfil" && !tienePerfil();
     if (falta) sub = "";
-    lista = falta ? faltaPerfil() : S.b2 ? ver.map(m => filaMedida(m)).join("") + (ok.length > 11 ? `<button type="button" class="p2-mas-l" data-mas="an">${S.abiertos.an ? `Ver menos ${RI("chevron-arriba")}` : `Ver las ${ok.length} medidas de ${vista} ↓`}</button>` : "")
+    lista = falta ? faltaPerfil() : S.b2 ? ver.map(m => filaMedida(m)).join("") + (ok.length > 11 ? `<button type="button" class="p2-mas-l" data-mas="an">${S.abiertos.an ? `Ver menos ${RI("chevron-arriba")}` : `Ver las ${ok.length} medidas de ${vista} ${RI("chevron-abajo")}`}</button>` : "")
       + (no.length && S.abiertos.an ? `<p class="label p2-sub">No se pudieron medir en tu foto</p><p class="hint">${no.map(m => esc(m.nombre)).join(" · ")}</p>` : "")
       : `<div class="p2-espera"><div class="rep-spin" aria-hidden="true"></div><p class="hint">Estamos midiendo las proporciones de tu cara con el sistema nuevo. Tarda unos segundos.</p></div>`;
   } else {
@@ -562,12 +562,12 @@ function pintarAnalisis() {
       <figure class="p2-an-foto">${sinCv ? `<div class="p2-img" data-foto="${deFoto}"></div>` : S.b2 && S.b2.puntos || deFoto === "perfil" ? `<canvas class="p2-cv" id="p2Cv" role="img" aria-label="Tu foto con la medida marcada"></canvas>` : `<div class="p2-img" data-foto="frente"></div>`}
         ${k === "armonia" && !pv && !sinCv ? `<button type="button" class="p2-ajustar" data-ajustar="${vista}">${RI("puntos")} Ajustar puntos</button>` : ""}
         <figcaption><span class="p2-marca">RESALTA.CO</span><span><b>${esc(k === "armonia" ? `Armonía de ${vista}` : nombreP)}</b><small>Puntaje</small></span>${cerr ? `<span class="p2-num lg2"><i class="p2-cerr-p" aria-label="Bloqueado">•••</i><small>/10</small></span>` : `<span class="p2-num lg2">${f1(score)}<small>/10</small><em>${esc(frase(score, k))}</em></span>`}</figcaption></figure>
-      <div class="card p2-an-l"><div class="p2-h"><button type="button" class="p2-link" data-que="1">Qué es ${esc(nombreP.toLowerCase())}${RI("chevron-abajo")}</button>${pv ? `<button type="button" class="p2-link" data-vp-lock>✦ Pregúntale a Resalta GPT${LK}</button>` : `<button type="button" class="p2-link" data-preguntar="Explícame mi ${esc(nombreP.toLowerCase())}">${RI("destello")} Pregúntale a Resalta GPT ${RI("flecha-der")}</button>`}</div>
+      <div class="card p2-an-l"><div class="p2-h"><button type="button" class="p2-link" data-que="1">Qué es ${esc(nombreP.toLowerCase())}${RI("chevron-abajo")}</button>${pv ? `<button type="button" class="p2-link" data-vp-lock>${RI("destello")} Pregúntale a Resalta GPT${LK}</button>` : `<button type="button" class="p2-link" data-preguntar="Explícame mi ${esc(nombreP.toLowerCase())}">${RI("destello")} Pregúntale a Resalta GPT ${RI("flecha-der")}</button>`}</div>
         <div class="p2-que" hidden><p class="hint">${DESC[k]}</p></div>
         <div class="p2-h"><h3>${esc(titulo)}</h3><span class="hint">${esc(sub)}</span></div>
         <div class="p2-meds">${lista}</div></div>
     </div>
-    ${cerr ? `<div class="p2-abrir"><button type="button" class="btn btn-primary" data-vp-lock>${RI("candado")} ${k === "armonia" ? "Desbloquear mi perfil" : `Desbloquear ${esc(nombreP.toLowerCase())}`}</button></div>` : pv ? `<div class="card p2-vp-lock"><div><p class="label">Bloqueado en la vista previa</p><h3>Tu perfil, angularidad, dimorfismo y rasgos</h3><p class="hint">${rs.medidas_perfil ? rs.medidas_perfil + " medidas de perfil, " : ""}cada rasgo evaluado, tu calificación general, tu potencial y tu plan.</p></div><button type="button" class="btn btn-primary" data-vp-lock>Ver mi análisis completo <span aria-hidden="true">→</span></button></div>` : ""}
+    ${cerr ? `<div class="p2-abrir"><button type="button" class="btn btn-primary" data-vp-lock>${RI("candado")} ${k === "armonia" ? "Desbloquear mi perfil" : `Desbloquear ${esc(nombreP.toLowerCase())}`}</button></div>` : pv ? `<div class="card p2-vp-lock"><div><p class="label">Bloqueado en la vista previa</p><h3>Tu perfil, angularidad, dimorfismo y rasgos</h3><p class="hint">${rs.medidas_perfil ? rs.medidas_perfil + " medidas de perfil, " : ""}cada rasgo evaluado, tu calificación general, tu potencial y tu plan.</p></div><button type="button" class="btn btn-primary" data-vp-lock>Ver mi análisis completo ${RI("flecha-der")}</button></div>` : ""}
 `;
   fotos();
   // the bar of sections starts on the left and only moves if the chosen one is out of sight
@@ -947,7 +947,7 @@ document.addEventListener("click", async e => {
   const ir = t.closest("[data-ir]");
   if (ir && t.closest("#p2Res,#p2An,#p2Plan,#p2Modal")) {
     // "Verlo en mi cara" opens the simulator with that treatment already applied
-    if (ir.dataset.sim) { window.rsSimPedido = ir.dataset.sim; import("/assets/js/simular.js?v=66").then(m => m.pedir(ir.dataset.sim)).catch(() => {}); }
+    if (ir.dataset.sim) { window.rsSimPedido = ir.dataset.sim; import("/assets/js/simular.js?v=67").then(m => m.pedir(ir.dataset.sim)).catch(() => {}); }
     S.irA(ir.dataset.ir); return;
   }
 });

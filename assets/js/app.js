@@ -3,7 +3,7 @@
   // logged-in state right away (Supabase keeps the session in localStorage), so the nav buttons
   // don't swap a moment after the page loads; getUser() below confirms it
   try { if (localStorage.getItem("sb-jxluabbugwdonqchbaxm-auth-token")) document.documentElement.classList.add("authed"); } catch (e) {}
-  const RI = (n, c = "") => `<svg class="ri${c ? " " + c : ""}" aria-hidden="true"><use href="/assets/img/iconos.svg?v=1#${n}"/></svg>`;
+  const RI = (n, c = "") => `<svg class="ri${c ? " " + c : ""}" aria-hidden="true"><use href="/assets/img/iconos.svg?v=3#${n}"/></svg>`;
   const C = window.RESALTA || {};
   const configured = !!(C.SUPABASE_URL && C.SUPABASE_ANON_KEY && window.supabase);
   const sb = configured ? window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY) : null;
@@ -908,7 +908,7 @@
       qs.forEach((q, k) => q.classList.toggle("on", k === qi));
       const q = qs[qi]; unaVez("onboarding_pregunta", q.dataset.k);
       cabecera(q.dataset.etapa, "preguntas");
-      $("#o2QSig").innerHTML = qi === qs.length - 1 ? 'Ver mi resultado ' + RI("flecha-der") : 'Continuar <span aria-hidden="true">→</span>';
+      $("#o2QSig").innerHTML = qi === qs.length - 1 ? 'Ver mi resultado ' + RI("flecha-der") : 'Continuar ' + RI("flecha-der");
       if (qi === qs.length - 1) chip(true);
       botonQ();
       const inp = q.querySelector("input,textarea,select"); if (inp && matchMedia("(pointer:fine)").matches) setTimeout(() => inp.focus({ preventScroll: true }), 60);
@@ -998,8 +998,8 @@
           if (hit) paisFijar(hit.n);
           qf.ciudad.value = r.city || r.locality || "";
         } catch (e) { msg(m, "No pudimos detectar tu ubicación. Escríbela, por favor."); }
-        b.disabled = false; b.textContent = "→ Detectar mi ubicación";
-      }, () => { b.disabled = false; b.textContent = "→ Detectar mi ubicación"; msg(m, "No pudimos detectar tu ubicación. Escríbela, por favor."); }, { timeout: 10000 });
+        b.disabled = false; b.innerHTML = RI("ubicacion") + " Detectar mi ubicación";
+      }, () => { b.disabled = false; b.innerHTML = RI("ubicacion") + " Detectar mi ubicación"; msg(m, "No pudimos detectar tu ubicación. Escríbela, por favor."); }, { timeout: 10000 });
     });
 
     // last question answered: save everything, then the account (or straight to the panel if they already have one)
@@ -1037,7 +1037,7 @@
       fC.querySelectorAll(".o2c").forEach(d => d.classList.toggle("on", +d.dataset.c === n));
       fC.querySelector(".o2c-google").hidden = n !== 1;
       $("#o2CAtras").hidden = n === 1;
-      $("#o2CSig").innerHTML = (n === 3 ? "Ver mi resultado" : "Continuar") + ' <span aria-hidden="true">→</span>';
+      $("#o2CSig").innerHTML = (n === 3 ? "Ver mi resultado" : "Continuar") + ' ' + RI("flecha-der");
       const nb = fC.nombre.value.trim().split(" ")[0]; fC.querySelectorAll("[data-o2-nombre]").forEach(e => e.textContent = nb);
       const inp = fC.querySelector(`.o2c[data-c="${n}"] input`); if (inp && matchMedia("(hover:hover)").matches) setTimeout(() => inp.focus(), 50);
       clearMsg($("#o2CuentaMsg"));
@@ -1697,7 +1697,7 @@
             <div class="vplt-yo">${foto ? `<span class="vplt-foto" style="background-image:url('${esc(foto)}')"></span>` : ""}<div><p class="label">Tu plan</p><b>${malas.length} cosas que te restan, en orden</b><small>${todas.length} medidas de frente y perfil</small></div></div>
             <div class="vpl-nums" data-rl-par>
               <div><p class="label">Hoy</p><b class="vpl-n mono borroso">•••</b><small>Tu calificación general</small></div>
-              <div><p class="label">⚡ Tu potencial</p><b class="vpl-n vpl-n2 mono borroso">•••</b><small>Lo máximo alcanzable</small></div>
+              <div><p class="label">${RI("rayo")} Tu potencial</p><b class="vpl-n vpl-n2 mono borroso">•••</b><small>Lo máximo alcanzable</small></div>
             </div>
             ${curvaPlan()}
             <div class="vpl-pie"><span><b>${malas.length}</b> ${malas.length === 1 ? "cosa" : "cosas"} que corrige</span><span><b>3</b> niveles, de lo fácil a lo quirúrgico</span><span><b>${todas.length}</b> medidas usadas</span></div>
@@ -1706,8 +1706,8 @@
         <div class="vplt-lin">
           <div class="vplt-lh"><h3>Tu línea de tiempo</h3><p class="hint">Primero lo sencillo, la cirugía al final.</p></div>
           ${NIV.map(([n, c, d], k) => `<div class="vplt-niv"><span class="vt-tag ${c === "azul" ? "az" : c}">${n}</span><span class="hint">${d}</span></div>
-            <div class="vplt-paso" data-vp-lock><span class="vt-i">${k + 1}</span><div class="vplt-pc"><b class="borroso">${LUG[k]}</b>${reparto[k].length ? `<p class="vplt-cor">Corrige: ${reparto[k].slice(0, 3).map(m => `<span class="vplt-chip ${sev(m)[1]}">${nom(m)}</span>`).join("")}</p>` : ""}</div><span class="mono borroso vt-p">•••</span><i class="vt-cand" aria-hidden="true">🔒</i></div>`).join("")}
-          <button type="button" class="vt-mas no" data-vp-lock>Ver tu plan completo ⌄</button>
+            <div class="vplt-paso" data-vp-lock><span class="vt-i">${k + 1}</span><div class="vplt-pc"><b class="borroso">${LUG[k]}</b>${reparto[k].length ? `<p class="vplt-cor">Corrige: ${reparto[k].slice(0, 3).map(m => `<span class="vplt-chip ${sev(m)[1]}">${nom(m)}</span>`).join("")}</p>` : ""}</div><span class="mono borroso vt-p">•••</span><i class="vt-cand">${RI("candado")}</i></div>`).join("")}
+          <button type="button" class="vt-mas no" data-vp-lock>Ver tu plan completo ${RI("chevron-abajo")}</button>
         </div>`;
       const cp = $("#vplTuyo .cp"); // it draws itself once, from today to the potential, when it comes into view
       if (!("IntersectionObserver" in window)) cp.classList.add("ver");
@@ -1766,7 +1766,7 @@
     });
     function vpTab(t) {
       marcaTab(t); quitarCta();
-      if (t === "analisis" && vpOrder && !vpAnMontado) vpAnMontado = import("/assets/js/panel2.js?v=76").then(async m => { await m.montarPrevia({ o: vpOrder, sb, user, fecha: fecha(vpOrder.created_at), box: $("#p2AnVP") }); return m; }).catch(e => { console.warn("previa analisis", e); vpAnMontado = null; });
+      if (t === "analisis" && vpOrder && !vpAnMontado) vpAnMontado = import("/assets/js/panel2.js?v=78").then(async m => { await m.montarPrevia({ o: vpOrder, sb, user, fecha: fecha(vpOrder.created_at), box: $("#p2AnVP") }); return m; }).catch(e => { console.warn("previa analisis", e); vpAnMontado = null; });
       $("#vpRes").hidden = t !== "inicio"; $("#vpAn").hidden = t !== "analisis"; $("#vpPlan").hidden = t !== "plan"; $("#vpSim").hidden = t !== "simular"; $("#vpGpt").hidden = t !== "chat"; if (t === "simular") demoSim(); if (t === "chat") demoGpt(); if (t === "plan") planVP();
       $$("#vp [data-vp-tab]").forEach(b => { if (b.closest(".vp-tabs")) b.classList.toggle("on", b.dataset.vpTab === t); });
       $$("#appTabs [data-t]").forEach(b => b.classList.toggle("on", b.dataset.t === t));
@@ -1794,9 +1794,9 @@
       const et = m => m.puntaje >= 9.5 ? ["Ideal", "ok"] : m.puntaje >= 7 ? ["Bien", "ok"] : m.puntaje >= 5 ? ["Leve", "lev"] : m.puntaje >= 3 ? ["Moderado", "mod"] : ["Severo", "sev"];
       const filas = fr.length > 1 ? [fr[fr.length - 1], fr[0]] : fr;
       $("#vpMedidas").innerHTML = filas.map(m => `<div class="vp-m"><div><b>${esc(m.nombre)}</b><small>Ideal: ${n2(m.ideal[0])} a ${n2(m.ideal[1])}${uni(m)}</small></div><span class="mono">${n2(m.valor)}${uni(m)}</span><i class="vt-tag ${et(m)[1]}">${et(m)[0]}</i></div>`).join("")
-        + [1, 2, 3].map(() => '<div class="vp-m lock"><div><b class="borroso">Medida que se desbloquea</b><small>Rango ideal</small></div><span class="mono borroso">•••</span><i>🔒</i></div>').join("");
+        + [1, 2, 3].map(() => '<div class="vp-m lock"><div><b class="borroso">Medida que se desbloquea</b><small>Rango ideal</small></div><span class="mono borroso">•••</span><i>' + RI("candado") + '</i></div>').join("");
       // the free analysis: every front harmony measure, worst first; the profile and the other pillars stay locked
-      $("#vpMas").textContent = fr.length ? `Ver tus ${fr.length} medidas de frente →` : "Ver tu análisis →";
+      $("#vpMas").innerHTML = (fr.length ? `Ver tus ${fr.length} medidas de frente ` : "Ver tu análisis ") + RI("flecha-der");
       // teasers like FaceIQ: strengths, what takes points away and the plan, with the top rows blurred and locked.
       // Blurred rows carry placeholder text, never the real names, so nothing leaks from the page source.
       {
@@ -1969,7 +1969,7 @@
       const act = rows.find(r => r.classList.contains("actual")) || rows[0];
       const img = r => { const i = r.querySelector(".order-fotos img"); return i ? `<img src="${esc(i.src)}" alt="">` : '<i class="app-sin"></i>'; };
       const nota = r => { const x = r.querySelector(".hint.mono b"); return x ? x.textContent : ""; };
-      b.hidden = false; b.innerHTML = `${img(act)}<b>${esc(nota(act) || "Tu análisis")}</b><span aria-hidden="true">⌄</span>`;
+      b.hidden = false; b.innerHTML = `${img(act)}<b>${esc(nota(act) || "Tu análisis")}</b><span class="app-an-ch">${RI("chevron-abajo")}</span>`;
       m.innerHTML = `<p class="app-m-t">Tus análisis</p>` + rows.map(r => `<button type="button" data-ord="${esc(r.dataset.order)}"${r === act ? ' class="on"' : ""}>${img(r)}<span><b>${esc((r.querySelector(".hint") || {}).textContent || "")}</b><small>${esc([(r.querySelector(".order-info b") || {}).textContent, nota(r) && nota(r) + " / 10"].filter(Boolean).join(" · "))}</small></span></button>`).join("")
         + `<a class="app-m-nuevo" href="/analisis">${RI("mas")} Nuevo análisis</a>`;
       m.onclick = e => {
@@ -2243,7 +2243,7 @@
       d.appendChild(pie);
       if (ultima && sigue.length) {
         const s2 = document.createElement("div"); s2.className = "rg-sigue";
-        sigue.forEach(q => { const b = document.createElement("button"); b.type = "button"; b.textContent = q + " →"; b.onclick = () => preguntar(q); s2.appendChild(b); });
+        sigue.forEach(q => { const b = document.createElement("button"); b.type = "button"; b.textContent = q + " "; b.insertAdjacentHTML("beforeend", RI("flecha-der")); b.onclick = () => preguntar(q); s2.appendChild(b); });
         d.appendChild(s2);
       }
     };
@@ -2788,7 +2788,7 @@
         return;
       }
       if (!sim && actual) {
-        sim = import("/assets/js/simular.js?v=66").then(m => m.iniciar(actual)).then(() => { $("#simWait").hidden = true; $("#simBox").hidden = false; })
+        sim = import("/assets/js/simular.js?v=67").then(m => m.iniciar(actual)).then(() => { $("#simWait").hidden = true; $("#simBox").hidden = false; })
           .catch(e => { sim = null; $("#simWait").hidden = true; msg($("#simMsg"), e && e.message === "sin_foto" ? "No encontramos tu foto de frente para simular." : "No pudimos preparar el simulador. Vuelve a intentarlo en un momento."); });
       }
     }
@@ -2988,7 +2988,7 @@
 
       // Beta 2 panel (Figma 9.1 to 9.6): Resumen, Análisis and Plan are drawn from this same report
       try {
-        const m = await import("/assets/js/panel2.js?v=76"); P2 = m;
+        const m = await import("/assets/js/panel2.js?v=78"); P2 = m;
         await m.montar({ r, o, sb, user, irA, moneda, planNombre: (C.PLAN_NAMES || {})[o.tier] || "", fecha: fecha(o.paid_at || o.created_at), chatIncluido: chatIncluido(o),
           guardarPerfil: async (p, foto) => { const datos = { ...compactarPerfil(p), foto: foto || "perfil_izq" }; await fnCall("generar-reporte", { order_id: o.id, accion: "ajustar", vista: "perfil", datos }); o.medidas.perfil = datos; },
           preguntar: q => { irA("chat"); if (chatIncluido(o)) setTimeout(() => { $("#chatIn").value = q; $("#chatIn").focus(); }, 60); },
