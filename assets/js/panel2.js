@@ -144,10 +144,16 @@ function curvaSVG(k, marcas, banda) {
   let d = ""; for (let t = 0; t <= 10.001; t += 0.05) d += (t ? "L" : "M") + x(t).toFixed(1) + "," + (B - g(t) * amp).toFixed(1);
   const ejes = [...Array(11).keys()].filter(t => W > 400 || t % 2 === 0).map(t => `<text x="${x(t)}" y="${B + 16}" text-anchor="middle">${t}</text>`).join("") + `<text x="${x(5)}" y="${B + 30}" text-anchor="middle" class="t2">PUNTAJE</text>`;
   const bd = banda && banda[0] != null && banda[1] != null && banda[1] > banda[0] ? `<rect x="${x(banda[0])}" y="${techo - 4}" width="${x(banda[1]) - x(banda[0])}" height="${B - techo + 4}" class="band"/>${x(banda[1]) - x(banda[0]) > 96 ? `<text x="${(x(banda[0]) + x(banda[1])) / 2}" y="${B - 8}" text-anchor="middle" class="bt">RANGO DE MEJORA</text>` : ""}` : "";
-  const mk = marcas.filter(q => q.v != null).map((q, i) => {
-    const X = x(Math.max(0, Math.min(10, q.v))), y = 14 + i * 22, w = q.t.length * 6.4 + 18, lx = Math.min(W - w - 2, Math.max(2, X - w / 2));
-    return `<line x1="${X}" x2="${X}" y1="${y + 18}" y2="${B}" class="${q.c}"/><rect x="${lx}" y="${y}" width="${w}" height="18" rx="9" class="lab ${q.c}"/><text x="${lx + w / 2}" y="${y + 12.5}" text-anchor="middle" class="lt">${esc(q.t)}</text>`;
-  }).join("");
+  // each label hangs from its own line; a lower label opens away from the lines above it so it never covers them
+  const qs = marcas.filter(q => q.v != null).map((q, i) => ({ q, i, X: x(Math.max(0, Math.min(10, q.v))), y: 14 + i * 22, w: q.t.length * 6.4 + 18 }));
+  qs.forEach(m => {
+    let lx = m.X - m.w / 2;
+    const arriba = qs.filter(o => o.i < m.i);
+    if (arriba.some(o => o.X > lx - 4 && o.X < lx + m.w + 4)) lx = arriba.some(o => o.X > m.X) ? m.X - m.w + 9 : m.X - 9;
+    m.lx = Math.min(W - m.w - 2, Math.max(2, lx));
+  });
+  const mk = qs.map(m => `<line x1="${m.X}" x2="${m.X}" y1="${m.y + 18}" y2="${B}" class="${m.q.c}"/>`).join("")
+    + qs.map(m => `<rect x="${m.lx}" y="${m.y}" width="${m.w}" height="18" rx="9" class="lab ${m.q.c}"/><text x="${m.lx + m.w / 2}" y="${m.y + 12.5}" text-anchor="middle" class="lt">${esc(m.q.t)}</text>`).join("");
   return `<svg viewBox="0 0 ${W} ${H}" class="p2-curva" role="img" aria-label="Dónde estás contra la población">${bd}<path d="${d}L${x(10)},${B}L${x(0)},${B}Z" class="a"/><path d="${d}" class="c"/>${ejes}${mk}</svg>`;
 }
 const barra = (m) => {
