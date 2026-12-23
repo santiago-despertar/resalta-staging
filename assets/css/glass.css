@@ -328,3 +328,25 @@ body[data-page=panel] details[open]>summary .p2-row-b,body[data-page=panel] deta
 @media (max-width:900px){
   body[data-page=panel] .sm-pegado{background:rgba(236,241,246,.78)!important;-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);margin:0 -24px;padding:8px 24px 10px;border-bottom:1px solid var(--g-edge)}
 }
+
+/* ---------- contrast: every score colour and small label passes WCAG AA on glass ---------- */
+:root{--ok:#2E6A4A;--warn:#995838;--bad:#A23A33}
+.p2-link,.p5-sim{color:#376AA3}
+.p2-link:hover{color:#2A5A90}
+.sm-t-k.min{color:#8F4E1A}
+.sm-t-k{color:#5E44A6}
+.p5-tipo.t-sin{color:#3E5F86}
+.p2-tipo.no_inv{color:#3E5F86}
+
+/* ---------- "Lo que puedes mejorar" detail: nothing spills out on phones ---------- */
+@media (max-width:720px){
+  .p2-mej2{grid-template-columns:minmax(0,1fr)}
+  .p2-mej2-l{max-width:none}
+  .p2-mej2-l canvas,.p2-mej2-l .p2-mej-img{aspect-ratio:4/3}
+  .p2-mej2-acc{flex-wrap:wrap}
+  .p2-mej2-tags{flex-wrap:wrap}
+}
+.p2-mej2-r{min-width:0}
+.p2-mej2-it{background:rgba(255,255,255,.7);border-color:var(--g-edge)}
+.p2-mej2-acc{background:rgba(32,48,66,.045)}
+.p2-mej2-h i{background:rgba(32,48,66,.07)}
