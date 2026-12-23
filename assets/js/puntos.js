@@ -34,7 +34,7 @@ export function editarPuntos(opts) {
     const d = document.createElement("div");
     d.className = "pe"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true");
     d.innerHTML = `<div class="pe-box"><div class="pe-top"><div><p class="fq-k">Ajustar puntos · ${vista === "perfil" ? "Perfil" : "Frente"}</p>
-      <p class="pe-h">Arrastra cualquier punto que no esté en su lugar</p></div><button type="button" class="fq-x" aria-label="Cerrar">×</button></div>
+      <p class="pe-h">Arrastra cualquier punto que no esté en su lugar</p></div><button type="button" class="fq-x" aria-label="Cerrar"><svg class="ri" aria-hidden="true"><use href="/assets/img/iconos.svg?v=3#cerrar"/></svg></button></div>
       <div class="pe-stage"><div class="pe-load"><div class="rep-spin" aria-hidden="true"></div><span>Buscando los puntos de tu cara…</span></div></div>
       <div class="pe-bar"><div class="pe-now"><span class="pe-sel">Toca un punto para ver cuál es</span><span class="pe-score"></span></div>
       <div class="pe-acc"><button type="button" class="btn btn-ghost pe-reset">Restablecer</button><button type="button" class="btn btn-primary pe-ok" disabled>Guardar y recalcular</button></div></div></div>`;
