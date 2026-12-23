@@ -2,13 +2,14 @@
 (function () {
   var get = function (u) { var x = new XMLHttpRequest(); x.open("GET", u, false); x.send(); return JSON.parse(x.responseText); };
   var MED = get("/stg/demo/medidas.json"), REP = get("/stg/demo/reporte.json");
+  var PREVIA = false; try { PREVIA = localStorage.getItem("rs_demo_previa") === "1"; } catch (e) {}
   var UID = "demo-0000", OID = "demo-orden-1";
   var USER = { id: UID, email: "demo@resalta.co", is_anonymous: false, created_at: "2026-11-02T16:00:00Z", user_metadata: { full_name: "Diego Ramírez" }, app_metadata: { provider: "email" } };
   var SES = { access_token: "demo", user: USER };
   var ANS = { nombre: "Diego Ramírez", sexo: "hombre", edad: 29, pais: "MX", objetivo: "verme mejor", estatura_cm: 176, peso_kg: 74 };
   var DB = {
-    orders: [{ id: OID, user_id: UID, status: "listo", tier: "hard", origen: null, created_at: "2026-12-20T16:40:00Z", paid_at: "2026-12-20T16:52:00Z", delivered_at: "2026-12-20T17:00:00Z", medidas: MED, answers: ANS }],
-    reports: [{ order_id: OID, data: REP }],
+    orders: [{ id: OID, user_id: UID, status: PREVIA ? "borrador" : "listo", tier: PREVIA ? null : "hard", origen: null, created_at: "2026-12-20T16:40:00Z", paid_at: "2026-12-20T16:52:00Z", delivered_at: "2026-12-20T17:00:00Z", medidas: MED, answers: ANS }],
+    reports: PREVIA ? [] : [{ order_id: OID, data: REP }],
     fotos: [], fisico: [], eventos: [], leads: [], afiliados: []
   };
   var FOTOS = { frente: "/stg/demo/frente.jpg", perfil_izq: "/stg/demo/perfil_izq.jpg" };

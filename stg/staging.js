@@ -6,7 +6,8 @@
   window.ttq = window.ttq || { track: function () {}, page: function () {}, load: function () {}, identify: function () {} };
   // Demo account: /panel?demo=1 turns it on, ?demo=0 turns it off. Sample data, no real backend.
   var qs = new URLSearchParams(location.search);
-  try { if (qs.get("demo") === "1") localStorage.setItem("rs_demo", "1"); if (qs.get("demo") === "0") { localStorage.removeItem("rs_demo"); var t = localStorage.getItem("sb-jxluabbugwdonqchbaxm-auth-token"); if (t && t.indexOf('"demo"') > -1) localStorage.removeItem("sb-jxluabbugwdonqchbaxm-auth-token"); } } catch (e) {}
+  try { if (qs.get("demo") === "1") { localStorage.setItem("rs_demo", "1"); localStorage.removeItem("rs_demo_previa"); }
+    if (qs.get("demo") === "previa") { localStorage.setItem("rs_demo", "1"); localStorage.setItem("rs_demo_previa", "1"); } if (qs.get("demo") === "0") { localStorage.removeItem("rs_demo"); var t = localStorage.getItem("sb-jxluabbugwdonqchbaxm-auth-token"); if (t && t.indexOf('"demo"') > -1) localStorage.removeItem("sb-jxluabbugwdonqchbaxm-auth-token"); } } catch (e) {}
   var DEMO = false; try { DEMO = localStorage.getItem("rs_demo") === "1"; } catch (e) {}
   if (DEMO) document.write('<script src="/stg/demo.js"><\/script>');
   // No real payments from the test site.
