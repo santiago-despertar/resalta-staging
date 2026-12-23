@@ -2,7 +2,7 @@
 """Copy design changes from staging back to production, without the staging-only bits."""
 import os, re, shutil, sys, filecmp
 STG, PROD = sys.argv[1], sys.argv[2]
-SKIP = {'.git', '.github', 'CNAME', 'robots.txt', 'sitemap.xml', '_staging', 'README.md'}
+SKIP = {'.git', '.github', 'CNAME', 'robots.txt', 'sitemap.xml', 'stg', 'README.md'}
 changed = []
 for root, dirs, files in os.walk(STG):
     rel = os.path.relpath(root, STG)

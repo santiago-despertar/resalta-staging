@@ -3,7 +3,7 @@
 Staging-only bits are marked so promote.py can strip them when design changes go back to production."""
 import os, re, shutil, sys
 PROD, STG = sys.argv[1], sys.argv[2]
-SKIP = {'.git', '.github', 'CNAME', 'robots.txt', 'sitemap.xml', '_staging'}
+SKIP = {'.git', '.github', 'CNAME', 'robots.txt', 'sitemap.xml', 'stg'}
 for root, dirs, files in os.walk(PROD):
     rel = os.path.relpath(root, PROD)
     dirs[:] = [d for d in dirs if not (rel == '.' and d in SKIP)]
@@ -11,10 +11,10 @@ for root, dirs, files in os.walk(PROD):
         if rel == '.' and f in SKIP: continue
         s, d = os.path.join(root, f), os.path.join(STG, rel, f)
         os.makedirs(os.path.dirname(d), exist_ok=True); shutil.copy2(s, d)
-TAG = '<!--staging--><script src="/_staging/staging.js"></script><meta name="robots" content="noindex,nofollow"><!--/staging-->'
+TAG = '<!--staging--><script src="/stg/staging.js"></script><meta name="robots" content="noindex,nofollow"><!--/staging-->'
 n = 0
 for root, dirs, files in os.walk(STG):
-    if '.git' in root.split(os.sep) or '_staging' in root.split(os.sep): continue
+    if '.git' in root.split(os.sep) or 'stg' in root.split(os.sep): continue
     for f in files:
         if not f.endswith('.html'): continue
         p = os.path.join(root, f); h = open(p, encoding='utf-8').read()
