@@ -1,0 +1,187 @@
+<main class="app-main onb onb2">
+  <div class="onb-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <a class="onb-back onb2-salir" href="/"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3 5 8l5 5"/></svg>Salir</a>
+  <div class="wrap">
+    <div class="onb2-box">
+      <img class="onb-mark onb2-logo" src="/assets/img/mark-white.svg" alt="Resalta">
+      <div class="onb2-head" id="o2Head" hidden><span class="label" id="o2Etapa">Tus fotos</span><div class="onb2-bar"><i id="o2Bar"></i></div></div>
+
+      <!-- 1.1 -->
+      <section class="o2" data-o="bienvenida">
+        <h1 class="onb2-h1">Descubre tu<br><span>mejor versión.</span></h1>
+        <p class="onb2-sub">Sube dos fotos y en unos minutos ves tu análisis.</p>
+        <div class="msg" id="o2InicioMsg"></div>
+        <div class="onb2-nav fin"><button class="btn btn-light" type="button" id="o2Empezar">Empezar <span aria-hidden="true">→</span></button></div>
+        <p class="onb2-link"><a href="/cuenta?modo=entrar">¿Ya tienes cuenta? Entra aquí</a></p>
+      </section>
+
+
+      <!-- 2.1 -->
+      <section class="o2" data-o="r1" data-etapa="Tus fotos · Regla 1 de 3">
+        <h2 class="onb2-h">Así sale mejor tu análisis.</h2>
+        <p class="onb2-sub">Una cámara muy cerca agranda la nariz y achica las orejas. Aleja la cámara y mira la diferencia.</p>
+        <div class="o2-sim" id="o2Sim" style="--v:0">
+          <div class="o2-sim-foto"><img class="a" src="/assets/img/onb/dist0.webp" alt="Cómo se ve tu cara según la distancia de la cámara" width="780" height="600"><img class="b" src="/assets/img/onb/dist1.webp" alt="" width="780" height="600"><span class="o2-sim-tag" id="o2SimTag">Muy cerca</span></div>
+          <svg class="o2-sim-dia" viewBox="0 0 320 112" aria-hidden="true"><defs><linearGradient id="sti" x1="0" x2="1"><stop offset="0" stop-color="#5d6269"/><stop offset=".18" stop-color="#c7cbd0"/><stop offset=".5" stop-color="#8d9298"/><stop offset=".82" stop-color="#d4d7db"/><stop offset="1" stop-color="#5d6269"/></linearGradient></defs>
+            <g transform="translate(4 8) scale(0.2454) translate(274 0) scale(-1 1) translate(0 -26)"><image href="/assets/img/onb/ilus-perfil.svg" x="14" y="26" width="246" height="326"/></g>
+            <g class="fov"><line id="o2SimF1" x1="80" y1="41" x2="62" y2="18"/><line id="o2SimF2" x1="80" y1="41" x2="62" y2="70"/></g>
+            <g class="med"><line id="o2SimM" x1="63" y1="99" x2="80" y2="99"/><text id="o2SimD" x="72" y="111">30 cm</text></g>
+            <g class="cel" id="o2SimCel"><image href="/assets/img/onb/iphone-18-pro-lado.webp" x="-2.6" y="31.8" width="5.2" height="62" transform="scale(-1 1)"/></g>
+            <text class="zoom" id="o2SimZ" x="316" y="14" text-anchor="end">Zoom 2x</text>
+          </svg>
+          <input class="o2-sim-r" type="range" min="0" max="100" value="0" id="o2SimR" aria-label="Distancia de la cámara">
+          <div class="o2-sim-l"><span>De cerca</span><span>A 2 metros</span></div>
+        </div>
+        <div class="onb2-nav"><button class="btn btn-ghost-w" type="button" data-ir="bienvenida">Atrás</button><button class="btn btn-light" type="button" data-ir="r2">Siguiente <span aria-hidden="true">→</span></button></div>
+      </section>
+
+      <!-- 2.2 -->
+      <section class="o2" data-o="r2" data-etapa="Tus fotos · Regla 2 de 3">
+        <h2 class="onb2-h">Mejor con la cámara trasera.</h2>
+        <p class="onb2-sub">A 2 metros y con zoom 2x. Que alguien te la tome o apoya el celular y usa el temporizador. ¿Estás solo? Una selfie también funciona, con el brazo bien estirado.</p>
+        <div class="o2-esc" aria-label="La cámara trasera, el zoom 2x y la distancia de 2 metros">
+          <div class="o2-esc-f f1"><div class="o2-back izq"><img src="/assets/img/onb/iphone-18-pro-atras.webp" alt="Parte trasera de un iPhone con sus tres cámaras" width="600" height="1215"><div class="o2-call" style="--x:42.75%;--y:15.51%"><i></i><span>Cámara trasera</span></div></div></div>
+          <div class="o2-esc-f f2"><div class="o2-dev-w o2-acerca"><div class="o2-dev o2-ip"><div class="o2-cam o2-ip-scr">
+              <div class="o2-cam-st"><b>9:41</b><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 17 12"><path d="M8.5 2.3c2.3 0 4.4.9 6 2.4l1.2-1.3A10.2 10.2 0 0 0 8.5.5 10.2 10.2 0 0 0 1.3 3.4l1.2 1.3c1.6-1.5 3.7-2.4 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3a6.7 6.7 0 0 0-9.2 0l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zm0 3.5c.4 0 .8.2 1.1.4L8.5 11 7.4 9.8c.3-.3.7-.4 1.1-.4z"/></svg><i class="bat"><i></i></i></span></div>
+              <div class="o2-cam-top"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" class="chev"><path d="m7 14 5-5 5 5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="1.6 1.6"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="12" cy="12" r="2.4" fill="#fff"/></svg></div>
+              <div class="o2-cam-vf"><img src="/assets/img/onb/visor-frente.webp" alt=""><i class="foco"></i></div>
+              <div class="o2-cam-zoom"><span class="z"><b class="n">.5</b></span><span class="z uno"><b class="n">1</b><b class="s">1×</b></span><span class="z dos"><b class="n">2</b><b class="s">2×</b></span><span class="z"><b class="n">5</b></span></div>
+              <div class="o2-cam-modos"><span>CINE</span><span>VIDEO</span><b>FOTO</b><span>RETRATO</span><span>PANO</span></div>
+              <div class="o2-cam-bot"><i class="thumb"><img src="/assets/img/onb/visor-mini.webp" alt=""></i><i class="disp"></i><i class="flip"><svg viewBox="0 0 24 24"><path d="M5 9a7 7 0 0 1 12.3-3.2M19 15a7 7 0 0 1-12.3 3.2M17.5 3v3.2h-3.2M6.5 21v-3.2h3.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
+              <i class="o2-cam-home"></i></div><img class="o2-ip-bz" src="/assets/img/onb/iphone-18-pro.webp" alt="" width="900" height="1840"></div></div></div>
+          <div class="o2-esc-f f3"><svg class="o2-esc-dist" viewBox="0 0 320 200" aria-hidden="true"><defs><linearGradient id="dti" x1="0" x2="1"><stop offset="0" stop-color="#5d6269"/><stop offset=".18" stop-color="#c7cbd0"/><stop offset=".5" stop-color="#8d9298"/><stop offset=".82" stop-color="#d4d7db"/><stop offset="1" stop-color="#5d6269"/></linearGradient></defs>
+<image href="/assets/img/onb/ilus-perfil.svg" x="210" y="40" width="83" height="110"/>
+<image href="/assets/img/onb/iphone-18-pro-lado-der.webp" x="62" y="73.9" width="5.94" height="72"/>
+<g class="cono"><path d="M68.5 85 L212 46 M68.5 85 L212 146" stroke="#fff" stroke-opacity=".28" stroke-dasharray="2 3"/></g>
+<g class="cota"><path d="M65 170 H212 M65 164 V176 M212 164 V176" stroke="#5BE59A" stroke-width="1.4"/><rect x="109.5" y="161" width="58" height="18" rx="9" fill="#2c353e" stroke="#5BE59A" stroke-opacity=".5"/><text x="138.5" y="173.5">2 metros</text></g></svg></div>
+          <div class="o2-esc-dots"><i></i><i></i><i></i></div>
+        </div>
+        <div class="onb2-nav"><button class="btn btn-ghost-w" type="button" data-ir="r1">Atrás</button><button class="btn btn-light" type="button" data-ir="r3">Siguiente <span aria-hidden="true">→</span></button></div>
+      </section>
+
+      <!-- 2.3 -->
+      <section class="o2" data-o="r3" data-etapa="Tus fotos · Regla 3 de 3">
+        <h2 class="onb2-h">Cámara a la altura de tus ojos.</h2>
+        <p class="onb2-sub">Si la cámara mira hacia arriba o hacia abajo, cambian tus proporciones. Cara relajada y luz de frente.</p>
+        <div class="o2-guia"><svg class="o2-ov o2-ilus-r3" viewBox="3 17.5 270 337.5" aria-hidden="true"><image href="/assets/img/onb/ilus-frente.svg" x="25" y="24" width="227" height="325"/><g class="o2-ov-mesh"><circle cx="83.6" cy="97.8" r="1.25" style="--d:0.00s"/><circle cx="94.6" cy="97.8" r="1.25" style="--d:0.00s"/><circle cx="105.6" cy="97.8" r="1.25" style="--d:0.00s"/><circle cx="116.6" cy="97.8" r="1.25" style="--d:0.00s"/><circle cx="160.6" cy="97.8" r="1.25" style="--d:0.00s"/><circle cx="171.6" cy="97.8" r="1.25" style="--d:0.00s"/><circle cx="182.6" cy="97.8" r="1.25" style="--d:0.00s"/><circle cx="193.6" cy="97.8" r="1.25" style="--d:0.00s"/><circle cx="124.8" cy="100.3" r="1.25" style="--d:0.02s"/><circle cx="152.5" cy="100.3" r="1.25" style="--d:0.02s"/><circle cx="78.1" cy="107.3" r="1.25" style="--d:0.07s"/><circle cx="89.1" cy="107.3" r="1.25" style="--d:0.07s"/><circle cx="100.1" cy="107.3" r="1.25" style="--d:0.07s"/><circle cx="111.1" cy="107.3" r="1.25" style="--d:0.07s"/><circle cx="122.1" cy="107.3" r="1.25" style="--d:0.07s"/><circle cx="133.1" cy="107.3" r="1.25" style="--d:0.07s"/><circle cx="144.1" cy="107.3" r="1.25" style="--d:0.07s"/><circle cx="155.1" cy="107.3" r="1.25" style="--d:0.07s"/><circle cx="166.1" cy="107.3" r="1.25" style="--d:0.07s"/><circle cx="177.1" cy="107.3" r="1.25" style="--d:0.07s"/><circle cx="188.1" cy="107.3" r="1.25" style="--d:0.07s"/><circle cx="199.1" cy="107.3" r="1.25" style="--d:0.07s"/><circle cx="72.6" cy="116.8" r="1.25" style="--d:0.13s"/><circle cx="83.6" cy="116.8" r="1.25" style="--d:0.13s"/><circle cx="94.6" cy="116.8" r="1.25" style="--d:0.13s"/><circle cx="105.6" cy="116.8" r="1.25" style="--d:0.13s"/><circle cx="116.6" cy="116.8" r="1.25" style="--d:0.13s"/><circle cx="127.6" cy="116.8" r="1.25" style="--d:0.13s"/><circle cx="138.6" cy="116.8" r="1.25" style="--d:0.13s"/><circle cx="149.6" cy="116.8" r="1.25" style="--d:0.13s"/><circle cx="160.6" cy="116.8" r="1.25" style="--d:0.13s"/><circle cx="171.6" cy="116.8" r="1.25" style="--d:0.13s"/><circle cx="182.6" cy="116.8" r="1.25" style="--d:0.13s"/><circle cx="193.6" cy="116.8" r="1.25" style="--d:0.13s"/><circle cx="204.6" cy="116.8" r="1.25" style="--d:0.13s"/><circle cx="78.1" cy="126.3" r="1.25" style="--d:0.20s"/><circle cx="89.1" cy="126.3" r="1.25" style="--d:0.20s"/><circle cx="100.1" cy="126.3" r="1.25" style="--d:0.20s"/><circle cx="111.1" cy="126.3" r="1.25" style="--d:0.20s"/><circle cx="122.1" cy="126.3" r="1.25" style="--d:0.20s"/><circle cx="133.1" cy="126.3" r="1.25" style="--d:0.20s"/><circle cx="144.1" cy="126.3" r="1.25" style="--d:0.20s"/><circle cx="155.1" cy="126.3" r="1.25" style="--d:0.20s"/><circle cx="166.1" cy="126.3" r="1.25" style="--d:0.20s"/><circle cx="177.1" cy="126.3" r="1.25" style="--d:0.20s"/><circle cx="188.1" cy="126.3" r="1.25" style="--d:0.20s"/><circle cx="199.1" cy="126.3" r="1.25" style="--d:0.20s"/><circle cx="72.6" cy="135.9" r="1.25" style="--d:0.27s"/><circle cx="83.6" cy="135.9" r="1.25" style="--d:0.27s"/><circle cx="94.6" cy="135.9" r="1.25" style="--d:0.27s"/><circle cx="105.6" cy="135.9" r="1.25" style="--d:0.27s"/><circle cx="116.6" cy="135.9" r="1.25" style="--d:0.27s"/><circle cx="127.6" cy="135.9" r="1.25" style="--d:0.27s"/><circle cx="138.6" cy="135.9" r="1.25" style="--d:0.27s"/><circle cx="149.6" cy="135.9" r="1.25" style="--d:0.27s"/><circle cx="160.6" cy="135.9" r="1.25" style="--d:0.27s"/><circle cx="171.6" cy="135.9" r="1.25" style="--d:0.27s"/><circle cx="182.6" cy="135.9" r="1.25" style="--d:0.27s"/><circle cx="193.6" cy="135.9" r="1.25" style="--d:0.27s"/><circle cx="204.6" cy="135.9" r="1.25" style="--d:0.27s"/><circle cx="67.1" cy="145.4" r="1.25" style="--d:0.33s"/><circle cx="122.1" cy="145.4" r="1.25" style="--d:0.33s"/><circle cx="133.1" cy="145.4" r="1.25" style="--d:0.33s"/><circle cx="144.1" cy="145.4" r="1.25" style="--d:0.33s"/><circle cx="155.1" cy="145.4" r="1.25" style="--d:0.33s"/><circle cx="210.1" cy="145.4" r="1.25" style="--d:0.33s"/><circle cx="61.6" cy="154.9" r="1.25" style="--d:0.40s"/><circle cx="94.6" cy="154.9" r="1.25" style="--d:0.40s"/><circle cx="105.6" cy="154.9" r="1.25" style="--d:0.40s"/><circle cx="127.6" cy="154.9" r="1.25" style="--d:0.40s"/><circle cx="138.6" cy="154.9" r="1.25" style="--d:0.40s"/><circle cx="149.6" cy="154.9" r="1.25" style="--d:0.40s"/><circle cx="171.6" cy="154.9" r="1.25" style="--d:0.40s"/><circle cx="182.6" cy="154.9" r="1.25" style="--d:0.40s"/><circle cx="215.6" cy="154.9" r="1.25" style="--d:0.40s"/><circle cx="67.1" cy="164.4" r="1.25" style="--d:0.47s"/><circle cx="78.1" cy="164.4" r="1.25" style="--d:0.47s"/><circle cx="122.1" cy="164.4" r="1.25" style="--d:0.47s"/><circle cx="155.1" cy="164.4" r="1.25" style="--d:0.47s"/><circle cx="199.1" cy="164.4" r="1.25" style="--d:0.47s"/><circle cx="210.1" cy="164.4" r="1.25" style="--d:0.47s"/><circle cx="61.6" cy="174.0" r="1.25" style="--d:0.53s"/><circle cx="72.6" cy="174.0" r="1.25" style="--d:0.53s"/><circle cx="138.6" cy="174.0" r="1.25" style="--d:0.53s"/><circle cx="204.6" cy="174.0" r="1.25" style="--d:0.53s"/><circle cx="215.6" cy="174.0" r="1.25" style="--d:0.53s"/><circle cx="67.1" cy="183.5" r="1.25" style="--d:0.60s"/><circle cx="78.1" cy="183.5" r="1.25" style="--d:0.60s"/><circle cx="89.1" cy="183.5" r="1.25" style="--d:0.60s"/><circle cx="111.1" cy="183.5" r="1.25" style="--d:0.60s"/><circle cx="122.1" cy="183.5" r="1.25" style="--d:0.60s"/><circle cx="155.1" cy="183.5" r="1.25" style="--d:0.60s"/><circle cx="166.1" cy="183.5" r="1.25" style="--d:0.60s"/><circle cx="188.1" cy="183.5" r="1.25" style="--d:0.60s"/><circle cx="199.1" cy="183.5" r="1.25" style="--d:0.60s"/><circle cx="210.1" cy="183.5" r="1.25" style="--d:0.60s"/><circle cx="61.6" cy="193.0" r="1.25" style="--d:0.67s"/><circle cx="72.6" cy="193.0" r="1.25" style="--d:0.67s"/><circle cx="83.6" cy="193.0" r="1.25" style="--d:0.67s"/><circle cx="94.6" cy="193.0" r="1.25" style="--d:0.67s"/><circle cx="105.6" cy="193.0" r="1.25" style="--d:0.67s"/><circle cx="116.6" cy="193.0" r="1.25" style="--d:0.67s"/><circle cx="138.6" cy="193.0" r="1.25" style="--d:0.67s"/><circle cx="160.6" cy="193.0" r="1.25" style="--d:0.67s"/><circle cx="171.6" cy="193.0" r="1.25" style="--d:0.67s"/><circle cx="182.6" cy="193.0" r="1.25" style="--d:0.67s"/><circle cx="193.6" cy="193.0" r="1.25" style="--d:0.67s"/><circle cx="204.6" cy="193.0" r="1.25" style="--d:0.67s"/><circle cx="215.6" cy="193.0" r="1.25" style="--d:0.67s"/><circle cx="138.5" cy="201.2" r="1.25" style="--d:0.72s"/><circle cx="67.1" cy="202.5" r="1.25" style="--d:0.73s"/><circle cx="78.1" cy="202.5" r="1.25" style="--d:0.73s"/><circle cx="89.1" cy="202.5" r="1.25" style="--d:0.73s"/><circle cx="100.1" cy="202.5" r="1.25" style="--d:0.73s"/><circle cx="111.1" cy="202.5" r="1.25" style="--d:0.73s"/><circle cx="122.1" cy="202.5" r="1.25" style="--d:0.73s"/><circle cx="155.1" cy="202.5" r="1.25" style="--d:0.73s"/><circle cx="166.1" cy="202.5" r="1.25" style="--d:0.73s"/><circle cx="177.1" cy="202.5" r="1.25" style="--d:0.73s"/><circle cx="188.1" cy="202.5" r="1.25" style="--d:0.73s"/><circle cx="199.1" cy="202.5" r="1.25" style="--d:0.73s"/><circle cx="210.1" cy="202.5" r="1.25" style="--d:0.73s"/><circle cx="72.6" cy="212.1" r="1.25" style="--d:0.80s"/><circle cx="83.6" cy="212.1" r="1.25" style="--d:0.80s"/><circle cx="94.6" cy="212.1" r="1.25" style="--d:0.80s"/><circle cx="105.6" cy="212.1" r="1.25" style="--d:0.80s"/><circle cx="116.6" cy="212.1" r="1.25" style="--d:0.80s"/><circle cx="127.6" cy="212.1" r="1.25" style="--d:0.80s"/><circle cx="138.6" cy="212.1" r="1.25" style="--d:0.80s"/><circle cx="149.6" cy="212.1" r="1.25" style="--d:0.80s"/><circle cx="160.6" cy="212.1" r="1.25" style="--d:0.80s"/><circle cx="171.6" cy="212.1" r="1.25" style="--d:0.80s"/><circle cx="182.6" cy="212.1" r="1.25" style="--d:0.80s"/><circle cx="193.6" cy="212.1" r="1.25" style="--d:0.80s"/><circle cx="204.6" cy="212.1" r="1.25" style="--d:0.80s"/><circle cx="67.1" cy="221.6" r="1.25" style="--d:0.87s"/><circle cx="78.1" cy="221.6" r="1.25" style="--d:0.87s"/><circle cx="89.1" cy="221.6" r="1.25" style="--d:0.87s"/><circle cx="100.1" cy="221.6" r="1.25" style="--d:0.87s"/><circle cx="111.1" cy="221.6" r="1.25" style="--d:0.87s"/><circle cx="166.1" cy="221.6" r="1.25" style="--d:0.87s"/><circle cx="177.1" cy="221.6" r="1.25" style="--d:0.87s"/><circle cx="188.1" cy="221.6" r="1.25" style="--d:0.87s"/><circle cx="199.1" cy="221.6" r="1.25" style="--d:0.87s"/><circle cx="210.1" cy="221.6" r="1.25" style="--d:0.87s"/><circle cx="138.5" cy="224.0" r="1.25" style="--d:0.88s"/><circle cx="72.6" cy="231.1" r="1.25" style="--d:0.93s"/><circle cx="83.6" cy="231.1" r="1.25" style="--d:0.93s"/><circle cx="94.6" cy="231.1" r="1.25" style="--d:0.93s"/><circle cx="105.6" cy="231.1" r="1.25" style="--d:0.93s"/><circle cx="116.6" cy="231.1" r="1.25" style="--d:0.93s"/><circle cx="127.6" cy="231.1" r="1.25" style="--d:0.93s"/><circle cx="149.6" cy="231.1" r="1.25" style="--d:0.93s"/><circle cx="160.6" cy="231.1" r="1.25" style="--d:0.93s"/><circle cx="171.6" cy="231.1" r="1.25" style="--d:0.93s"/><circle cx="182.6" cy="231.1" r="1.25" style="--d:0.93s"/><circle cx="193.6" cy="231.1" r="1.25" style="--d:0.93s"/><circle cx="204.6" cy="231.1" r="1.25" style="--d:0.93s"/><circle cx="67.1" cy="240.6" r="1.25" style="--d:1.00s"/><circle cx="78.1" cy="240.6" r="1.25" style="--d:1.00s"/><circle cx="89.1" cy="240.6" r="1.25" style="--d:1.00s"/><circle cx="100.1" cy="240.6" r="1.25" style="--d:1.00s"/><circle cx="111.1" cy="240.6" r="1.25" style="--d:1.00s"/><circle cx="122.1" cy="240.6" r="1.25" style="--d:1.00s"/><circle cx="133.1" cy="240.6" r="1.25" style="--d:1.00s"/><circle cx="144.1" cy="240.6" r="1.25" style="--d:1.00s"/><circle cx="155.1" cy="240.6" r="1.25" style="--d:1.00s"/><circle cx="166.1" cy="240.6" r="1.25" style="--d:1.00s"/><circle cx="177.1" cy="240.6" r="1.25" style="--d:1.00s"/><circle cx="188.1" cy="240.6" r="1.25" style="--d:1.00s"/><circle cx="199.1" cy="240.6" r="1.25" style="--d:1.00s"/><circle cx="210.1" cy="240.6" r="1.25" style="--d:1.00s"/><circle cx="138.5" cy="246.8" r="1.25" style="--d:1.04s"/><circle cx="72.6" cy="250.2" r="1.25" style="--d:1.07s"/><circle cx="83.6" cy="250.2" r="1.25" style="--d:1.07s"/><circle cx="94.6" cy="250.2" r="1.25" style="--d:1.07s"/><circle cx="182.6" cy="250.2" r="1.25" style="--d:1.07s"/><circle cx="193.6" cy="250.2" r="1.25" style="--d:1.07s"/><circle cx="204.6" cy="250.2" r="1.25" style="--d:1.07s"/><circle cx="78.1" cy="259.7" r="1.25" style="--d:1.13s"/><circle cx="89.1" cy="259.7" r="1.25" style="--d:1.13s"/><circle cx="100.1" cy="259.7" r="1.25" style="--d:1.13s"/><circle cx="111.1" cy="259.7" r="1.25" style="--d:1.13s"/><circle cx="122.1" cy="259.7" r="1.25" style="--d:1.13s"/><circle cx="133.1" cy="259.7" r="1.25" style="--d:1.13s"/><circle cx="144.1" cy="259.7" r="1.25" style="--d:1.13s"/><circle cx="155.1" cy="259.7" r="1.25" style="--d:1.13s"/><circle cx="166.1" cy="259.7" r="1.25" style="--d:1.13s"/><circle cx="177.1" cy="259.7" r="1.25" style="--d:1.13s"/><circle cx="188.1" cy="259.7" r="1.25" style="--d:1.13s"/><circle cx="199.1" cy="259.7" r="1.25" style="--d:1.13s"/><circle cx="83.6" cy="269.2" r="1.25" style="--d:1.20s"/><circle cx="94.6" cy="269.2" r="1.25" style="--d:1.20s"/><circle cx="105.6" cy="269.2" r="1.25" style="--d:1.20s"/><circle cx="116.6" cy="269.2" r="1.25" style="--d:1.20s"/><circle cx="160.6" cy="269.2" r="1.25" style="--d:1.20s"/><circle cx="171.6" cy="269.2" r="1.25" style="--d:1.20s"/><circle cx="182.6" cy="269.2" r="1.25" style="--d:1.20s"/><circle cx="193.6" cy="269.2" r="1.25" style="--d:1.20s"/><circle cx="138.5" cy="269.6" r="1.25" style="--d:1.20s"/><circle cx="100.1" cy="278.7" r="1.25" style="--d:1.27s"/><circle cx="111.1" cy="278.7" r="1.25" style="--d:1.27s"/><circle cx="122.1" cy="278.7" r="1.25" style="--d:1.27s"/><circle cx="133.1" cy="278.7" r="1.25" style="--d:1.27s"/><circle cx="144.1" cy="278.7" r="1.25" style="--d:1.27s"/><circle cx="155.1" cy="278.7" r="1.25" style="--d:1.27s"/><circle cx="166.1" cy="278.7" r="1.25" style="--d:1.27s"/><circle cx="177.1" cy="278.7" r="1.25" style="--d:1.27s"/><circle cx="91.1" cy="279.3" r="1.25" style="--d:1.27s"/><circle cx="186.2" cy="279.3" r="1.25" style="--d:1.27s"/><circle cx="105.6" cy="288.3" r="1.25" style="--d:1.33s"/><circle cx="116.6" cy="288.3" r="1.25" style="--d:1.33s"/><circle cx="127.6" cy="288.3" r="1.25" style="--d:1.33s"/><circle cx="138.6" cy="288.3" r="1.25" style="--d:1.33s"/><circle cx="149.6" cy="288.3" r="1.25" style="--d:1.33s"/><circle cx="160.6" cy="288.3" r="1.25" style="--d:1.33s"/><circle cx="171.6" cy="288.3" r="1.25" style="--d:1.33s"/><circle cx="122.1" cy="297.8" r="1.25" style="--d:1.40s"/><circle cx="133.1" cy="297.8" r="1.25" style="--d:1.40s"/><circle cx="144.1" cy="297.8" r="1.25" style="--d:1.40s"/><circle cx="155.1" cy="297.8" r="1.25" style="--d:1.40s"/></g><line class="o2-ov-ojo" x1="3" y1="172.25" x2="273" y2="172.25"/><circle class="o2-ov-pt" cx="97.75" cy="172.25" r="3.2"/><circle class="o2-ov-pt" cx="179.5" cy="172.25" r="3.2"/></svg><span class="o2-guia-l a">Altura de los ojos</span><span class="o2-guia-l b">Expresión neutra</span></div>
+        <div class="onb2-nav"><button class="btn btn-ghost-w" type="button" data-ir="r2">Atrás</button><button class="btn btn-light" type="button" data-ir="frente">Estoy listo <span aria-hidden="true">→</span></button></div>
+      </section>
+
+      <!-- 2.4 -->
+      <section class="o2" data-o="frente" data-etapa="Tus fotos">
+        <h2 class="onb2-h">Primero, tu foto de frente.</h2>
+        <p class="onb2-sub">Cara relajada, boca cerrada, cabello detrás de las orejas.</p>
+        <label class="onb2-drop" id="o2DropFrente"><input type="file" accept="image/*" aria-label="Foto de frente"><span class="o2-gh o2-ilus" aria-hidden="true"><img class="ilus frente" src="/assets/img/onb/ilus-frente.svg" alt="" width="240" height="320"><i class="scan"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></span><span class="onb2-drop-in"><span class="o2-up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V5M7.5 9.5 12 5l4.5 4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Subir foto</span></span></label>
+        <label class="btn btn-ghost-w btn-block onb2-cam"><input type="file" accept="image/*" capture="environment" aria-label="Tomar foto de frente">Tomar foto con mi cámara</label>
+        <p class="hint onb2-solo">¿Estás solo? Una selfie también sirve: brazo estirado y el celular a la altura de tus ojos.</p>
+        <p class="hint onb2-desk">¿Estás en computadora? Toma la foto con tu celular y súbela aquí, o abre resalta.co/analisis en tu celular.</p>
+        <p class="onb2-fino">Al subir tus fotos confirmas que tienes 18 años o más y aceptas que las usemos solo para tu análisis. Son privadas y las borras cuando quieras. <a href="/privacidad" target="_blank">Privacidad</a></p>
+        <div class="msg" id="o2FrenteMsg"></div>
+        <div class="onb2-nav"><button class="btn btn-ghost-w" type="button" data-ir="r3">Atrás</button><button class="btn btn-light" type="button" id="o2FrenteOk" disabled>Continuar <span aria-hidden="true">→</span></button></div>
+      </section>
+
+      <!-- 2.5 -->
+      <section class="o2" data-o="perfil-como" data-etapa="Tus fotos">
+        <h2 class="onb2-h">Ahora, tu perfil.</h2>
+        <p class="onb2-sub">Gira hasta que ya no se vea tu otra ceja. Que se vean tu oreja y tu mandíbula. Igual a 2 metros y a la altura de tus ojos.</p>
+        <div class="o2-cmp">
+          <figure class="no"><picture><source srcset="/assets/img/onb/perfil-no.webp" type="image/webp"><img src="/assets/img/onb/perfil-no.jpg" alt="Perfil girado de menos: se ven las dos cejas" width="600" height="750" decoding="async"></picture><figcaption><b>Así no</b><span>Se ve tu otra ceja</span></figcaption></figure>
+          <figure class="si"><span class="o2-pic"><picture><source srcset="/assets/img/onb/perfil-si.webp" type="image/webp"><img src="/assets/img/onb/perfil-si.jpg" alt="Perfil completo con la oreja y la mandíbula visibles" width="600" height="750" decoding="async"></picture><svg class="o2-ov" viewBox="0 0 100 125.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="o2-ov-perfil" d="M37.04,24.67 L37.04,25.50 L36.38,26.33 L35.94,27.17 L35.50,28.00 L35.13,28.83 L34.77,29.67 L34.48,30.50 L34.17,31.33 L33.80,32.17 L33.49,33.00 L33.04,33.83 L32.63,34.67 L32.21,35.50 L31.90,36.33 L31.70,37.17 L31.66,38.00 L31.45,38.83 L31.07,39.67 L31.34,40.50 L31.90,41.33 L32.00,42.17 L31.83,43.00 L31.39,43.83 L30.74,44.67 L30.12,45.50 L29.33,46.33 L28.56,47.17 L27.84,48.00 L27.16,48.83 L26.49,49.67 L25.85,50.50 L25.24,51.33 L24.73,52.17 L24.30,53.00 L24.02,53.83 L23.87,54.67 L24.07,55.50 L24.41,56.33 L25.23,57.17 L27.38,58.00 L28.30,58.83 L28.20,59.67 L28.16,60.50 L27.96,61.33 L27.57,62.17 L27.50,63.00 L27.53,63.83 L28.02,64.67 L28.61,65.50 L28.30,66.33 L28.07,67.17 L28.15,68.00 L28.67,68.83 L29.17,69.67 L29.62,70.50 L29.93,71.33 L29.83,72.17 L29.52,73.00 L29.34,73.83 L29.33,74.67 L29.33,75.50 L29.44,76.33 L29.67,77.17 L30.15,78.00 L30.91,78.83 L32.52,79.67 L36.62,80.50 L40.83,81.33 L42.82,82.17 L43.52,83.00 L44.04,83.83 L44.46,84.67 L44.88,85.50 L45.44,86.33 L46.03,87.17 L46.77,88.00 L47.37,88.83 L47.75,89.67 L48.13,90.50 L48.44,91.33 L48.76,92.17 L48.83,92.67" pathLength="1"/></svg></span><figcaption><b>Así sí</b><span>Perfil completo</span></figcaption></figure>
+        </div>
+        <div class="onb2-nav"><button class="btn btn-ghost-w" type="button" data-ir="frente">Atrás</button><button class="btn btn-light" type="button" data-ir="perfil">Entendido <span aria-hidden="true">→</span></button></div>
+      </section>
+
+      <!-- 2.6 -->
+      <section class="o2" data-o="perfil" data-etapa="Tus fotos">
+        <h2 class="onb2-h">Tu foto de perfil.</h2>
+        <p class="onb2-sub">De cualquier lado, con la cabeza derecha.</p>
+        <label class="onb2-drop" id="o2DropPerfil"><input type="file" accept="image/*" aria-label="Foto de perfil"><span class="o2-gh o2-ilus" aria-hidden="true"><img class="ilus perfil" src="/assets/img/onb/ilus-perfil.svg" alt="" width="240" height="320"><i class="scan"></i><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></span><span class="onb2-drop-in"><span class="o2-up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V5M7.5 9.5 12 5l4.5 4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Subir foto</span></span></label>
+        <label class="btn btn-ghost-w btn-block onb2-cam"><input type="file" accept="image/*" capture="environment" aria-label="Tomar foto de perfil">Tomar foto con mi cámara</label>
+        <p class="hint onb2-desk">¿Estás en computadora? Toma la foto con tu celular y súbela aquí, o abre resalta.co/analisis en tu celular.</p>
+        <div class="msg" id="o2PerfilMsg"></div>
+        <div class="onb2-nav"><button class="btn btn-ghost-w" type="button" data-ir="perfil-como">Atrás</button><button class="btn btn-light" type="button" id="o2Medir" disabled>Medir mi cara <span aria-hidden="true">→</span></button></div>
+      </section>
+
+      <!-- Bloques 3 y 4: una pregunta por pantalla -->
+      <section class="o2" data-o="preguntas">
+        <span class="onb2-chip" id="o2Chip"><i></i><span>Midiendo tu cara</span><b class="onb2-dots" aria-hidden="true"></b></span>
+        <form id="o2Form" novalidate>
+          <div class="o2q" data-k="sexo" data-etapa="Mientras medimos tu cara"><h2 class="onb2-h">¿Eres hombre o mujer?</h2><p class="onb2-sub">Las proporciones ideales cambian entre hombres y mujeres.</p>
+            <div class="onb2-ops" data-name="sexo"><button type="button" data-v="hombre">Hombre</button><button type="button" data-v="mujer">Mujer</button></div></div>
+          <div class="o2q" data-k="edad" data-etapa="Mientras medimos tu cara"><h2 class="onb2-h">¿Cuántos años tienes?</h2><p class="onb2-sub">Ajustamos las referencias a tu edad real.</p>
+            <input class="onb2-in" name="edad" type="number" inputmode="numeric" min="1" max="99" placeholder="Edad"></div>
+          <div class="o2q" data-k="ubicacion" data-etapa="Mientras medimos tu cara"><h2 class="onb2-h">¿Dónde vives?</h2><p class="onb2-sub">Lo que se considera atractivo cambia según la región.</p>
+            <div class="onb2-pais"><input class="onb2-in" id="o2PaisTxt" type="text" autocomplete="off" placeholder="Escribe tu país" aria-label="País" role="combobox" aria-expanded="false" aria-controls="o2PaisLista"><input type="hidden" name="pais"><ul class="onb2-pais-l" id="o2PaisLista" role="listbox" hidden></ul></div>
+            <input class="onb2-in" name="ciudad" type="text" maxlength="60" autocomplete="address-level2" placeholder="Ciudad">
+            <button class="onb2-detect" type="button" id="o2Detect">→ Detectar mi ubicación</button></div>
+          <div class="o2q" data-k="frecuencia" data-etapa="Mientras medimos tu cara"><h2 class="onb2-h">¿Qué tanto piensas en tu apariencia?</h2>
+            <div class="onb2-ops" data-name="frecuencia"><button type="button">Casi nunca</button><button type="button">Algunos días</button><button type="button">Casi todos los días</button><button type="button">Todos los días</button></div></div>
+          <div class="o2q" data-k="objetivo" data-etapa="Mientras medimos tu cara"><h2 class="onb2-h">¿Qué buscas?</h2><p class="onb2-sub">Elige todas las que quieras.</p>
+            <div class="onb2-ops multi" data-name="objetivo"><button type="button">Saber cómo califica mi cara</button><button type="button">Un plan para verme mejor</button><button type="button">Ver cómo me podría ver</button><button type="button">Decidir sobre un procedimiento</button><button type="button">Verme más joven</button><button type="button">Todavía no sé</button></div></div>
+          <div class="o2q" data-k="procedimientos" data-etapa="Mientras medimos tu cara"><h2 class="onb2-h">¿Qué tan lejos quieres llegar?</h2>
+            <div class="onb2-ops" data-name="procedimientos"><button type="button">Solo cambios sin procedimientos</button><button type="button">Abierto a procedimientos sin cirugía</button><button type="button">Abierto a todo, incluida cirugía</button></div></div>
+          <div class="o2q" data-k="presupuesto_procedimientos" data-cond="proc" data-etapa="Mientras medimos tu cara"><h2 class="onb2-h">¿Cuánto podrías invertir en procedimientos?</h2><p class="onb2-sub">En total, no al mes.</p>
+            <div class="onb2-ops" data-name="presupuesto_procedimientos"><button type="button">Menos de $10,000 MXN</button><button type="button">$10,000 a $30,000 MXN</button><button type="button">$30,000 a $80,000 MXN</button><button type="button">Más de $80,000 MXN</button><button type="button">Todavía no sé</button></div></div>
+          <div class="o2q" data-k="presupuesto" data-etapa="Mientras medimos tu cara"><h2 class="onb2-h">¿Cuánto podrías invertir al mes en tu cuidado diario?</h2>
+            <div class="onb2-ops" data-name="presupuesto"><button type="button">Menos de $500 MXN</button><button type="button">$500 a $2,000 MXN</button><button type="button">$2,000 a $5,000 MXN</button><button type="button">Más de $5,000 MXN</button></div></div>
+          <div class="o2q" data-k="tiempo" data-etapa="Mientras medimos tu cara"><h2 class="onb2-h">¿Cuánto tiempo al día le puedes dedicar?</h2>
+            <div class="onb2-ops" data-name="tiempo"><button type="button">5 minutos</button><button type="button">15 minutos</button><button type="button">30 minutos o más</button></div></div>
+          <div class="o2q" data-k="molestia" data-etapa="Mientras medimos tu cara"><h2 class="onb2-h">¿Algo que te moleste en especial?</h2><p class="onb2-sub">Elige todas las que quieras.</p>
+            <div class="onb2-ops multi dos" data-name="molestia"><button type="button">Ojos y ojeras</button><button type="button">Nariz</button><button type="button">Mandíbula y mentón</button><button type="button">Peso o cara hinchada</button><button type="button">Pérdida de cabello o entradas</button><button type="button">Acné y manchas</button><button type="button">Arrugas y líneas de expresión</button><button type="button">Cejas y barba</button><button type="button">Dientes y sonrisa</button><button type="button">Nada en especial</button></div></div>
+          <div class="o2q" data-k="notas" data-etapa="Tu análisis está listo"><h2 class="onb2-h">¿Algo más que debamos saber?</h2><p class="onb2-sub">Opcional. Por ejemplo: tengo acné, se me está cayendo el pelo, quiero bajar de peso.</p>
+            <textarea class="onb2-in" name="notas" maxlength="600" placeholder="Escribe aquí"></textarea></div>
+        </form>
+        <div class="msg" id="o2QMsg"></div>
+        <div class="onb2-nav"><button class="btn btn-ghost-w" type="button" id="o2QAtras">Atrás</button><button class="btn btn-light" type="button" id="o2QSig">Continuar <span aria-hidden="true">→</span></button></div>
+      </section>
+
+      <!-- Menor de edad -->
+      <section class="o2" data-o="menor">
+        <h2 class="onb2-h">Resalta es solo para mayores de 18 años.</h2>
+        <p class="onb2-sub">Borramos tus fotos y tus respuestas. Gracias por tu interés.</p>
+        <div class="onb2-nav fin"><a class="btn btn-light" href="/">Volver al inicio</a></div>
+      </section>
+
+      <!-- 5.1 -->
+      <section class="o2" data-o="cuenta" data-etapa="Último paso" data-sinbarra>
+        <form id="o2Cuenta" data-paso="1" novalidate>
+          <div class="o2c on" data-c="1">
+            <h2 class="onb2-h">Tu análisis está listo.</h2>
+            <p class="onb2-sub">Crea tu cuenta para verlo. Primero, ¿cómo te llamas?</p>
+            <div class="onb2-res"><img id="o2ResFoto" alt="Tu foto de frente"><div><span class="label">Tu calificación</span><b class="onb2-borroso mono">••• / 10</b><small>Tu armonía de frente está lista</small></div></div>
+            <input class="onb2-in" name="nombre" type="text" autocomplete="given-name" maxlength="60" placeholder="Tu nombre" enterkeyhint="next">
+          </div>
+          <div class="o2c" data-c="2">
+            <h2 class="onb2-h">Mucho gusto, <span data-o2-nombre></span>. ¿Cuál es tu correo?</h2>
+            <p class="onb2-sub">Al terminar entras directo a tu análisis.</p>
+            <input class="onb2-in" name="email" type="email" autocomplete="email" inputmode="email" placeholder="tu@correo.com" enterkeyhint="next">
+          </div>
+          <div class="o2c" data-c="3">
+            <h2 class="onb2-h">Crea tu contraseña.</h2>
+            <p class="onb2-sub">Con ella entras a tu análisis desde cualquier dispositivo.</p>
+            <input class="onb2-in" name="clave" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" enterkeyhint="go">
+            <p class="onb2-legal">Al continuar aceptas los <a href="/terminos" target="_blank">términos</a> y el <a href="/privacidad" target="_blank">aviso de privacidad</a>.</p>
+          </div>
+          <div class="msg" id="o2CuentaMsg"></div>
+          <div class="onb2-nav"><button class="btn btn-ghost-w" type="button" id="o2CAtras" hidden>Atrás</button><button class="btn btn-light" type="submit" id="o2CSig">Continuar <span aria-hidden="true">→</span></button></div>
+          <div class="o2c-google" data-c="1"><p class="onb2-o">o</p><button class="btn btn-ghost-w btn-block" type="button" id="o2Google">Continuar con Google</button></div>
+        </form>
+      </section>
+
+      <!-- 7.2 -->
+      <section class="o2" data-o="existe" data-etapa="Tu análisis está listo" data-sinbarra>
+        <h2 class="onb2-h">Ya tienes una cuenta con este correo.</h2>
+        <p class="onb2-sub">Entra y guardamos este análisis en tu cuenta, junto a los anteriores.</p>
+        <form id="o2Existe" novalidate>
+          <input class="onb2-in" name="email" type="email" autocomplete="email" placeholder="tu@correo.com">
+          <input class="onb2-in" name="clave" type="password" autocomplete="current-password" placeholder="Contraseña">
+          <p class="onb2-link izq"><a href="/cuenta?modo=recuperar" id="o2Olvide">¿Olvidaste tu contraseña?</a></p>
+          <button class="btn btn-ghost-w btn-block" type="button" id="o2Google2">Continuar con Google</button>
+          <div class="msg" id="o2ExisteMsg"></div>
+          <div class="onb2-nav fin"><button class="btn btn-light" type="submit">Entrar y ver mi resultado <span aria-hidden="true">→</span></button></div>
+          <p class="onb2-link"><a href="#" id="o2OtroCorreo">¿No es tu cuenta? Usa otro correo</a></p>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>

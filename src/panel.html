@@ -1,0 +1,420 @@
+<main class="app-main">
+  <div class="wrap" style="max-width:1080px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:32px">
+      <div><span class="label">Mi cuenta</span><h1 style="font-size:44px;margin-top:8px">Hola, <span id="who">…</span><span class="p2-plan" id="p2Badge" hidden></span></h1></div>
+      <div class="p2-head-acc" style="display:flex;gap:10px"><a class="btn btn-primary" href="/analisis">Nuevo análisis</a><button class="btn btn-ghost" id="logout">Cerrar sesión</button></div>
+    </div>
+
+    <div class="acceso card" id="acceso" hidden></div>
+    <div class="card cu-aviso" id="cuerpoAviso" hidden>
+      <div><p class="label">Tu seguimiento incluye tu plan de cuerpo</p><p class="hint">Llena tus datos y sube tus fotos de físico para recibir tu plan de nutrición y ejercicio.</p></div>
+      <button type="button" class="btn btn-primary" id="cuerpoIr">Llenar mis datos</button>
+    </div>
+    <div class="card" id="ordersCard">
+      <div class="orders-h"><p class="label">Tus análisis</p><button type="button" class="orders-tg" id="ordersTg" hidden></button></div>
+      <div id="orders"><p class="hint" style="padding:18px 0">Cargando…</p></div>
+    </div>
+
+    <!-- Beta 2: vista previa de un análisis sin pagar -->
+    <section id="vp" class="vp" hidden>
+      <div class="vp-tabs" role="tablist" aria-label="Secciones de tu análisis">
+        <button type="button" class="on" data-vp-tab="inicio">Resumen</button><button type="button" data-vp-tab="analisis">Análisis</button><button type="button" data-vp-tab="plan">Plan 🔒</button><button type="button" data-vp-tab="simular">Simular 🔒</button><button type="button" data-vp-tab="chat">Resalta GPT 🔒</button>
+      </div>
+      <div id="vpRes">
+      <p class="label" id="vpFecha">Vista previa</p>
+      <h2 class="vp-h">Tu análisis facial</h2>
+      <div class="vp-pilares">
+        <div class="vp-pil vp-abre" data-vp-tab="analisis" role="button" tabindex="0"><div class="vp-pil-t"><b>Armonía</b><span class="vp-tag">Gratis</span></div><p class="vp-num mono"><span id="vpArm">–</span><small> / 10</small></p><p class="hint">Proporciones y ángulos de frente</p><p class="vp-pct" id="vpPct"></p></div>
+        <div class="vp-pil lock" data-vp-pil="angularidad" role="button" tabindex="0"><div class="vp-pil-t"><b>Angularidad</b><span>🔒</span></div><p class="vp-num mono borroso">•••<small> / 10</small></p><p class="hint">Pómulos, mandíbula, mentón y cuello</p><span class="vp-unl">Ver qué incluye</span></div>
+        <div class="vp-pil lock" data-vp-pil="dimorfismo" role="button" tabindex="0"><div class="vp-pil-t"><b>Dimorfismo</b><span>🔒</span></div><p class="vp-num mono borroso">•••<small> / 10</small></p><p class="hint">Qué tanto tus rasgos se leen como de tu sexo</p><span class="vp-unl">Ver qué incluye</span></div>
+        <div class="vp-pil lock" data-vp-pil="rasgos" role="button" tabindex="0"><div class="vp-pil-t"><b>Rasgos</b><span>🔒</span></div><p class="vp-num mono borroso">•••<small> / 10</small></p><p class="hint">Piel, ojos, cejas, nariz, cabello y sonrisa</p><span class="vp-unl">Ver qué incluye</span></div>
+      </div>
+      <div class="card vp-gen">
+        <div><p class="label">Calificación general</p><p class="vp-num mono borroso">•••<small> / 10</small></p></div>
+        <span class="vp-flecha" aria-hidden="true">→</span>
+        <div><p class="label">Tu potencial</p><p class="vp-num mono borroso">•••<small> / 10</small></p></div>
+        <button type="button" class="btn btn-primary" data-vp-lock>🔒 Ver mi calificación</button>
+      </div>
+      <div class="card vp-arm">
+        <div class="vp-foto"><canvas id="vpCanvas" role="img" aria-label="Tu foto de frente con tus tercios marcados"></canvas></div>
+        <div>
+          <div class="vp-pil-t"><div><p class="label">Armonía de frente</p><p class="hint" id="vpArmN"></p></div><span class="vp-tag">Gratis</span></div>
+          <svg class="vp-curva" id="vpCurva" viewBox="0 0 400 130" role="img" aria-label="Tu lugar en la curva de la población"></svg>
+          <div class="vp-medidas" id="vpMedidas"></div>
+          <button type="button" class="vp-mas" data-vp-tab="analisis" id="vpMas">🔒 Ver todas tus medidas</button>
+        </div>
+      </div>
+      <div id="vpTeas"></div>
+      </div>
+      <div id="vpAn" hidden></div>
+      <div id="vpPlan" class="vpl" hidden>
+        <div class="vpl-hero">
+          <p class="vpl-eyebrow">Plan de mejora <span class="vpl-pill">Completo</span></p>
+          <h2 class="vpl-t">Tu calificación, y el plan que la sube.</h2>
+          <p class="vpl-sub" id="vplSub">Cada paso con su precio, en orden y con cuánto te sube, antes de que gastes un peso.</p>
+          <button type="button" class="btn btn-primary vpl-btn" data-vp-lock>Desbloquear mi plan <span aria-hidden="true">→</span></button>
+        </div>
+        <div id="vplTuyo"></div>
+        <div class="vpl-video"><p class="vpl-vt">Así se ve tu plan por dentro</p>
+          <div class="vpl-demo"><div class="vpl-bar"><i></i><i></i><i></i><span>resalta.co / plan</span></div>
+          <video class="vpl-vid" muted loop playsinline preload="none" poster="/assets/img/plan-dentro.jpg?v=3" data-src="/assets/video/plan-dentro.mp4?v=3" data-src-movil="/assets/video/plan-dentro-movil.mp4?v=1" data-poster-movil="/assets/img/plan-dentro-movil.jpg?v=1" aria-label="Recorrido por la pestaña Plan del análisis completo"></video></div></div>
+        <div class="vpl-feat">
+          <div class="vpl-f"><span class="vpl-fi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><b>Puntaje proyectado</b><p class="hint">Cuánto te sube cada paso.</p></div>
+          <div class="vpl-f"><span class="vpl-fi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.6-1-1.700-1.500-3-1.500-1.700 0-3 .8-3 2.100 0 2.900 6 1.500 6 4.400 0 1.300-1.300 2.100-3 2.100-1.400 0-2.500-.6-3-1.600M12 6v12"/></svg></span><b>Costos reales</b><p class="hint">Rango de precio de cada paso.</p></div>
+          <div class="vpl-f"><span class="vpl-fi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h11M10 12h11M10 18h11"/><path d="M3.500 5.500 5 4.500V8M3.500 11h2.500l-2.500 3H6M3.500 17H6v3H3.500"/></svg></span><b>En orden</b><p class="hint">Lo sencillo primero, la cirugía al final.</p></div>
+          <div class="vpl-f"><span class="vpl-fi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.500l1.800 1.800L8 5M3 15.500l1.800 1.800L8 14M12 7h9M12 16h9"/></svg></span><b>Con seguimiento</b><p class="hint">Marca cada paso que hagas.</p></div>
+        </div>
+        <div class="vpl-precio card">
+          <div class="vpl-pr-a">
+            <p class="vpl-eyebrow">Resalta <span class="vpl-pill">Completo</span></p>
+            <p class="vpl-pr-n"><span data-price="hard">$499</span> <small><span data-moneda>MXN</span> · pago único</small></p>
+            <p class="vpl-pr-o">o el Esencial por <b data-price="soft">$199</b>, si solo quieres conocer tu cara completa</p>
+            <div class="vpl-pr-b"><button type="button" class="btn btn-primary" data-vpm-pagar="hard">Desbloquear Completo <span aria-hidden="true">→</span></button><button type="button" class="btn btn-ghost" data-vp-lock>Comparar planes</button></div>
+            <div class="msg" data-pago-msg></div>
+            <p class="vpl-pr-pie">Un solo pago, sin suscripción. Tu análisis se queda en tu cuenta para siempre.</p>
+          </div>
+          <ul class="vpl-pr-l"><li>Tu plan completo, en orden y con lo que te sube</li><li>Simulador con 35 tratamientos</li><li>Resalta GPT con tus medidas</li><li>Qué procedimientos sí tienen sentido para ti</li><li>Tu potencial y tu edad visual</li><li>Reporte en PDF</li></ul>
+        </div>
+      </div>
+      <div id="vpSim" class="vpl vps" hidden>
+        <div class="vpl-hero">
+          <p class="vpl-eyebrow">Simulador <span class="vpl-pill">Completo</span></p>
+          <h2 class="vpl-t">Ve el resultado antes de agendarlo.</h2>
+          <p class="vpl-sub">35 tratamientos sobre tu propia foto, con el cambio de tu puntaje al lado de cada uno.</p>
+          <button type="button" class="btn btn-primary vpl-btn" data-vp-lock>Desbloquear el simulador <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="vps-seg" role="tablist"><button type="button" class="on" data-vps="0">Genioplastia <small>Perfil</small></button><button type="button" data-vps="1">Rinoplastia <small>Perfil</small></button></div>
+        <div class="vpl-demo vps-demo" aria-label="Ejemplo del simulador">
+          <div class="vpl-bar"><i></i><i></i><i></i><span>resalta.co / simular · ejemplo</span></div>
+          <div class="vps-in">
+            <div class="vps-ba" id="vpsBA">
+              <img class="vps-foto" id="vpsAntesImg" src="/assets/img/sim-demo/g-antes.jpg" alt="Perfil antes del tratamiento" width="480" height="600">
+              <div class="vps-desp" id="vpsDesp"><img class="vps-foto" id="vpsDespImg" src="/assets/img/sim-demo/g-desp.jpg" alt="Perfil con el tratamiento simulado" width="480" height="600"></div>
+              <span class="vps-et vps-et1">Antes</span><span class="vps-et vps-et2">Después</span>
+              <div class="vps-linea" id="vpsLinea"><span>‹›</span></div>
+              <input type="range" min="0" max="100" value="50" id="vpsR" aria-label="Comparar antes y después">
+              <span class="vps-vista">Perfil</span>
+            </div>
+            <div class="vps-panel" id="vpsPanel"></div>
+          </div>
+        </div>
+        <div class="vps-lista"><p class="vps-lt"><b>35 tratamientos</b>, cada uno ajustado a los puntos de tu cara.</p>
+          <p class="label">Cirugía 24</p><ul><li>Lifting de cejas</li><li>Contorno de frente</li><li>Implantes supraorbitarios</li><li>Cantoplastia</li><li>Osteotomía de caja orbitaria</li><li>Rinoplastia</li><li>Implantes de pómulo</li><li>Reducción de pómulos</li><li>Bichectomía</li><li>Le Fort I</li><li>Expansión maxilar (SARPE)</li><li>Doble mandíbula (Bimax)</li><li>Trimax (Bimax + genioplastia)</li><li>Avance mandibular (BSSO)</li><li>Implantes de mandíbula</li><li>Reducción mandibular (V-line)</li><li>Genioplastia</li><li>Implante de mentón</li><li>Reducción de mentón</li><li>Lip lift</li><li>Comisuroplastia</li><li>Lipo de papada</li><li>Lifting de cuello</li><li>Otoplastia</li></ul>
+          <p class="label">Sin cirugía 11</p><ul><li>Bótox para levantar cejas</li><li>Relleno de sienes</li><li>Relleno de ojeras</li><li>Rinomodelación</li><li>Relleno de pómulos</li><li>Relleno de mandíbula</li><li>Bótox de maseteros</li><li>Relleno de mentón</li><li>Relleno de labios</li><li>Enzimas o Kybella</li><li>Hilos tensores</li></ul></div>
+        <div class="vpl-feat">
+          <div class="vpl-f"><span class="vpl-fi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><b>35 tratamientos</b><p class="hint">Con y sin cirugía.</p></div>
+          <div class="vpl-f"><span class="vpl-fi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="8" height="14" rx="2"/><rect x="13" y="5" width="8" height="14" rx="2"/></svg></span><b>Frente y perfil</b><p class="hint">Tus dos fotos, lado a lado.</p></div>
+          <div class="vpl-f"><span class="vpl-fi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><b>Con puntaje</b><p class="hint">Tu antes y después en números.</p></div>
+          <div class="vpl-f"><span class="vpl-fi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg></span><b>Al milímetro</b><p class="hint">Mueve cada cambio con un control.</p></div>
+        </div>
+        <div class="vpl-precio card">
+          <div class="vpl-pr-a">
+            <p class="vpl-eyebrow">Resalta <span class="vpl-pill">Completo</span></p>
+            <p class="vpl-pr-n"><span data-price="hard">$499</span> <small><span data-moneda>MXN</span> · pago único</small></p>
+            <p class="vpl-pr-o">o el Esencial por <b data-price="soft">$199</b>, si solo quieres conocer tu cara completa</p>
+            <div class="vpl-pr-b"><button type="button" class="btn btn-primary" data-vpm-pagar="hard">Desbloquear Completo <span aria-hidden="true">→</span></button><button type="button" class="btn btn-ghost" data-vp-lock>Comparar planes</button></div>
+            <div class="msg" data-pago-msg></div>
+            <p class="vpl-pr-pie">Un solo pago, sin suscripción. Tu análisis se queda en tu cuenta para siempre.</p>
+          </div>
+          <ul class="vpl-pr-l"><li>Tu plan completo, en orden y con lo que te sube</li><li>Simulador con 35 tratamientos</li><li>Resalta GPT con tus medidas</li><li>Qué procedimientos sí tienen sentido para ti</li><li>Tu potencial y tu edad visual</li><li>Reporte en PDF</li></ul>
+        </div>
+      </div>
+      <div id="vpGpt" class="vpl vpg" hidden>
+        <div class="vpl-hero">
+          <p class="vpl-eyebrow">Resalta GPT <span class="vpl-pill">Completo</span></p>
+          <h2 class="vpl-t">Una IA que ya leyó tu cara.</h2>
+          <p class="vpl-sub">Te responde con tus propias medidas y puede mostrarte la respuesta en tu foto.</p>
+          <button type="button" class="btn btn-primary vpl-btn" data-vp-lock>Desbloquear Resalta GPT <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="vps-seg" role="tablist"><button type="button" class="on" data-vpg="0">Pregunta</button><button type="button" data-vpg="1">Simular</button><button type="button" data-vpg="2">Plan</button></div>
+        <div class="vpl-demo vpg-demo" aria-label="Ejemplo de Resalta GPT">
+          <div class="vpl-bar"><i></i><i></i><i></i><span>resalta.co / resalta-gpt</span></div>
+          <div class="vpg-h"><span class="vpg-logo" aria-hidden="true">✦</span><b>Resalta GPT</b><span class="vpg-modo" id="vpgModo">Con tus medidas</span></div>
+          <div class="vpg-chat" id="vpgChat"></div>
+          <button type="button" class="vpg-in" data-vp-lock><span>Pregunta sobre tu cara</span><i aria-hidden="true">🔒</i></button>
+        </div>
+        <div class="vpl-feat">
+          <div class="vpl-f"><span class="vpl-fi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="8" width="19" height="8" rx="1.500"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/></svg></span><b>Conoce tus números</b><p class="hint">Ya leyó tus medidas.</p></div>
+          <div class="vpl-f"><span class="vpl-fi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="8" height="14" rx="2"/><rect x="13" y="5" width="8" height="14" rx="2"/></svg></span><b>Modo simular</b><p class="hint">Pide un cambio y velo en tu foto.</p></div>
+          <div class="vpl-f"><span class="vpl-fi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.500l1.800 1.800L8 5M3 15.500l1.800 1.800L8 14M12 7h9M12 16h9"/></svg></span><b>Modo plan</b><p class="hint">Agrega pasos a tu plan.</p></div>
+          <div class="vpl-f"><span class="vpl-fi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.500"/><circle cx="6" cy="18" r="2.500"/><path d="M8 7.700 20 17M8 16.300 20 7"/></svg></span><b>Cortes, barba y piel</b><p class="hint">Qué te queda según tu cara.</p></div>
+        </div>
+        <div class="vpl-precio card">
+          <div class="vpl-pr-a">
+            <p class="vpl-eyebrow">Resalta <span class="vpl-pill">Completo</span></p>
+            <p class="vpl-pr-n"><span data-price="hard">$499</span> <small><span data-moneda>MXN</span> · pago único</small></p>
+            <p class="vpl-pr-o">o el Esencial por <b data-price="soft">$199</b>, si solo quieres conocer tu cara completa</p>
+            <div class="vpl-pr-b"><button type="button" class="btn btn-primary" data-vpm-pagar="hard">Desbloquear Completo <span aria-hidden="true">→</span></button><button type="button" class="btn btn-ghost" data-vp-lock>Comparar planes</button></div>
+            <div class="msg" data-pago-msg></div>
+            <p class="vpl-pr-pie">Un solo pago, sin suscripción. Tu análisis se queda en tu cuenta para siempre.</p>
+          </div>
+          <ul class="vpl-pr-l"><li>Tu plan completo, en orden y con lo que te sube</li><li>Simulador con 35 tratamientos</li><li>Resalta GPT con tus medidas</li><li>Qué procedimientos sí tienen sentido para ti</li><li>Tu potencial y tu edad visual</li><li>Reporte en PDF</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beta 2: Mejorar plan (6.1 y 6.3) -->
+    <div class="vpm" id="vpm" hidden role="dialog" aria-modal="true" aria-labelledby="vpmT">
+      <div class="vpm-box">
+        <button type="button" class="vpm-x" id="vpmX" aria-label="Cerrar">✕</button>
+        <section class="vpm-s on" data-s="1">
+          <div class="vpm-top">
+            <div class="vpm-yo" id="vpmYo"><span class="vpm-foto" id="vpmFoto" aria-hidden="true"></span><span><b>Tu análisis ya está hecho</b><small id="vpmYoT">Falta desbloquearlo</small></span></div>
+            <h2 id="vpmT">Desbloquea tu cara completa</h2>
+            <p class="vpm-sub">Un solo pago. Sin suscripción. Se queda en tu cuenta para siempre.</p>
+          </div>
+          <div class="vpm-planes">
+            <div class="vpm-plan">
+              <p class="vpm-n">Esencial</p>
+              <p class="vpm-tag">Conoce tu cara completa</p>
+              <p class="vpm-precio"><span data-price="soft">$199</span> <small data-moneda>MXN</small></p>
+              <p class="vpm-unico">Pago único</p>
+              <button type="button" class="btn btn-ghost vpm-cta" data-vpm-pagar="soft">Elegir Esencial</button>
+              <ul class="vpm-li">
+                <li>Tu calificación general</li>
+                <li>Tus 4 pilares: armonía, angularidad, dimorfismo y rasgos</li>
+                <li>Hasta 45 medidas de frente y perfil, marcadas en tu foto</li>
+                <li>Cada rasgo evaluado: piel, ojos, cejas, nariz, cabello y sonrisa</li>
+                <li>Lo que tienes a favor y lo que te resta</li>
+              </ul>
+            </div>
+            <div class="vpm-plan rec">
+              <div class="vpm-nh"><p class="vpm-n">Completo</p><span class="vpm-rec">Recomendado</span></div>
+              <p class="vpm-tag">Mejora tu cara</p>
+              <p class="vpm-precio"><span data-price="hard">$499</span> <small data-moneda>MXN</small></p>
+              <p class="vpm-unico">Pago único</p>
+              <button type="button" class="btn btn-primary vpm-cta" data-vpm-pagar="hard">Elegir Completo <span aria-hidden="true">→</span></button>
+              <p class="vpm-mas">Incluye todo el Esencial (tu calificación, tus 4 pilares y tus medidas), y además:</p>
+              <ul class="vpm-li">
+                <li>Tu plan completo, en orden y con lo que te sube cada paso</li>
+                <li>Simulador con 35 tratamientos en tu foto</li>
+                <li>Resalta GPT, que responde con tus medidas</li>
+                <li>Qué procedimientos sí tienen sentido para tu cara</li>
+                <li>Tu potencial y tu edad visual</li>
+                <li>Reporte en PDF</li>
+              </ul>
+            </div>
+          </div>
+          <div class="msg" id="vpmMsg"></div>
+          <button type="button" class="vpm-gratis" data-vpm-cerrar><span><small>Vista previa · Gratis</small>Armonía de frente con todas sus medidas</span><b>Seguir gratis <span aria-hidden="true">→</span></b></button>
+          <p class="vpm-conf"><span>🔒 Pago seguro con Stripe</span><span>⚡ Acceso inmediato</span><span id="vpmOxxo">🏪 También en OXXO</span></p>
+          <p class="vpm-pie">Al pagar aceptas los <a href="/terminos" target="_blank">términos</a> y el <a href="/privacidad" target="_blank">aviso de privacidad</a>. No hay reembolsos.</p>
+        </section>
+      </div>
+    </div>
+
+    <section id="reportArea" class="rep dash" hidden>
+      <nav class="dash-nav" id="dashNav" aria-label="Secciones de tu análisis">
+        <button type="button" data-tab="inicio" class="active">Resumen</button>
+        <button type="button" data-tab="analisis">Análisis</button>
+        <button type="button" data-tab="plan">Plan</button>
+        <button type="button" data-tab="simular">Simular</button>
+        <button type="button" data-tab="chat"><span class="nav-lg">Resalta </span>GPT</button>
+      </nav>
+      <div class="dash-body">
+        <div class="rep-head" hidden>
+          <div><p class="label" id="repPlan">Tu reporte</p><h2 class="rep-title">Tu análisis facial</h2><p class="hint" id="repDate"></p></div>
+          <div class="rep-head-r"><span class="status ready" id="repStatus">Listo</span><a class="btn btn-ghost rep-pdf" id="repPdf" href="#" hidden>Descargar PDF</a></div>
+        </div>
+
+        <div class="card rep-wait" id="repWait" hidden>
+          <div class="rep-spin" aria-hidden="true"></div>
+          <div><b id="repWaitT">Estamos preparando tu análisis</b><p class="hint" id="repWaitS">Tarda uno o dos minutos. Puedes quedarte aquí o volver más tarde, se guarda en tu cuenta.</p></div>
+        </div>
+        <div class="msg" id="repMsg"></div>
+
+        <div id="repBody" hidden>
+          <div class="dash-tab active" data-tab="inicio">
+            <div id="p2Res" class="p2"></div>
+            <div hidden>
+            <div class="dash-hero">
+              <div class="card dash-score">
+                <p class="label">Puntaje general</p>
+                <p class="mono dash-big"><span id="dScore">0</span><span class="visor-of"> / 10</span></p>
+                <p class="hint" id="dNivel"></p>
+                <div class="dash-pilares" id="dPilares"></div>
+              </div>
+              <div class="dash-foto" id="dFoto"><div class="dash-foto-pie"><b id="dEval"></b><span id="repCuenta"></span></div></div>
+            </div>
+            <div class="proto-live" id="protoCard" hidden></div>
+            <div class="card dash-arq" id="dArqCard" hidden><p class="label">Tu tipo de cara</p><h3 id="dArqN"></h3><p class="hint" id="dArqT"></p></div>
+            <p class="rep-lead" id="repResumen"></p>
+            <div class="card"><p class="label">Lo primero que conviene trabajar</p><div id="dTop" class="rep-items"></div></div>
+            <div class="dash-tools">
+              <button type="button" class="card dash-tool" data-ir="medidas"><b>Medidas</b><span class="hint">Cada proporción marcada en tu foto, de frente y de perfil</span></button>
+              <button type="button" class="card dash-tool" data-ir="rasgos"><b>Rasgos</b><span class="hint">Angularidad, dimorfismo, piel, ojos, cabello y sonrisa</span></button>
+              <button type="button" class="card dash-tool" data-ir="reporte"><b>Reporte</b><span class="hint">La lectura completa, zona por zona</span></button>
+              <button type="button" class="card dash-tool" data-ir="plan"><b>Plan</b><span class="hint">Qué hacer y en qué orden</span></button>
+              <button type="button" class="card dash-tool" data-ir="cuerpo"><b>Cuerpo</b><span class="hint">Tu plan de nutrición y ejercicio, y tu avance de físico</span></button>
+              <button type="button" class="card dash-tool" data-ir="simular"><b>Simular</b><span class="hint">Mueve mentón, nariz, labios y cejas sobre tu foto</span></button>
+              <button type="button" class="card dash-tool" data-ir="progreso"><b>Progreso</b><span class="hint">Tu calificación en cada escaneo y la comparación entre fotos</span></button>
+              <button type="button" class="card dash-tool" data-ir="chat"><b>Resalta GPT</b><span class="hint">Resuelve tus dudas sobre tu reporte, cortes, barba o piel</span></button>
+            </div>
+            </div>
+          </div>
+
+          <div class="dash-tab" data-tab="analisis"><div id="p2An" class="p2"></div></div>
+
+          <div class="dash-tab" data-tab="medidas">
+            <h3 class="rep-h rep-h0">Tus medidas</h3>
+            <p class="hint rep-sub">Cada medida con su rango de referencia. Toca una para verla marcada en tu cara.</p>
+            <div id="fqRoot"></div>
+            <div class="pe-btns" id="peBtns" hidden><p class="hint">¿Algún punto quedó fuera de lugar? Ajústalo a mano y todas tus medidas se recalculan.</p><div><button type="button" class="btn btn-ghost" data-pe="frente">Ajustar puntos de frente</button><button type="button" class="btn btn-ghost" data-pe="perfil" hidden>Ajustar puntos de perfil</button></div><div class="msg" id="peMsg"></div></div>
+          </div>
+
+          <div class="dash-tab" data-tab="rasgos">
+            <h3 class="rep-h rep-h0">Tus rasgos, uno por uno</h3>
+            <p class="hint rep-sub">Cada rasgo se califica de 0 a 10 a partir de tus fotos. 5 es el promedio de la población, 7 ya destaca.</p>
+            <div id="pilaresBox"></div>
+          </div>
+
+          <div class="dash-tab" data-tab="reporte">
+            <div class="rep-two rep-two0">
+              <div class="card"><p class="label">Lo que tienes a favor</p><div id="repFortalezas" class="rep-items"></div></div>
+              <div class="card"><p class="label">Lo que más te conviene trabajar</p><div id="repPrioridades" class="rep-items"></div></div>
+            </div>
+            <h3 class="rep-h">Zona por zona</h3>
+            <div class="rep-zonas" id="repZonas"></div>
+            <h3 class="rep-h" id="repAngulosH" hidden>Tus otros ángulos</h3>
+            <div class="rep-three" id="repAngulos"></div>
+            <h3 class="rep-h">Piel, color y estilo</h3>
+            <div class="rep-three">
+              <div class="card"><p class="label">Piel</p><div id="repPiel"></div></div>
+              <div class="card"><p class="label">Tu color</p><div id="repColor"></div></div>
+              <div class="card"><p class="label">Cabello, barba y cejas</p><div id="repCabello"></div></div>
+            </div>
+            <div id="repAvanzado"></div>
+          </div>
+
+          <div class="dash-tab" data-tab="plan">
+            <div id="p2Plan" class="p2"></div>
+            <div class="rep-plan" id="repPlanFases" hidden></div>
+          </div>
+
+          <div class="dash-tab" data-tab="cuerpo">
+            <h3 class="rep-h rep-h0">Tu cuerpo</h3>
+            <p class="hint rep-sub">Tu plan de nutrición y ejercicio para definir tu cara, y tu avance de físico mes con mes.</p>
+            <div id="cuerpoBox"><p class="hint" style="padding:18px 0">Cargando…</p></div>
+          </div>
+
+          <div class="dash-tab" data-tab="simular">
+            <div id="p2SimVenta" class="p2" hidden></div>
+            <div data-solo-completo>
+            <div class="sm-h"><div><h3 class="rep-h rep-h0">Simular</h3><p class="hint">Elige un tratamiento o mueve cada zona en milímetros. Ves tu cara de frente y de perfil al mismo tiempo, y cuánto sube tu armonía en cada una.</p></div></div>
+            <div class="card rep-wait" id="simWait"><div class="rep-spin" aria-hidden="true"></div><div><b>Preparando tu simulador</b><p class="hint">Tarda unos segundos la primera vez.</p></div></div>
+            <div class="msg" id="simMsg"></div>
+            <div class="sm" id="simBox" hidden>
+              <div class="sm-vis">
+                <div class="sm-pegado">
+                <div class="sm-scores" id="smScores" aria-live="polite"></div>
+                <div class="sm-fotos">
+                  <figure class="sm-col"><div class="sm-stage"><canvas id="smCvF" role="img" aria-label="Tu foto de frente con los cambios"></canvas></div><figcaption><span>Frente</span><span id="smFrenteN"></span></figcaption></figure>
+                  <figure class="sm-col" id="smColP"><div class="sm-stage"><canvas id="smCvP" role="img" aria-label="Tu foto de perfil con los cambios"></canvas></div><figcaption><span>Perfil</span><span id="smPerfilN"></span></figcaption></figure>
+                </div>
+                <div class="sm-barra"><span>Antes</span><input type="range" id="smMezcla" min="0" max="100" step="1" value="100" aria-label="De antes a después"><span>Después</span><button type="button" class="sm-ico" id="smReset" aria-label="Reiniciar" title="Reiniciar">↺</button><button type="button" class="sm-ico" id="smExport" aria-label="Exportar foto" title="Exportar foto">⤓</button></div>
+                </div>
+                <p class="hint" id="smSinPerfil" hidden>No pudimos leer tu foto de perfil, así que solo simulamos el frente. Con una foto de perfil nueva verías los dos.</p>
+                <div class="sm-activos" id="smActivos" hidden></div>
+                <div class="msg" id="smMsg"></div>
+                <details class="card sm-med"><summary><b>Lo que cambia en tus medidas</b><i aria-hidden="true">⌄</i></summary><div id="smDelta"></div></details>
+              </div>
+              <div class="sm-ctl">
+                <div class="sm-seg" role="tablist" aria-label="Simulador"><button type="button" class="on" data-smodo="ajustar">Ajustar</button><button type="button" data-smodo="medidas">Medidas</button><button type="button" id="smGpt">✦ Resalta GPT</button></div>
+                <div class="sm-movil" id="smMovil"></div>
+                <section class="sm-sec sm-sec-mov"><div class="sm-tc" id="smTratCtl" hidden></div><p class="hint sm-nota" id="smNota" hidden></p></section>
+                <section class="sm-sec">
+                  <div class="sm-sec-h"><h4>Tratamientos</h4><div class="sm-orden"><button type="button" data-orden="zona" class="on">Por zona</button><button type="button" data-orden="mejora">Lo que más te sube</button></div></div>
+                  <input type="search" class="sm-busca" id="smBusca" placeholder="Busca un tratamiento, por ejemplo rinoplastia" aria-label="Buscar tratamiento">
+                  <div id="smTrat"></div>
+                </section>
+                <section class="sm-sec">
+                  <div class="sm-sec-h"><h4>Ajustes por zona</h4><span class="hint">en milímetros</span></div>
+                  <div id="smZonas"></div>
+                </section>
+                <section class="sm-sec">
+                  <div class="sm-sec-h"><h4>Sin cirugía</h4></div>
+                  <div class="sm-extras" id="smExtras"></div>
+                </section>
+                <p class="hint sm-aviso">Es una simulación ilustrativa sobre tu foto, no una promesa de resultado. Cualquier procedimiento lo decide un médico certificado contigo.</p>
+              </div>
+            </div>
+            </div>
+          </div>
+
+          <div class="dash-tab" data-tab="progreso">
+            <h3 class="rep-h rep-h0">Tu progreso</h3>
+            <p class="hint rep-sub">Cada escaneo queda guardado. Aquí ves cómo cambia tu calificación con el tiempo y puedes comparar dos escaneos lado a lado.</p>
+            <div class="card prog-card">
+              <div class="prog-top"><div><p class="label">Calificación general</p><p class="prog-now" id="progNow"></p></div><div class="prog-pils" id="progPils"></div></div>
+              <div class="prog-chart" id="progChart"></div>
+              <p class="hint" id="progNota"></p>
+            </div>
+            <div class="card prog-cmp" id="progCmp" hidden>
+              <p class="label">Comparar escaneos</p>
+              <div class="prog-sel"><select id="cmpA" aria-label="Escaneo anterior"></select><span class="sim-fl">→</span><select id="cmpB" aria-label="Escaneo más reciente"></select></div>
+              <div class="prog-fotos"><figure><div class="prog-foto" id="cmpFA"></div><figcaption class="hint" id="cmpLA"></figcaption></figure><figure><div class="prog-foto" id="cmpFB"></div><figcaption class="hint" id="cmpLB"></figcaption></figure></div>
+              <div id="cmpPils" class="prog-rows"></div>
+              <p class="label" style="margin-top:18px">Medidas que más cambiaron</p>
+              <div id="cmpMed" class="prog-rows"></div>
+            </div>
+            <div class="card prog-oferta" id="progOferta">
+              <p class="label" id="subL">Seguimiento mensual</p>
+              <h3 id="subT">Mide tu avance cada mes</h3>
+              <p class="hint" id="subX">Un escaneo completo cada mes con reporte nuevo, tu plan de nutrición y ejercicio, y tu progreso de cara y físico. <b class="mono" data-sub-price>$349</b> <span data-moneda>MXN</span> al mes y cancelas cuando quieras.</p>
+              <div class="msg" id="subMsg"></div>
+              <div id="progAccion" class="prog-accion"></div>
+              <p class="hint prog-tip">Para que la comparación sea justa, repite las fotos con la misma luz, distancia y peinado. Los cambios de piel, peso, barba o tratamientos se notan entre 6 y 12 semanas.</p>
+            </div>
+          </div>
+
+          <div class="dash-tab" data-tab="chat">
+            <div id="p2ChatVenta" class="p2" hidden></div>
+            <div data-solo-completo>
+            <div class="rg vacia" id="rg">
+              <div class="rg-bar">
+                <span class="rg-marca"><span class="rg-logo" aria-hidden="true">✦</span><b>Resalta GPT</b><small>v2</small><em class="rg-ctx" id="rgCtx">Con tu análisis</em></span>
+                <div class="rg-der">
+                  <button type="button" class="rg-pill" id="rgHistBtn">🕘 Historial</button>
+                  <button type="button" class="rg-pill rg-nuevo" id="rgNuevo" aria-label="Nueva conversación">✎ Nuevo chat</button>
+                </div>
+              </div>
+              <div class="rg-historia" id="rgHistoria" hidden>
+                <div class="rg-historia-h"><button type="button" class="rg-pill" id="rgVolver">← Volver al chat</button><h3>Tus conversaciones</h3></div>
+                <div class="rg-historia-l" id="rgHistoriaL"></div>
+              </div>
+              <div class="rg-vacio" id="rgVacio"><span class="rg-logo rg-logo-xl" aria-hidden="true">✦</span><h3 id="rgTitulo">¿Listo para resaltar?</h3><p class="rg-vsub">Te respondo con tus medidas, tu plan y tus fotos. Pregunta lo que quieras de tu cara.</p></div>
+              <div class="chat-log" id="chatLog" aria-live="polite"></div>
+              <div class="rg-mas" id="rgMas" hidden><div class="rg-mas-h"><small>✦ Más ideas</small><span><button type="button" data-ideas="-1" aria-label="Ideas anteriores">‹</button><button type="button" data-ideas="1" aria-label="Más ideas">›</button></span></div><div class="rg-mas-l" id="rgMasL"></div></div>
+              <form class="chat-form" id="chatForm">
+                <textarea id="chatIn" rows="1" maxlength="1500" placeholder="Pregunta lo que quieras" aria-label="Tu pregunta"></textarea>
+                <button class="rg-enviar" type="submit" id="chatBtn" aria-label="Enviar">↑</button>
+              </form>
+              <p class="rg-ver">Resalta GPT · orientación estética, no consejo médico</p>
+              <div class="chat-sug" id="chatSug" hidden></div>
+            </div>
+            </div>
+          </div>
+
+          <p class="hint rep-note">Este análisis es información general sobre estética. Las medidas salen de fotos de celular y son estimaciones. Antes de cualquier tratamiento o procedimiento, consúltalo con un médico certificado.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="p2-modal" id="p2Modal" hidden><div class="p2-modal-c card" role="dialog" aria-modal="true"></div></div>
+
+    <section class="mca" id="cta-cuenta" hidden><button type="button" class="mca-v" data-cta-volver><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Volver</button><h2 class="mca-t">Mi cuenta</h2>
+      <div class="card"><dl class="mca-d"><div><dt>Nombre</dt><dd id="ctaNombre">–</dd></div><div><dt>Correo</dt><dd id="ctaCorreo">–</dd></div></dl></div>
+      <form class="card" id="ctaClave" novalidate><p class="label">Contraseña</p>
+        <div class="field"><label for="cta-clave">Nueva contraseña</label><input id="cta-clave" name="clave" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres"></div>
+        <button class="btn btn-ghost" type="submit">Cambiar contraseña</button><div class="msg" id="ctaClaveMsg"></div></form>
+      <div class="card"><p class="label">Tus fotos y tus datos</p><p class="hint">Si borras tus fotos, tus reportes se quedan. Si borras tu cuenta, se borra todo.</p>
+        <div class="priv-acc"><button class="btn btn-ghost" type="button" id="deletePhotos">Borrar mis fotos</button><button class="btn-borrar" type="button" id="deleteAccount">Borrar mi cuenta</button></div>
+        <div class="msg" id="privMsg"></div></div>
+    </section>
+    <section class="mca" id="cta-pagos" hidden><button type="button" class="mca-v" data-cta-volver><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Volver</button><h2 class="mca-t">Mi plan y pagos</h2><div id="ctaPagos"></div></section>
+    <section class="mca" id="cta-ayuda" hidden><button type="button" class="mca-v" data-cta-volver><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Volver</button><h2 class="mca-t">Ayuda</h2>
+      <div class="card mca-faq"><details><summary>¿Cuánto tarda mi reporte?</summary><p>Queda listo en tu panel unos minutos después de pagar. Lo puedes ver ahí o descargarlo en PDF con el Plan Completo.</p></details><details><summary>¿Qué diferencia hay entre Esencial y Completo?</summary><p>Esencial te enseña tu cara completa: tu calificación, tus 4 pilares y tus medidas. Completo suma tu plan paso a paso, el simulador, Resalta GPT, tu potencial y el PDF.</p></details><details><summary>¿Cómo puedo pagar?</summary><p>Con tarjeta a través de Stripe. En México también puedes pagar en OXXO.</p></details><details><summary>¿Hay reembolsos?</summary><p>No. Todas las compras son finales, porque tu análisis empieza a generarse en cuanto pagas.</p></details><details><summary>¿Quién ve mis fotos?</summary><p>Solo se usan para tu análisis y se guardan en una carpeta privada. Las puedes borrar cuando quieras desde Mi cuenta.</p></details><details><summary>Mi foto no pasó, ¿qué hago?</summary><p>Usa buena luz, sin lentes y con toda la cara dentro de la foto. Para el perfil, gira hasta que ya no se vea tu otra ceja.</p></details><details><summary>¿Cómo cancelo mi seguimiento mensual?</summary><p>Entra a Mi plan y pagos y pícale a Administrar mi seguimiento. Lo sigues usando hasta que termine el periodo que ya pagaste.</p></details></div>
+      <div class="card"><p class="label">¿No encontraste tu respuesta?</p><p class="hint">Escríbenos y dinos qué pasó. Si puedes, manda una captura.</p><a class="btn btn-primary" href="mailto:contacto@resalta.co?subject=Ayuda%20con%20Resalta">Escribir a contacto@resalta.co</a></div>
+    </section>
+  </div>
+</main>
