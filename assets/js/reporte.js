@@ -93,7 +93,7 @@
     const TIT = { angularidad: "Angularidad", dimorfismo: "Dimorfismo", rasgos: "Rasgos" };
     h += seccion("Rasgos evaluados", Object.keys(TIT).map(k => {
       const gs = (r.grupos || []).filter(g => g.pilar === k); if (!gs.length) return "";
-      return `<h3>${TIT[k]} <span>${f1(P[k])} / 10</span></h3>${gs.map(g => `<div class="doc-grupo"><div class="doc-zona-t"><b>${esc(g.titulo)}</b><span>${f1(g.puntaje)}</span></div>${(g.items || []).map(x => `<div class="doc-row"><div class="doc-row-t"><span>${esc(x.nombre)}</span>${barra(x.puntaje)}<b>${f1(x.puntaje)}</b></div><p>${esc(x.nota)}</p></div>`).join("")}</div>`).join("")}`;
+      return `<h3>${TIT[k]} <span>${f1(P[k])} / 10</span></h3>${gs.map(g => `<div class="doc-grupo">${String(g.titulo || "").trim().toLowerCase() === TIT[k].toLowerCase() ? "" : `<div class="doc-zona-t"><b>${esc(g.titulo)}</b><span>${f1(g.puntaje)}</span></div>`}${(g.items || []).map(x => `<div class="doc-row"><div class="doc-row-t"><span>${esc(x.nombre)}</span>${barra(x.puntaje)}<b>${f1(x.puntaje)}</b></div><p>${esc(x.nota)}</p></div>`).join("")}</div>`).join("")}`;
     }).join(""), "Cada rasgo calificado de 0 a 10, donde 5 es el promedio.", true);
 
     // ---- measurements
