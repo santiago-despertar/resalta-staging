@@ -2902,7 +2902,7 @@
             const vista = b.dataset.pe, key = vista === "perfil" ? (pf.foto || "perfil_izq") : "frente";
             b.disabled = true; clearMsg($("#peMsg"));
             try {
-              const [img, { editarPuntos }] = await Promise.all([cargarFoto(o, key), import("/assets/js/puntos.js?v=13")]);
+              const [img, { editarPuntos }] = await Promise.all([cargarFoto(o, key), import("/assets/js/puntos.js?v=14")]);
               const res = await editarPuntos({ vista, img, sexo: (o.answers || {}).sexo });
               if (res) {
                 const datos = vista === "perfil" ? { ...compactarPerfil(res), foto: key } : compactar(res);
