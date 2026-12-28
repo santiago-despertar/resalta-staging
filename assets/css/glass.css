@@ -359,3 +359,27 @@ body[data-page=panel] details[open]>summary .p2-row-b,body[data-page=panel] deta
 .vp-curva .tu{stroke:#1E242B;stroke-width:1.25}
 .vp-curva text{font:500 10.5px var(--font-sans);font-variant-numeric:tabular-nums;fill:#8792A0}
 .vp-curva .tu-t{fill:#1E242B;font-weight:600}
+
+/* ---------- motion v2: calm tab changes, one-piece top bars on phones ---------- */
+/* switching sections: a quick crossfade, nothing moves or scales */
+body[data-page=panel] .dash-tab.active,
+body[data-page=panel] .dash-tab.active :is(.p2-pils>.card,.p2>.card,.p5-c){animation:rsFade .22s ease-out backwards!important;animation-delay:0s!important}
+body[data-page=panel] details[open]>summary .p2-row-b,body[data-page=panel] details[open]>.p2-row-b,body[data-page=panel] details.p2-med[open]>:not(summary){animation:rsFade .2s ease-out backwards}
+/* presses: a barely there give instead of a pop */
+:is(body[data-page=panel],body[data-page=reporte],body[data-page=plan],body[data-page=gracias]) :is(.btn,.p2-chips button,.p2-seg button,.p5-gt button,.p3-modo button,.dash-nav button,.rg-pill,.p2-x,.sm-ico,.p2-mas,.app-an,.app-yo,.p2-vchip):active{transform:scale(.985)}
+body[data-page=panel] .dash-nav button:active{transform:none}
+@media (max-width:900px){
+  /* the top bar and the section tabs move together, same distance, same curve, transform only */
+  body[data-page=panel] .site-header,
+  body[data-page=panel] .dash-nav,
+  body[data-page=panel] .sm-pegado{transition:transform .34s cubic-bezier(.32,.72,0,1)!important;will-change:transform}
+  body[data-page=panel] .site-header::before{top:-14px;height:90px;border:0;background:rgba(236,241,246,.82);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
+  body[data-page=panel] .site-header::before{height:90px}
+  body[data-page=panel] .dash-nav{top:76px!important;border-top:0;margin-top:0}
+  body[data-page=panel] .sm-pegado{top:124px!important}
+  html.nav-oculta body[data-page=panel] .site-header,
+  html.nav-oculta body[data-page=panel] .dash-nav,
+  html.nav-oculta body[data-page=panel] .sm-pegado{transform:translate3d(0,-76px,0)}
+  html.nav-oculta body[data-page=panel] .dash-nav{box-shadow:0 6px 16px -12px rgba(23,35,50,.28)}
+}
+@media (prefers-reduced-motion:reduce){body[data-page=panel] :is(.site-header,.dash-nav,.sm-pegado){transition:none!important}}

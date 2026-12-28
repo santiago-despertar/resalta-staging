@@ -2141,7 +2141,8 @@
       $$("#appTabs button").forEach(b => b.classList.toggle("on", b.dataset.t === tab));
       $$("#repBody .dash-tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tab));
       // always land at the top of the section: on a phone the bar is far from the content it changes
-      scrollTo({ top: $("#reportArea").getBoundingClientRect().top + scrollY - 84 });
+      window.__rsNavLock = performance.now() + 450;
+      scrollTo({ top: $("#reportArea").getBoundingClientRect().top + scrollY - 84, behavior: "instant" });
       if (tab === "simular") abrirSim();
       if (tab === "progreso") progreso();
       if (tab === "chat") abrirChat();
@@ -2795,14 +2796,20 @@
     $$("#dashNav button").forEach(b => b.addEventListener("click", () => irA(b.dataset.tab)));
     // On a phone only the section tabs stay on screen: the top bar slides away going down and comes back going up
     {
-      let y0 = scrollY, t = false;
+      // hide after a deliberate scroll down, show after a deliberate scroll up; ignore jitter, overscroll and tab jumps
+      const H = document.documentElement, nav = $("#dashNav");
+      let y0 = scrollY, acc = 0, t = false;
+      const pon = v => { if (H.classList.contains("nav-oculta") !== v) H.classList.toggle("nav-oculta", v); };
       addEventListener("scroll", () => {
         if (t) return; t = true;
         requestAnimationFrame(() => {
-          t = false; const y = scrollY, d = y - y0;
-          if (Math.abs(d) < 6 && y > 120) return;
-          document.documentElement.classList.toggle("nav-oculta", innerWidth <= 900 && y > 120 && d > 0 && !$("#reportArea").hidden);
-          y0 = y;
+          t = false; const y = Math.max(0, scrollY), d = y - y0; y0 = y;
+          if (innerWidth > 900 || $("#reportArea").hidden || y < 80) { acc = 0; return pon(false); }
+          if (performance.now() < (window.__rsNavLock || 0)) { acc = 0; return; }
+          acc = (Math.sign(d) === Math.sign(acc) ? acc : 0) + d;
+          const pegada = nav && nav.getBoundingClientRect().top <= 78;
+          if (acc > 24 && pegada) pon(true);
+          else if (acc < -36) pon(false);
         });
       }, { passive: true });
     }
