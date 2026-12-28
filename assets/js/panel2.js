@@ -1065,7 +1065,15 @@ async function dibujarMedida(cv, vista, m, limpia) {
     else { const pp = await puntosPerfil(); esc = img.naturalWidth / (pp.ancho || img.naturalWidth); pts = Object.fromEntries(Object.entries(pp.pts).map(([k, q]) => [k, { x: q[0] * esc, y: q[1] * esc }])); if (pts.Prn && pts.Sn) pts.S = { x: (pts.Prn.x + pts.Sn.x) / 2, y: (pts.Prn.y + pts.Sn.y) / 2 }; }
   } catch (e) { return; }
   if (tok !== cv._tok) return;
-  const W = cv.clientWidth || 400, H = cv.clientHeight || 600, dpr = Math.min(2, window.devicePixelRatio || 1);
+  // draw only once the frame has its real size, and again whenever that size changes, so the photo is never stretched
+  if (!cv.clientWidth || !cv.clientHeight) {
+    await new Promise(r => { const ro = new ResizeObserver(() => { if (cv.clientWidth && cv.clientHeight) { ro.disconnect(); r(); } }); ro.observe(cv); });
+    if (tok !== cv._tok) return;
+  }
+  cv._args = [vista, m, limpia];
+  if (!cv._ro) { cv._ro = new ResizeObserver(() => { const a = cv._args; if (a && cv.isConnected && cv.clientWidth && (Math.abs(cv.clientWidth - cv._w) > 1 || Math.abs(cv.clientHeight - cv._h) > 1)) dibujarMedida(cv, ...a); }); cv._ro.observe(cv); }
+  const W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv._w = W; cv._h = H;
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0);
   // crop around the face, keeping the canvas proportions

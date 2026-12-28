@@ -402,3 +402,4 @@ body[data-page=panel] .dash-nav button:active{transform:none}
   .pe-box{max-height:calc(100dvh - 32px)}
   .pe-stage{width:min(100%,calc(100dvh - 360px));min-width:300px;margin-inline:auto}
 }
+.pe-ej.espejo{transform:scaleX(-1)}
