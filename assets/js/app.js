@@ -2963,7 +2963,17 @@
           tit.tabIndex = v ? 0 : -1;
         };
         new IntersectionObserver(([en]) => pon(innerWidth <= 900 && !en.isIntersecting && en.boundingClientRect.top < 140 && !$("#reportArea").hidden), { rootMargin: "-130px 0px 0px 0px", threshold: 0 }).observe(h1);
-        tit.addEventListener("click", () => { window.__rsNavLock = performance.now() + 900; irA("inicio"); scrollTo({ top: 0, behavior: "smooth" }); });
+        tit.addEventListener("click", () => {
+          // home: Resumen, at the very top, with the top bar back in place
+          window.__rsNavLock = Infinity; irA("inicio"); scrollTo({ top: 0, behavior: "smooth" });
+          const t0 = performance.now();
+          const llegar = () => {
+            if (scrollY > 1 && performance.now() - t0 < 1500) return requestAnimationFrame(llegar);
+            if (scrollY > 1) scrollTo({ top: 0, behavior: "instant" });
+            document.documentElement.classList.remove("nav-oculta"); window.__rsNavLock = performance.now() + 300;
+          };
+          requestAnimationFrame(llegar);
+        });
       }
     }
     // On a phone only the section tabs stay on screen: the top bar slides away going down and comes back going up
