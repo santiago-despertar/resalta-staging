@@ -445,11 +445,11 @@ html.capa-abierta,html.capa-abierta body{overflow:hidden!important;overscroll-be
     transition:width .45s cubic-bezier(.32,.72,0,1),margin .45s cubic-bezier(.32,.72,0,1)}
   body[data-page=panel] .dash-nav .dash-tit img{width:24px;height:24px;opacity:0;filter:blur(8px);transform:scale(.7);
     transition:opacity .4s ease,filter .45s ease,transform .45s cubic-bezier(.32,.72,0,1)}
-  html.tit-abajo body[data-page=panel] .dash-nav .dash-tit{width:36px;margin-right:6px}
-  html.tit-abajo body[data-page=panel] .dash-nav .dash-tit img{opacity:1;filter:blur(0);transform:none;transition-delay:.05s}
+  html.nav-oculta body[data-page=panel] .dash-nav .dash-tit{width:36px;margin-right:6px}
+  html.nav-oculta body[data-page=panel] .dash-nav .dash-tit img{opacity:1;filter:blur(0);transform:none;transition-delay:.05s}
   body[data-page=panel] .dash-nav .dash-tit:active img{opacity:.55}
   html.oscuro body[data-page=panel] .dash-nav .dash-tit img{filter:invert(1) blur(8px)}
-  html.oscuro.tit-abajo body[data-page=panel] .dash-nav .dash-tit img{filter:invert(1) blur(0)}
+  html.oscuro.nav-oculta body[data-page=panel] .dash-nav .dash-tit img{filter:invert(1) blur(0)}
 }
 
 /* ---------- cards that grow into their window ---------- */
