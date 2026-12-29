@@ -569,3 +569,7 @@ html.oscuro body[data-page=panel] :is(.app-yo-m,.app-an-m){background:#2B3440!im
   body[data-page=panel] .site-header:has(:is(.app-yo-m,.app-an-m):not([hidden])){z-index:40!important}
   body[data-page=panel] .site-header:has(:is(.app-yo-m,.app-an-m):not([hidden]))::before{height:78px;-webkit-mask-image:none;mask-image:none}
 }
+.vpl-n,.vpl-n2{font-size:34px!important;line-height:1.1!important;display:block}
+div:has(>.vpl-n)>.label{line-height:18px;min-height:18px;margin-top:0}
+div:has(>.vpl-n)>.label .ri{vertical-align:-3px;height:15px;width:15px}
+@media (max-width:374px){div:has(>.vpl-n)>.label{font-size:10.5px;letter-spacing:.03em;white-space:nowrap}}
