@@ -518,3 +518,54 @@ html:not(.oscuro) :is(.vpm-box,.conf-box){background:#FAFBFD!important}
 html:not(.oscuro) body[data-page=panel] .p2-seg-v button:not(.on){color:#4A535E}
 html:not(.oscuro) body[data-page=panel] .sm-t-g.sube{color:#2A6E4A}
 @media (max-width:640px){.p5-fotos figure{min-width:0}.p5-fotos figure>*{min-width:0}.p5-fotos figcaption{flex:1 1 0;letter-spacing:.04em;padding:0 6px 0 10px}}
+
+/* Preview without a plan: same section bar as the paid panel, always visible under the top bar */
+@media (max-width:900px){
+  body[data-page=panel] .vp-tabs{position:sticky;top:76px;z-index:30;margin:0 -24px 18px;padding:8px 24px;gap:2px;scroll-padding-inline:24px;overflow-x:auto;
+    background:rgba(238,242,247,.86);-webkit-backdrop-filter:saturate(1.8) blur(28px);backdrop-filter:saturate(1.8) blur(28px);border-bottom:1px solid rgba(32,48,66,.08);transition:top .28s cubic-bezier(.4,0,.2,1)}
+  body[data-page=panel] .vp-tabs button{flex:none;height:36px;padding:0 13px;border:0;border-radius:10px;background:transparent;font:500 14px var(--font-sans);color:var(--ink-muted);display:inline-flex;align-items:center;gap:5px}
+  body[data-page=panel] .vp-tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(23,35,50,.10),0 2px 8px -2px rgba(23,35,50,.12)}
+  html.nav-oculta body[data-page=panel] .vp-tabs{top:0}
+  html.oscuro body[data-page=panel] .vp-tabs{background:rgba(14,18,23,.88);border-color:rgba(255,255,255,.07)}
+  html.oscuro body[data-page=panel] .vp-tabs button{color:var(--ink-muted)}
+  html.oscuro body[data-page=panel] .vp-tabs button.on{background:#3A424C!important;color:#fff!important;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+  /* score today and potential side by side */
+  body[data-page=panel] .vp-gen{display:grid;grid-template-columns:auto auto 1fr;gap:4px 18px;padding:18px}
+  body[data-page=panel] .vp-gen .btn{grid-column:1/-1;margin:12px 0 0;width:100%}
+  body[data-page=panel] .vp-gen .vp-flecha{align-self:end;margin-bottom:10px;font-size:18px}
+  body[data-page=panel] .vp-arm{padding:18px}
+}
+body[data-page=panel] .vp-num:not(.borroso){font-family:var(--font-display);font-weight:300;letter-spacing:-.03em;color:var(--ok)}
+body[data-page=panel] .vp-pil-t b{font-weight:500;font-size:15px}
+body[data-page=panel] .vp-m b{font-weight:500;font-size:15px}
+@media (max-width:560px){
+  body[data-page=panel] .vt-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+  body[data-page=panel] .vt-tabs::-webkit-scrollbar{display:none}
+  body[data-page=panel] .vt-tabs button{flex:none}
+  body[data-page=panel] #vpTeas .vt-f{flex-wrap:wrap;row-gap:6px}
+  body[data-page=panel] #vpTeas .vt-f b{order:4;flex:0 0 100%}
+  body[data-page=panel] #vpTeas .vt-f .vt-tag{margin-right:auto}
+}
+@media (max-width:900px){
+  body[data-page=panel] .vp-gen{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:4px 12px}
+  body[data-page=panel] .vp-gen .label{font-size:11px;letter-spacing:.05em;white-space:nowrap}
+  body[data-page=panel] .vp-gen .vp-num{white-space:nowrap;font-size:30px;margin-top:6px}
+  body[data-page=panel] .vp-gen .vp-flecha{align-self:center;margin:14px 0 0}
+}
+@media (max-width:360px){
+  body[data-page=panel] .vp-gen{padding:16px 14px;gap:4px 6px}
+  body[data-page=panel] .vp-gen .label{font-size:10px;letter-spacing:0}
+  body[data-page=panel] .vp-gen .vp-num{font-size:26px}
+  body[data-page=panel] .vp-pil-t{flex-wrap:nowrap}
+  body[data-page=panel] .vp-pil-t b{font-size:14px}
+  body[data-page=panel] .vp-pil-t .vp-tag{font-size:9px;padding:2px 6px;letter-spacing:.04em}
+  body[data-page=panel] .vp-pil-t .ri{width:15px;height:15px}
+}
+@media (max-width:900px){body[data-page=panel] .site-header::before{-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}}
+.vpm-x{display:grid!important}
+html.oscuro body[data-page=panel] :is(.app-yo-m,.app-an-m){background:#2B3440!important;border:1px solid rgba(255,255,255,.13)!important;box-shadow:0 20px 48px -8px rgba(0,0,0,.7),0 4px 14px rgba(0,0,0,.45)!important}
+/* an open account menu goes over the section tabs */
+@media (max-width:900px){
+  body[data-page=panel] .site-header:has(:is(.app-yo-m,.app-an-m):not([hidden])){z-index:40!important}
+  body[data-page=panel] .site-header:has(:is(.app-yo-m,.app-an-m):not([hidden]))::before{height:78px;-webkit-mask-image:none;mask-image:none}
+}

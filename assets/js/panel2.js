@@ -137,9 +137,9 @@ function conPlan(k) {
 
 // ---------- small pieces
 const tabs = (grupo, sel, lista) => `<div class="p2-chips" data-grupo="${grupo}">${lista.map(([k, n]) => `<button type="button" data-k="${k}" class="${k === sel ? "on" : ""}">${n}</button>`).join("")}</div>`;
-function curvaSVG(k, marcas, banda) {
+function curvaSVG(k, marcas, banda, ancho = 640) {
   const [m, s] = A.POBLACION[k === "general" ? "general" : k] || A.POBLACION.general;
-  const W = innerWidth < 700 ? Math.max(250, Math.min(380, innerWidth - 80)) : 640, H = innerWidth < 700 ? 190 : 200, B = H - 34, x = t => 14 + t / 10 * (W - 28), g = t => Math.exp(-(((t - m) / s) ** 2) / 2);
+  const W = innerWidth < 700 ? Math.max(250, Math.min(380, innerWidth - 80)) : ancho, H = innerWidth < 700 ? 190 : 200, B = H - 34, x = t => 14 + t / 10 * (W - 28), g = t => Math.exp(-(((t - m) / s) ** 2) / 2);
   const nM = marcas.filter(q => q.v != null).length, techo = 14 + nM * 22 + 10, amp = Math.max(56, B - techo); // labels sit above the curve's top
   let d = ""; for (let t = 0; t <= 10.001; t += 0.05) d += (t ? "L" : "M") + x(t).toFixed(1) + "," + (B - g(t) * amp).toFixed(1);
   const ejes = [...Array(11).keys()].filter(t => W > 400 || t % 2 === 0).map(t => `<text x="${x(t)}" y="${B + 16}" text-anchor="middle">${t}</text>`).join("") + `<text x="${x(5)}" y="${B + 30}" text-anchor="middle" class="t2">PUNTAJE</text>`;
@@ -191,7 +191,7 @@ function general() {
     <p class="p2-num lg p2-gen-v ${color(v)}">${f1(v)}<small>/10</small></p><p class="hint p2-gen-d">${k === "general" ? DESC.general : esc(topTxt(v, k))}</p>
     <div class="p2-gen">
       <div class="p2-gen-l"><div class="p2-fotos">${fotoV("frente", conVistas ? rs.frente : null)}${fotoV("perfil", conVistas ? rs.perfil : null)}</div></div>
-      <div class="p2-gen-r">${curvaSVG(k, [{ v: pot.max, t: `POTENCIAL · ${f1(pot.max)} · ${topTxt(pot.max, k).split(" · ")[0]}`, c: "pot" }, { v, t: `${k === "general" ? "TÚ" : PIL.find(x => x[0] === k)[1].toUpperCase()} · ${f1(v)} · ${topTxt(v, k).split(" · ")[0]}`, c: "tu" }], [v, pot.max])}</div>
+      <div class="p2-gen-r">${curvaSVG(k, [{ v: pot.max, t: `POTENCIAL · ${f1(pot.max)} · ${topTxt(pot.max, k).split(" · ")[0]}`, c: "pot" }, { v, t: `${k === "general" ? "TÚ" : PIL.find(x => x[0] === k)[1].toUpperCase()} · ${f1(v)} · ${topTxt(v, k).split(" · ")[0]}`, c: "tu" }], [v, pot.max], Math.min(640, innerWidth - 353))}</div>
     </div>`;
   fotos();
 }

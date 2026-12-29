@@ -1893,9 +1893,10 @@
     });
     function vpTab(t) {
       marcaTab(t); quitarCta(); document.documentElement.dataset.tab = t;
-      if (t === "analisis" && vpOrder && !vpAnMontado) vpAnMontado = import("/assets/js/panel2.js?v=83").then(async m => { await m.montarPrevia({ o: vpOrder, sb, user, fecha: fecha(vpOrder.created_at), box: $("#p2AnVP") }); return m; }).catch(e => { console.warn("previa analisis", e); vpAnMontado = null; });
+      if (t === "analisis" && vpOrder && !vpAnMontado) vpAnMontado = import("/assets/js/panel2.js?v=84").then(async m => { await m.montarPrevia({ o: vpOrder, sb, user, fecha: fecha(vpOrder.created_at), box: $("#p2AnVP") }); return m; }).catch(e => { console.warn("previa analisis", e); vpAnMontado = null; });
       $("#vpRes").hidden = t !== "inicio"; $("#vpAn").hidden = t !== "analisis"; $("#vpPlan").hidden = t !== "plan"; $("#vpSim").hidden = t !== "simular"; $("#vpGpt").hidden = t !== "chat"; if (t === "simular") demoSim(); if (t === "chat") demoGpt(); if (t === "plan") planVP();
       $$("#vp [data-vp-tab]").forEach(b => { if (b.closest(".vp-tabs")) b.classList.toggle("on", b.dataset.vpTab === t); });
+      { const on = $("#vp .vp-tabs .on"), c = on && on.parentElement; if (c && c.scrollWidth > c.clientWidth) c.scrollTo({ left: on.offsetLeft - (c.clientWidth - on.offsetWidth) / 2, behavior: "smooth" }); }
       $$("#appTabs [data-t]").forEach(b => b.classList.toggle("on", b.dataset.t === t));
       window.scrollTo({ top: 0, behavior: "smooth" });
       if (["analisis", "plan", "simular", "chat"].includes(t)) registrar("vista_previa_" + t, {});
@@ -1951,7 +1952,8 @@
     const C_ETIQ = p => p >= 9 ? "Excepcional" : p >= 8 ? "Muy buena" : p >= 7 ? "Buena" : p >= 6 ? "Arriba del promedio" : p >= 4.5 ? "Promedio" : p >= 3 ? "Abajo del promedio" : "Baja";
     // the population curve of the harmony pillar (mean 7, deviation 1, from the spec) with their place on it
     function curva(v) {
-      const W = 400, H = 130, x = t => 20 + t / 10 * (W - 40), g = t => Math.exp(-((t - 7) ** 2) / 2);
+      const W = innerWidth < 700 ? Math.max(240, Math.min(400, innerWidth - 106)) : 400, H = 130, x = t => 20 + t / 10 * (W - 40), g = t => Math.exp(-((t - 7) ** 2) / 2);
+      $("#vpCurva").setAttribute("viewBox", `0 0 ${W} ${H}`);
       let d = ""; for (let t = 0; t <= 10.001; t += 0.1) d += (t ? "L" : "M") + x(t).toFixed(1) + "," + (H - 26 - g(t) * 82).toFixed(1);
       const ejes = [0, 2, 4, 6, 8, 10].map(t => `<text x="${x(t)}" y="${H - 6}" text-anchor="middle">${t}</text>`).join("");
       const tu = v == null ? "" : `<line x1="${x(v)}" x2="${x(v)}" y1="14" y2="${H - 26}" class="tu"/><text x="${x(v)}" y="11" text-anchor="middle" class="tu-t">TÚ · ${v.toFixed(1)}</text>`;
@@ -3139,7 +3141,7 @@
 
       // Beta 2 panel (Figma 9.1 to 9.6): Resumen, Análisis and Plan are drawn from this same report
       try {
-        const m = await import("/assets/js/panel2.js?v=83"); P2 = m;
+        const m = await import("/assets/js/panel2.js?v=84"); P2 = m;
         await m.montar({ r, o, sb, user, irA, moneda, planNombre: (C.PLAN_NAMES || {})[o.tier] || "", fecha: fecha(o.paid_at || o.created_at), chatIncluido: chatIncluido(o),
           guardarPerfil: async (p, foto) => { const datos = { ...compactarPerfil(p), foto: foto || "perfil_izq" }; await fnCall("generar-reporte", { order_id: o.id, accion: "ajustar", vista: "perfil", datos }); o.medidas.perfil = datos; },
           preguntar: q => { irA("chat"); if (chatIncluido(o)) setTimeout(() => { $("#chatIn").value = q; $("#chatIn").focus(); }, 60); },

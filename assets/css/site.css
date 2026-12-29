@@ -4977,3 +4977,66 @@ body[data-page=creadores] .hero2 .lead{max-width:460px}
 }
 @media (max-width:900px){.blog-grid{padding-left:20px;padding-right:20px}}
 @media (min-width:561px) and (max-width:700px){.tool-hero>.wrap>*:last-child,.tool-hero .panel{width:100%!important;max-width:none!important;justify-self:stretch}}
+/* panel on phones and tablets: tabs of the plan start with the content, footer shares the cards' edge and breathes at the end */
+@media (max-width:900px){
+  .p5-plan .p2-chips{padding-left:0;margin-left:0;margin-right:0}
+  body[data-page=panel] .site-footer .wrap{padding-left:24px;padding-right:24px}
+  body[data-page=panel] .site-footer{padding-bottom:calc(36px + env(safe-area-inset-bottom))!important}
+}
+/* panel details: even gaps, gain beside the score, readable curve labels */
+.p2 .p2-pils>.card{margin-bottom:0}
+.p2 .p2-pils{margin-bottom:16px;row-gap:12px}
+.p2-hmp>div:last-child{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center}
+.p2-hmp>div:last-child>small{grid-column:1/-1}
+.p2-hmp .p2-delta{align-self:center;justify-self:start}
+.p2-cm text{font-size:12px}
+.p5-c-h .p5-x{margin-right:-6px}
+@media (max-width:900px){
+  .p2-aviso{flex-wrap:wrap;column-gap:8px;row-gap:2px}
+}
+@media (max-width:560px){
+  .p2-plan{display:table;margin:8px 0 0}
+  .p2 .p2-pils{gap:12px}
+  .p2-cm text{font-size:15px}
+  .p2-det-g{grid-template-columns:minmax(0,.9fr) minmax(0,1.35fr) minmax(0,1fr)}
+  .p2-det-g small{white-space:nowrap;letter-spacing:.05em}
+  .p2-det-g b{letter-spacing:-.02em}
+  .p2-an>.label:first-child,#p2An>.label:first-child{font-size:10.5px;letter-spacing:.06em;white-space:nowrap}
+  .footer-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:28px 16px}
+  .footer-grid>div:first-child{grid-column:1/-1}
+  .footer-grid>div:nth-child(2){grid-row:2/4}
+}
+@media (max-width:359px){.p2-det-g{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.p2-aviso{flex-wrap:nowrap}}
+@media (max-width:560px){
+  .p2-aviso{display:grid;grid-template-columns:auto minmax(0,1fr)}
+  .p2-aviso a{grid-column:2;justify-self:start}
+  .footer-grid{grid-template-columns:minmax(0,1fr) auto}.footer-grid a{white-space:nowrap}
+}
+@media (max-width:900px){.p2-med summary{grid-template-columns:minmax(0,1fr) 48px 16px!important;column-gap:8px}.p2-med .p2-chev .ri{width:16px;height:16px;flex:none}}
+@media (max-width:560px){
+  body[data-page] .p2-aviso{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 8px}
+  .p2-row-b{padding-left:12px;padding-right:12px}
+}
+.p2-pil-t i,.p2-pil-t i .ri{flex:none}
+.p2-pil-t{gap:6px}
+@media (max-width:374px){
+  .footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .footer-grid a{white-space:normal;font-size:13px}
+  .p2-pil-t{font-size:13px}
+}
+@media (max-width:340px){.footer-grid{grid-template-columns:minmax(0,.82fr) minmax(0,1fr);column-gap:12px}.p2-pil-t{font-size:12.5px;gap:2px;margin-right:-6px}}
+/* report: numbers end on the same line everywhere; phone table keeps each range on one line */
+.doc-row-t b,.doc-pils b{text-align:right}
+@media (max-width:640px){
+  body .doc table.doc-t{font-size:12px;table-layout:auto}
+  body .doc .doc-t :is(th,td){padding-left:0;padding-right:8px}
+  body .doc .doc-t :is(th,td):last-child{padding-right:0;text-align:right}
+  body .doc .doc-t :is(th,td):not(:first-child){white-space:nowrap;letter-spacing:-.03em}
+  body .doc .doc-t td:not(:first-child){font-size:11.5px}
+  body .doc .doc-t th{font-size:10px;letter-spacing:0}
+}
+@media (max-width:374px){body .doc .doc-t :is(th,td):not(:first-child){padding-right:5px}body .doc .doc-t td:not(:first-child){font-size:10.5px}}
+/* viewer upload on tablets: photo and tips side by side */
+@media (min-width:640px) and (max-width:900px){#vStart>.grid-2{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)!important}}
+@media (max-width:374px){body .doc .doc-t{font-size:11px!important}body .doc .doc-t :is(th,td):nth-child(3){white-space:normal}body .doc .doc-t :is(td,th):first-child{overflow-wrap:anywhere;hyphens:auto}body .doc{padding-left:14px!important;padding-right:14px!important}}
