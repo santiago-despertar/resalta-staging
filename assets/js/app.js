@@ -35,9 +35,17 @@
         const pos = q => ({ left: q.left - cr.left + c.scrollLeft - c.clientLeft + "px", top: q.top - cr.top + c.scrollTop - c.clientTop + "px", width: q.width + "px", height: q.height + "px" });
         Object.assign(p.style, pos(v.r), { background: cs.backgroundColor, boxShadow: cs.boxShadow, borderRadius: cs.borderRadius });
         if (getComputedStyle(c).position === "static") c.style.position = "relative";
+        // text colors cross-fade with the pill: the old option fades to normal, the new one to selected
+        const otro = [...c.children].find(x => x.matches("button") && x !== a && !x.matches(ACT.replace(":scope > ", "")));
+        const viejo = [...c.children].find(x => { if (!x.matches || !x.matches("button")) return false; const q = x.getBoundingClientRect(); return Math.abs(q.left - v.r.left) < 2 && Math.abs(q.top - v.r.top) < 2; });
+        const cAct = cs.color, cNo = otro ? getComputedStyle(otro).color : cs.color;
+        [a, viejo].forEach(x => { if (x) x.style.transition = "none"; });
+        a.style.color = cNo; if (viejo && viejo !== a) viejo.style.color = cAct;
         c.prepend(p); a.classList.add("seg-llegando");
+        void c.offsetWidth;
+        [a, viejo].forEach(x => { if (x) { x.style.transition = "color .34s cubic-bezier(.32,.72,0,1)"; x.style.color = ""; } });
         requestAnimationFrame(() => { p.classList.add("va"); Object.assign(p.style, pos(r)); });
-        const fin = () => { p.remove(); a.classList.remove("seg-llegando"); };
+        const fin = () => { p.remove(); a.classList.remove("seg-llegando"); [a, viejo].forEach(x => { if (x) x.style.transition = ""; }); };
         p.addEventListener("transitionend", e => { if (e.propertyName === "left" || e.propertyName === "top") fin(); });
         setTimeout(fin, 600);
       });
