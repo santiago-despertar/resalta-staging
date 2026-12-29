@@ -66,8 +66,8 @@ html.oscuro :is(input,textarea,select){background:rgba(255,255,255,.06);color:va
 html.oscuro ::placeholder{color:rgba(242,244,247,.4)}
 
 /* pieces that used the text color as their fill: light fill, dark text in dark mode */
-html.oscuro :is(.chat .q,.chat-m.yo,.p2-n,.p2-seg-v button.on,.p3-top-n,.pills button.on,.rg-enviar,.sm-viendo .sm-ver,.sm-z-n,.track b,.vp-tabs button.on,.vps-seg button.on,.vt-tabs button.on,.vpm-plan.dark){color:#0E1216!important}
-html.oscuro :is(.chat-m.yo){background:#E9EDF2!important}
+html.oscuro :is(.chat .q,body:not([data-page=panel]) .chat-m.yo,.p2-n,.p2-seg-v button.on,.p3-top-n,.pills button.on,.rg-enviar,.sm-viendo .sm-ver,.sm-z-n,.track b,.vp-tabs button.on,.vps-seg button.on,.vt-tabs button.on,.vpm-plan.dark){color:#0E1216!important}
+html.oscuro body:not([data-page=panel]) .chat-m.yo{background:#E9EDF2!important}
 html.oscuro .rg-enviar .ri{color:#0E1216}
 /* score colors and their soft fills */
 html.oscuro .p2-val.rojo{background:var(--bad-bg)}
@@ -131,3 +131,33 @@ html.oscuro .p2-mej2-it b.verde{background:rgba(122,223,168,.13)}
 html.oscuro .p2-seg-v button:not(.on){color:#C3CAD3}
 html.oscuro .p3-ev{color:#C3CAD3!important}
 html.oscuro :is(.p2-ic,.p5-ic){color:#C9D1DA;background:rgba(255,255,255,.08)}
+/* jumping to a measure highlights it gently: a dark-friendly glow instead of the warm paper flash */
+@keyframes p2flashOsc{0%,30%{background:rgba(141,184,234,.14)}100%{background:transparent}}
+html.oscuro .p2-med.flash{animation:p2flashOsc 1.6s ease}
+/* simulator: the pinned bar and its buttons */
+html.oscuro body[data-page=panel] .sm-pegado{background:rgba(14,18,23,.86)!important;border-color:rgba(255,255,255,.07)!important;box-shadow:none}
+html.oscuro .sm-ver{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);color:var(--ink)}
+html.oscuro .sm-viendo .sm-ver{background:#F2F4F7;border-color:#F2F4F7;color:#0E1216}
+/* chat: suggestions and my own messages */
+html.oscuro body[data-page=panel] .rg .chat-sug button{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.12)!important;color:var(--ink)!important}
+html.oscuro body[data-page=panel] .rg .chat-sug button:hover{background:rgba(255,255,255,.12)!important}
+html.oscuro .sm-seg button.on{background:#3A424C!important;color:#F2F4F7!important;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+html.oscuro .rg-pista button{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.12)!important;color:var(--ink)!important}
+html.oscuro .rg-pista button:hover{background:rgba(255,255,255,.12)!important}
+/* simulator: steppers, chips' small buttons, before/after toggle */
+html.oscuro .sm-paso{background:rgba(255,255,255,.08)}
+html.oscuro .sm-a button,html.oscuro .sm-a .sm-paso button{background:rgba(255,255,255,.12);color:var(--ink)}
+html.oscuro .sm-antes.on{background:#F2F4F7;color:#0E1216}
+html.oscuro .sm-c input[type=range]{accent-color:#8DB8EA}
+html.oscuro .sm-c-0{background:rgba(255,255,255,.1)}
+html.oscuro .sm-busca{background:rgba(255,255,255,.06);color:var(--ink);border-color:rgba(255,255,255,.12)}
+html.oscuro .sm-orden button.on{background:#3A424C;color:#F2F4F7}
+html.oscuro body[data-page=panel] .sm-zc{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:var(--ink)}
+html.oscuro body[data-page=panel] .sm-zc.on{background:rgba(141,184,234,.16);border-color:rgba(141,184,234,.4)}
+html.oscuro :is(.p3-box,.vpm-rec,.rg-conv,.rg-bar,.rg-menu){background:rgba(24,29,35,.92)!important;border-color:rgba(255,255,255,.1)!important;color:var(--ink)}
+html.oscuro :is(.rg-mas-h button,.rg-mas-l button,.rg-sigue button){background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.12)!important;color:var(--ink)!important}
+html.oscuro .chat .a,html.oscuro .rg .chat-m.re::before{background:rgba(255,255,255,.06)}
+html.oscuro .sm-nota{background:rgba(255,255,255,.06);color:#C3CAD3}
+html.oscuro .sm-zc em{color:#7ADFA8}
+html.oscuro .sm-t-k{background:rgba(193,162,222,.16)}
+html.oscuro .sm-t-k.min{background:rgba(231,162,122,.16)}

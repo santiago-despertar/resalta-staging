@@ -9,48 +9,6 @@
   const sb = configured ? window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY) : null;
   const page = document.body.dataset.page;
   const botonCerrar = capa => { for (const q of [".p2-x", ".vpm-x", ".fq-x", '[data-c="no"]', '[aria-label="Cerrar"]']) { const x = capa.querySelector(q); if (x) return x; } return null; };
-  // ---------- segmented controls: the selected pill slides to the new option ----------
-  {
-    const SEG = ".dash-nav, #appTabs, .p2-chips, .p2-seg, .p5-gt, .p3-modo, .sm-seg, .vps-seg, .vp-tabs, .tabs, .fq-seg";
-    const ACT = ":scope > :is(button.on, button.active, [aria-selected=true])";
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    let antes = null;
-    document.addEventListener("pointerdown", e => {
-      const b = e.target.closest("button"), c = b && b.closest(SEG); antes = null;
-      if (!c || reduce.matches) return;
-      const a = c.querySelector(ACT); if (!a || a === b) return;
-      antes = { c, r: a.getBoundingClientRect(), x: e.clientX, y: e.clientY, sel: [...c.classList].join("."), t: performance.now() };
-    }, true);
-    document.addEventListener("click", () => {
-      const v = antes; antes = null; if (!v || performance.now() - v.t > 1500) return;
-      requestAnimationFrame(() => {
-        let c = v.c.isConnected ? v.c : null;
-        if (!c) { const h = document.elementFromPoint(v.x, v.y); c = h && h.closest(SEG); }
-        if (!c) return;
-        const a = c.querySelector(ACT); if (!a) return;
-        const cr = c.getBoundingClientRect(), r = a.getBoundingClientRect();
-        if (Math.abs(r.left - v.r.left) < 1 && Math.abs(r.top - v.r.top) < 1) return;
-        const cs = getComputedStyle(a), p = document.createElement("span");
-        p.className = "seg-pastilla"; p.setAttribute("aria-hidden", "true");
-        const pos = q => ({ left: q.left - cr.left + c.scrollLeft - c.clientLeft + "px", top: q.top - cr.top + c.scrollTop - c.clientTop + "px", width: q.width + "px", height: q.height + "px" });
-        Object.assign(p.style, pos(v.r), { background: cs.backgroundColor, boxShadow: cs.boxShadow, borderRadius: cs.borderRadius });
-        if (getComputedStyle(c).position === "static") c.style.position = "relative";
-        // text colors cross-fade with the pill: the old option fades to normal, the new one to selected
-        const otro = [...c.children].find(x => x.matches("button") && x !== a && !x.matches(ACT.replace(":scope > ", "")));
-        const viejo = [...c.children].find(x => { if (!x.matches || !x.matches("button")) return false; const q = x.getBoundingClientRect(); return Math.abs(q.left - v.r.left) < 2 && Math.abs(q.top - v.r.top) < 2; });
-        const cAct = cs.color, cNo = otro ? getComputedStyle(otro).color : cs.color;
-        [a, viejo].forEach(x => { if (x) x.style.transition = "none"; });
-        a.style.color = cNo; if (viejo && viejo !== a) viejo.style.color = cAct;
-        c.prepend(p); a.classList.add("seg-llegando");
-        void c.offsetWidth;
-        [a, viejo].forEach(x => { if (x) { x.style.transition = "color .34s cubic-bezier(.32,.72,0,1)"; x.style.color = ""; } });
-        requestAnimationFrame(() => { p.classList.add("va"); Object.assign(p.style, pos(r)); });
-        const fin = () => { p.remove(); a.classList.remove("seg-llegando"); [a, viejo].forEach(x => { if (x) x.style.transition = ""; }); };
-        p.addEventListener("transitionend", e => { if (e.propertyName === "left" || e.propertyName === "top") fin(); });
-        setTimeout(fin, 600);
-      });
-    });
-  }
   // ---------- phones: sheets follow the finger down and close past a point ----------
   {
     const HOJA = ".p2-modal-c, .vpm-box";
@@ -2972,15 +2930,11 @@
         };
         new IntersectionObserver(([en]) => pon(innerWidth <= 900 && !en.isIntersecting && en.boundingClientRect.top < 140 && !$("#reportArea").hidden), { rootMargin: "-130px 0px 0px 0px", threshold: 0 }).observe(h1);
         tit.addEventListener("click", () => {
-          // home: Resumen, at the very top, with the top bar back in place
-          window.__rsNavLock = Infinity; irA("inicio"); scrollTo({ top: 0, behavior: "smooth" });
-          const t0 = performance.now();
-          const llegar = () => {
-            if (scrollY > 1 && performance.now() - t0 < 1500) return requestAnimationFrame(llegar);
-            if (scrollY > 1) scrollTo({ top: 0, behavior: "instant" });
-            document.documentElement.classList.remove("nav-oculta"); window.__rsNavLock = performance.now() + 300;
-          };
-          requestAnimationFrame(llegar);
+          // home in one calm step: Resumen, at the very top, top bar back, as a single cross-fade
+          const H = document.documentElement;
+          const ir = () => { window.__rsNavLock = performance.now() + 600; irA("inicio"); scrollTo({ top: 0, behavior: "instant" }); H.classList.remove("nav-oculta"); };
+          if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) { H.classList.add("vt-casa"); const vt = document.startViewTransition(ir); vt.finished.finally(() => H.classList.remove("vt-casa")); }
+          else ir();
         });
       }
     }
