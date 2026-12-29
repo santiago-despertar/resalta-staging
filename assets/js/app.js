@@ -8,6 +8,136 @@
   const configured = !!(C.SUPABASE_URL && C.SUPABASE_ANON_KEY && window.supabase);
   const sb = configured ? window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY) : null;
   const page = document.body.dataset.page;
+  const botonCerrar = capa => { for (const q of [".p2-x", ".vpm-x", ".fq-x", '[data-c="no"]', '[aria-label="Cerrar"]']) { const x = capa.querySelector(q); if (x) return x; } return null; };
+  // ---------- segmented controls: the selected pill slides to the new option ----------
+  {
+    const SEG = ".dash-nav, #appTabs, .p2-chips, .p2-seg, .p5-gt, .p3-modo, .sm-seg, .vps-seg, .vp-tabs, .tabs, .fq-seg";
+    const ACT = ":scope > :is(button.on, button.active, [aria-selected=true])";
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    let antes = null;
+    document.addEventListener("pointerdown", e => {
+      const b = e.target.closest("button"), c = b && b.closest(SEG); antes = null;
+      if (!c || reduce.matches) return;
+      const a = c.querySelector(ACT); if (!a || a === b) return;
+      antes = { c, r: a.getBoundingClientRect(), x: e.clientX, y: e.clientY, sel: [...c.classList].join("."), t: performance.now() };
+    }, true);
+    document.addEventListener("click", () => {
+      const v = antes; antes = null; if (!v || performance.now() - v.t > 1500) return;
+      requestAnimationFrame(() => {
+        let c = v.c.isConnected ? v.c : null;
+        if (!c) { const h = document.elementFromPoint(v.x, v.y); c = h && h.closest(SEG); }
+        if (!c) return;
+        const a = c.querySelector(ACT); if (!a) return;
+        const cr = c.getBoundingClientRect(), r = a.getBoundingClientRect();
+        if (Math.abs(r.left - v.r.left) < 1 && Math.abs(r.top - v.r.top) < 1) return;
+        const cs = getComputedStyle(a), p = document.createElement("span");
+        p.className = "seg-pastilla"; p.setAttribute("aria-hidden", "true");
+        const pos = q => ({ left: q.left - cr.left + c.scrollLeft - c.clientLeft + "px", top: q.top - cr.top + c.scrollTop - c.clientTop + "px", width: q.width + "px", height: q.height + "px" });
+        Object.assign(p.style, pos(v.r), { background: cs.backgroundColor, boxShadow: cs.boxShadow, borderRadius: cs.borderRadius });
+        if (getComputedStyle(c).position === "static") c.style.position = "relative";
+        c.prepend(p); a.classList.add("seg-llegando");
+        requestAnimationFrame(() => { p.classList.add("va"); Object.assign(p.style, pos(r)); });
+        const fin = () => { p.remove(); a.classList.remove("seg-llegando"); };
+        p.addEventListener("transitionend", e => { if (e.propertyName === "left" || e.propertyName === "top") fin(); });
+        setTimeout(fin, 600);
+      });
+    });
+  }
+  // ---------- phones: sheets follow the finger down and close past a point ----------
+  {
+    const HOJA = ".p2-modal-c, .vpm-box";
+    let h = null;
+    document.addEventListener("touchstart", e => {
+      if (innerWidth > 640) return;
+      const box = e.target.closest(HOJA); if (!box) return;
+      // only from the top of the sheet: scrolled to the top, or a touch on the handle area
+      const arriba = box.scrollTop <= 0 || e.touches[0].clientY - box.getBoundingClientRect().top < 40;
+      if (!arriba || e.target.closest("input,textarea,select,[draggable=true],.p2-step,.pe-stage")) return;
+      h = { box, y0: e.touches[0].clientY, t0: performance.now(), dy: 0, on: false };
+    }, { passive: true });
+    document.addEventListener("touchmove", e => {
+      if (!h) return;
+      const dy = e.touches[0].clientY - h.y0;
+      if (!h.on) { if (dy > 6 && h.box.scrollTop <= 0) { h.on = true; h.box.classList.add("hoja-arrastre"); } else if (dy < 0) { h = null; return; } else return; }
+      h.dy = Math.max(0, dy); h.box.style.transform = `translate3d(0,${h.dy}px,0)`;
+      const capa = h.box.parentElement; capa.style.backgroundColor = ""; capa.style.opacity = String(Math.max(0.35, 1 - h.dy / (h.box.offsetHeight * 1.4)));
+      e.preventDefault();
+    }, { passive: false });
+    document.addEventListener("touchend", () => {
+      if (!h) return; const { box, dy, t0, on } = h; h = null; if (!on) return;
+      const capa = box.parentElement, rapido = dy / (performance.now() - t0) > 0.6;
+      box.classList.remove("hoja-arrastre"); box.classList.add("hoja-suelta");
+      if (dy > Math.min(140, box.offsetHeight * 0.28) || (rapido && dy > 40)) {
+        box.style.transform = "translate3d(0,100%,0)"; capa.style.transition = "opacity .3s"; capa.style.opacity = "0";
+        setTimeout(() => {
+          const x = botonCerrar(capa);
+          if (x) x.click(); else capa.hidden = true;
+          box.classList.remove("hoja-suelta"); box.style.transform = ""; capa.style.opacity = ""; capa.style.transition = "";
+        }, 300);
+      } else {
+        box.style.transform = ""; capa.style.opacity = "";
+        setTimeout(() => box.classList.remove("hoja-suelta"), 360);
+      }
+    });
+  }
+  // ---------- cards grow into their detail window, and shrink back into the card on close ----------
+  {
+    const ORIGEN = ".p2-step, .p2-mej2-it, [data-look], [data-ver], .p2-fila, .p5-c";
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const EASE = "cubic-bezier(.32,.72,0,1)";
+    let tocado = null, abierta = null;
+    document.addEventListener("pointerdown", e => {
+      if (e.target.closest(".p2-modal, .vpm, .conf, .pe")) return;
+      tocado = e.target.closest(ORIGEN) || e.target.closest("button, a");
+    }, true);
+    const rectOk = r => r && r.width > 8 && r.height > 8 && r.bottom > 0 && r.top < innerHeight;
+    const crecer = capa => {
+      const box = capa.firstElementChild, o = tocado; tocado = null;
+      if (!box || !o || !o.isConnected || reduce.matches) return;
+      const de = o.getBoundingClientRect(); if (!rectOk(de)) return;
+      box.classList.add("desde-tarjeta");
+      const a = box.getBoundingClientRect();
+      const sx = de.width / a.width, sy = de.height / a.height;
+      box.style.transformOrigin = "0 0";
+      box.style.transform = `translate3d(${de.left - a.left}px,${de.top - a.top}px,0) scale(${sx},${sy})`;
+      box.style.opacity = "0.4";
+      capa.style.transition = "none"; capa.style.backgroundColor = "transparent";
+      abierta = { capa, o };
+      void box.offsetWidth; // start from the card in this same frame, no waiting
+      box.style.transition = `transform .5s ${EASE}, opacity .22s ease`; capa.style.transition = "background-color .4s ease"; capa.style.backgroundColor = "";
+      box.style.transform = ""; box.style.opacity = "";
+      setTimeout(() => { box.style.transition = ""; box.style.transformOrigin = ""; capa.style.transition = ""; }, 520);
+    };
+    const encoger = (capa, foto) => {
+      const v = abierta; abierta = null;
+      if (!v || v.capa !== capa || !foto || reduce.matches) return;
+      const o = v.o; if (!o.isConnected) return;
+      const a = o.getBoundingClientRect(); if (!rectOk(a)) return;
+      const g = foto.box; g.classList.add("tarjeta-fantasma");
+      Object.assign(g.style, { position: "fixed", left: foto.r.left + "px", top: foto.r.top + "px", width: foto.r.width + "px", height: foto.r.height + "px", margin: "0", maxHeight: "none", transformOrigin: "0 0", zIndex: 95, pointerEvents: "none", animation: "none" });
+      const fondo = document.createElement("div"); fondo.className = "tarjeta-fondo"; document.body.append(fondo, g);
+      void g.offsetWidth;
+      {
+        g.style.transition = `transform .42s ${EASE}, opacity .3s ease .12s`;
+        g.style.transform = `translate3d(${a.left - foto.r.left}px,${a.top - foto.r.top}px,0) scale(${a.width / foto.r.width},${a.height / foto.r.height})`;
+        g.style.opacity = "0"; fondo.style.opacity = "0";
+        setTimeout(() => { g.remove(); fondo.remove(); }, 480);
+      }
+    };
+    // keep a fresh copy of the open window so it can shrink back after the app hides it
+    let foto = null;
+    const capas = () => document.querySelectorAll("#p2Modal, #vpm");
+    const mirar = new MutationObserver(ms => {
+      for (const m of ms) {
+        const capa = m.target; if (m.attributeName !== "hidden") continue;
+        if (!capa.hidden) { crecer(capa); setTimeout(() => { const b = capa.firstElementChild; if (b && !capa.hidden) foto = { capa, box: b.cloneNode(true), r: b.getBoundingClientRect() }; }, 560); }
+        else { const b = capa.firstElementChild; if (b) b.classList.remove("desde-tarjeta"); if (foto && foto.capa === capa) { const f = foto; foto = null; encoger(capa, f); } }
+      }
+    });
+    capas().forEach(c => mirar.observe(c, { attributes: true, attributeFilter: ["hidden"] }));
+    // the window's contents can change while open (tabs inside it): refresh the copy on each tap inside
+    document.addEventListener("click", e => { const capa = e.target.closest("#p2Modal, #vpm"); if (capa && !capa.hidden) setTimeout(() => { if (!capa.hidden) { const b = capa.firstElementChild; foto = { capa, box: b.cloneNode(true), r: b.getBoundingClientRect() }; } }, 60); });
+  }
   // ---------- windows on top of the page (modals) ----------
   // While one is open the page behind doesn't move (also on iPhone), and a tap on the blurred area outside closes it.
   {
@@ -31,12 +161,12 @@
       const caja = capa.firstElementChild;
       // the points editor keeps unsaved changes: a nudge instead of closing
       if (capa.matches(".pe") && capa.querySelector(".pe-ok:not(:disabled)")) { caja.classList.remove("no-cierra"); void caja.offsetWidth; caja.classList.add("no-cierra"); return; }
-      const x = capa.querySelector(CERRAR); if (x && x !== capa) x.click();
+      const x = botonCerrar(capa); if (x) x.click(); else if (capa.matches(".p2-modal")) capa.hidden = true;
     });
     document.addEventListener("keydown", e => {
       if (e.key !== "Escape") return;
       const capas = [...document.querySelectorAll(ABIERTOS)].filter(c => !c.matches(".conf,.fq-det,.esc")); const capa = capas[capas.length - 1];
-      if (capa) { const x = capa.querySelector(CERRAR); if (x) x.click(); }
+      if (capa) { const x = botonCerrar(capa); if (x) x.click(); else if (capa.matches(".p2-modal")) capa.hidden = true; }
     });
   }
   // ---------- local currency ----------
@@ -2824,7 +2954,20 @@
           .catch(e => { sim = null; $("#simWait").hidden = true; msg($("#simMsg"), e && e.message === "sin_foto" ? "No encontramos tu foto de frente para simular." : "No pudimos preparar el simulador. Vuelve a intentarlo en un momento."); });
       }
     }
-    $$("#dashNav button").forEach(b => b.addEventListener("click", () => irA(b.dataset.tab)));
+    $$("#dashNav button[data-tab]").forEach(b => b.addEventListener("click", () => irA(b.dataset.tab)));
+    // large title: once "Hola, Diego" scrolls under the bars, it drops into the section bar; a tap takes you home
+    {
+      const tit = $("#dashTit"), h1 = $("#who") && $("#who").closest("h1");
+      if (tit && h1 && "IntersectionObserver" in window) {
+        const nombre = () => (($("#who").textContent || "").trim().split(/\s+/)[0] || "");
+        const pon = v => {
+          if (v) { const n = nombre(); tit.querySelector(".dash-tit-t").textContent = innerWidth >= 600 ? `Hola, ${n}` : n; }
+          document.documentElement.classList.toggle("tit-abajo", v); tit.tabIndex = v ? 0 : -1;
+        };
+        new IntersectionObserver(([en]) => pon(innerWidth <= 900 && !en.isIntersecting && en.boundingClientRect.top < 140 && !$("#reportArea").hidden), { rootMargin: "-130px 0px 0px 0px", threshold: 0 }).observe(h1);
+        tit.addEventListener("click", () => { window.__rsNavLock = performance.now() + 900; irA("inicio"); scrollTo({ top: 0, behavior: "smooth" }); });
+      }
+    }
     // On a phone only the section tabs stay on screen: the top bar slides away going down and comes back going up
     {
       // hide after a deliberate scroll down, show after a deliberate scroll up; ignore jitter, overscroll and tab jumps

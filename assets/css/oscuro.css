@@ -1,0 +1,117 @@
+/* Resalta dark mode: follows the device (or ?tema=oscuro / ?tema=claro).
+   Same layout and flows; only colors change. Loaded after glass.css on the app pages. */
+
+html.oscuro{color-scheme:dark}
+html.oscuro{
+  --ink:#F2F4F7; --ink-muted:#A0AAB6; --surface:#0E1216; --surface-raised:#171C22; --mist:rgba(255,255,255,.07);
+  --line:rgba(255,255,255,.09);
+  --g-page:#0B0E12;
+  --g-fill-hi:rgba(34,40,48,.82); --g-fill:rgba(30,36,44,.68); --g-fill-lo:rgba(28,34,42,.5);
+  --g-well:rgba(255,255,255,.07);
+  --g-edge:rgba(255,255,255,.08); --g-edge-2:rgba(255,255,255,.13);
+  --g-hl:inset 0 1px 0 rgba(255,255,255,.06);
+  --g-sh-1:0 1px 1px rgba(0,0,0,.3),0 3px 10px -4px rgba(0,0,0,.5);
+  --g-sh-2:0 1px 2px rgba(0,0,0,.35),0 12px 30px -14px rgba(0,0,0,.6);
+  --g-sh-3:0 2px 4px rgba(0,0,0,.4),0 20px 44px -16px rgba(0,0,0,.7);
+  --g-ink:#F2F4F7;
+  --ok:#6CC596; --warn:#E7A27A; --bad:#F0837A;
+  --ok-bg:rgba(108,197,150,.14); --ok-bg2:rgba(108,197,150,.08); --warn-bg:rgba(231,162,122,.15); --warn-bg2:rgba(231,162,122,.08);
+  --bad-bg:rgba(240,131,122,.15); --azul-bg:rgba(120,165,220,.14); --lila:#C1A2DE; --lila-bg:rgba(193,162,222,.14);
+}
+html.oscuro :is(body[data-page=panel],body[data-page=reporte],body[data-page=plan],body[data-page=visor],body[data-page=gracias]){
+  --surface-raised:var(--g-fill); --surface:rgba(255,255,255,.04); --line:var(--g-edge); --mist:var(--g-well);
+  background:var(--g-page);color:var(--ink)
+}
+html.oscuro :is(body[data-page=panel],body[data-page=reporte],body[data-page=plan],body[data-page=visor],body[data-page=gracias])::before{
+  background:
+    radial-gradient(70vw 55vh at 8% -6%,rgba(46,84,132,.38),transparent 62%),
+    radial-gradient(60vw 50vh at 100% 8%,rgba(40,64,104,.32),transparent 60%),
+    radial-gradient(80vw 60vh at 50% 108%,rgba(30,46,68,.45),transparent 62%),
+    linear-gradient(180deg,#0E1217 0%,#0A0D11 100%)
+}
+
+/* surfaces */
+html.oscuro :is(body[data-page=panel],body[data-page=reporte],body[data-page=plan],body[data-page=visor],body[data-page=gracias]) :is(.card,.p5-c,.sm-sec,.rg-card){
+  background:linear-gradient(180deg,rgba(38,45,54,.78) 0%,rgba(28,34,42,.70) 100%);border-color:rgba(255,255,255,.07);box-shadow:var(--g-hl),var(--g-sh-2)
+}
+html.oscuro body[data-page=panel] :is(.p2-list,.p5d-l,.sm-tb,.sm-sc,.sm-x,.sm-t,.p3-top-c,.p3-look-c,.p2-tj,.p2-vchip,.p2-mini,.p2-paso){background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.07)}
+html.oscuro body[data-page=panel] .p2-row[open],html.oscuro body[data-page=panel] .p2-row summary:hover{background:rgba(255,255,255,.04)}
+html.oscuro :is(h1,h2,h3,h4,b,strong){color:inherit}
+
+/* controls: the inked pieces turn light, like iOS */
+html.oscuro :is(body[data-page=panel],body[data-page=reporte],body[data-page=plan],body[data-page=gracias]) .btn-primary:not(.site-header .btn-primary),
+html.oscuro body[data-page=panel] :is(.p2-chips button.on,.p5-chips button.on){background:#F2F4F7;color:#0E1216;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+html.oscuro :is(body[data-page=panel],body[data-page=reporte],body[data-page=plan],body[data-page=gracias]) .btn-primary:not(.site-header .btn-primary):hover{background:#FFFFFF}
+html.oscuro :is(body[data-page=panel],body[data-page=reporte],body[data-page=plan],body[data-page=gracias]) .btn-ghost:not(.site-header .btn-ghost){background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);color:var(--ink)}
+html.oscuro body[data-page=panel] :is(.p2-seg,.p2-modo,.sm-modo,.p5-gt,.p3-modo){background:rgba(255,255,255,.07);box-shadow:none}
+html.oscuro body[data-page=panel] :is(.p2-seg>button.on,.p2-seg-a.on,.p2-modo button.on,.p5-gt button.on,.p3-modo button.on){background:#3A424C;color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+html.oscuro body[data-page=panel] :is(.p2-tag,.p2-plan,.p2-imp){background:rgba(255,255,255,.08);color:var(--ink-muted)}
+html.oscuro body[data-page=panel] :is(.p5-chip,.p3-ver,.sm-a,.sim-pre,.sm-ico){background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);color:var(--ink)}
+html.oscuro body[data-page=panel] .p2-mas:hover{background:rgba(255,255,255,.1)}
+
+/* section bar and header */
+html.oscuro body[data-page=panel] .dash-nav{background:rgba(14,18,23,.78)!important;border-color:rgba(255,255,255,.07)!important}
+html.oscuro body[data-page=panel] .dash-nav button.active{background:#3A424C!important;color:#fff!important;box-shadow:0 1px 2px rgba(0,0,0,.4)!important}
+html.oscuro body[data-page=panel] .dash-nav .dash-tit{color:#fff!important}
+@media (max-width:900px){html.oscuro body[data-page=panel] .site-header::before{background:rgba(14,18,23,.82)!important}}
+
+/* windows */
+html.oscuro body[data-page=panel] .p2-modal-c,html.oscuro .vpm-box,html.oscuro .conf-box{background:rgba(26,31,38,.96)!important;color:var(--ink)}
+html.oscuro body[data-page=panel] :is(.p2-modal,.vpm){background:rgba(0,0,0,.5)}
+html.oscuro .tarjeta-fondo{background:rgba(0,0,0,.5)}
+@media (max-width:640px){html.oscuro body[data-page=panel] :is(.p2-modal-c,.vpm-box)::before{background:rgba(255,255,255,.28)}}
+
+/* fields */
+html.oscuro :is(input,textarea,select){background:rgba(255,255,255,.06);color:var(--ink);border-color:rgba(255,255,255,.12)}
+html.oscuro ::placeholder{color:rgba(242,244,247,.4)}
+
+/* pieces that used the text color as their fill: light fill, dark text in dark mode */
+html.oscuro :is(.chat .q,.chat-m.yo,.p2-n,.p2-seg-v button.on,.p3-top-n,.pills button.on,.rg-enviar,.sm-viendo .sm-ver,.sm-z-n,.track b,.vp-tabs button.on,.vps-seg button.on,.vt-tabs button.on,.vpm-plan.dark){color:#0E1216!important}
+html.oscuro :is(.chat-m.yo){background:#E9EDF2!important}
+html.oscuro .rg-enviar .ri{color:#0E1216}
+/* score colors and their soft fills */
+html.oscuro .p2-val.rojo,html.oscuro b.rojo{background:var(--bad-bg)}
+html.oscuro .p2-val.ambar,html.oscuro b.ambar{background:var(--warn-bg)}
+html.oscuro .p2-val.verde,html.oscuro b.verde{background:var(--ok-bg)}
+html.oscuro .p5-delta{background:rgba(108,197,150,.14)}
+/* links and quiet labels */
+html.oscuro body[data-page=panel] :is(.p2-link,.p5-sim){color:#8DB8EA}
+html.oscuro body[data-page=panel] .p2-link:hover{color:#B3D0F2}
+html.oscuro body[data-page=panel] :is(.p5-tipo.t-sin,.p2-tipo.no_inv){color:#A9BEDA}
+html.oscuro .sm-t-k{color:#C1A2DE}
+html.oscuro .sm-t-k.min{color:#E7A27A}
+/* inner pieces that were hard-coded white */
+html.oscuro body[data-page=panel] .p2-mej2-it{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
+html.oscuro body[data-page=panel] .p2-mej2-acc,html.oscuro body[data-page=panel] .p2-mej2-h i{background:rgba(255,255,255,.06)}
+html.oscuro .p2-enplan{background:rgba(255,255,255,.1)!important;color:var(--ink)!important}
+html.oscuro .p2-aviso{background:rgba(231,162,122,.12)!important;color:#F0C8AE!important}
+html.oscuro .p2-aviso a{color:#F6D9C6}
+html.oscuro .p5-tipo{filter:none}
+html.oscuro .p5-tipo.t-cir{background:rgba(240,131,122,.16);color:#F4A39B}
+html.oscuro .p5-tipo.t-hab{background:rgba(108,197,150,.14);color:#8ED6AE}
+html.oscuro .p5-tipo.t-agu{background:rgba(193,162,222,.16);color:#D3BDEA}
+html.oscuro .p5-tipo.t-sin{background:rgba(120,165,220,.16)}
+html.oscuro .p5-fotos figure{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
+html.oscuro .p5-foto{background-color:#1C2229}
+html.oscuro .p5-fotos figcaption,html.oscuro .p5-fotos figcaption b{color:var(--ink)}
+html.oscuro .p2-bar i{background:#F2F4F7}
+html.oscuro :is(.rg-pill,.rg .chat-form){background:rgba(255,255,255,.08)!important;color:var(--ink)}
+html.oscuro .rg .chat-form input,html.oscuro .rg .chat-form textarea{background:transparent;border:0}
+html.oscuro .p5-fotos figcaption{background:rgba(255,255,255,.04)}
+html.oscuro .rg-ctx{background:rgba(108,197,150,.14);color:#8ED6AE}
+html.oscuro .app-m{background:rgba(30,36,44,.92)!important;border-color:rgba(255,255,255,.1)!important;color:var(--ink);box-shadow:0 20px 50px -20px rgba(0,0,0,.7)!important}
+html.oscuro .app-m :is(a,button,b,span,p){color:inherit}
+html.oscuro .app-m :is(small,.app-m-t){color:var(--ink-muted)!important}
+html.oscuro .app-m :is(a,button):hover{background:rgba(255,255,255,.07)!important}
+html.oscuro .app-m hr,html.oscuro .app-m .app-m-sep{border-color:rgba(255,255,255,.1)!important;background:rgba(255,255,255,.1)!important}
+html.oscuro .p2-chips button.on small{color:rgba(14,18,22,.55)!important}
+html.oscuro .p5d-imp>div{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.08)!important}
+html.oscuro .p5d-imp>div b{color:var(--ink)}
+html.oscuro .p5d-imp small{color:#8ED6AE}
+html.oscuro .app-yo{color:#0E1216!important}
+/* header buttons keep dark text on their light pill */
+html.oscuro .site-header :is(.btn-primary,.btn-light,.btn-white){color:#0E1216!important}
+/* photo slots (viewer and uploads) */
+html.oscuro .slot{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.14)!important;color:var(--ink)}
+html.oscuro .slot b{color:var(--ink)}
+html.oscuro .slot small{color:var(--ink-muted)}

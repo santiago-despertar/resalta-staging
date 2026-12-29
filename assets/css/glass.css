@@ -410,3 +410,52 @@ body[data-page=panel] .dash-nav button:active{transform:none}
 @keyframes rsNo{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
 .no-cierra{animation:rsNo .38s cubic-bezier(.36,.07,.19,.97)}
 html.capa-abierta,html.capa-abierta body{overflow:hidden!important;overscroll-behavior:none}
+
+/* ---------- section tabs: grouped on the left, never stretched ---------- */
+@media (max-width:900px){
+  body[data-page=panel] .dash-nav{justify-content:flex-start!important;gap:4px;padding-left:24px!important;padding-right:24px!important;scroll-padding-inline:24px}
+  body[data-page=panel] .dash-nav button{flex:0 0 auto!important;padding:0 14px}
+}
+@media (max-width:420px){body[data-page=panel] .dash-nav{gap:2px;padding-left:16px!important;padding-right:16px!important}body[data-page=panel] .dash-nav button{padding:0 12px}}
+
+/* ---------- segmented controls: the pill travels ---------- */
+.seg-pastilla{position:absolute;z-index:0;pointer-events:none;transition:none}
+.seg-pastilla.va{transition:left .34s cubic-bezier(.32,.72,0,1),top .34s cubic-bezier(.32,.72,0,1),width .34s cubic-bezier(.32,.72,0,1),height .34s cubic-bezier(.32,.72,0,1)}
+:is(.dash-nav,#appTabs,.p2-chips,.p2-seg,.p5-gt,.p3-modo,.sm-seg,.vps-seg,.vp-tabs,.tabs,.fq-seg)>button{position:relative;z-index:1}
+.seg-llegando{background:transparent!important;box-shadow:none!important;color:var(--ink)!important}
+
+/* ---------- phones: windows become iPhone sheets (rise from the bottom, swipe down to close) ---------- */
+@keyframes rsSheet{from{transform:translate3d(0,100%,0)}to{transform:none}}
+@media (max-width:640px){
+  body[data-page=panel] :is(.p2-modal,.vpm){align-items:flex-end;padding:0;padding-top:max(env(safe-area-inset-top),24px)}
+  body[data-page=panel] :is(.p2-modal-c,.vpm-box){width:100%;max-width:none!important;max-height:calc(100dvh - max(env(safe-area-inset-top),24px) - 8px);border-radius:22px 22px 0 0!important;padding-bottom:calc(24px + env(safe-area-inset-bottom));position:relative}
+  body[data-page=panel] .p2-modal:not([hidden]) .p2-modal-c,
+  body[data-page=panel] .vpm:not([hidden]) .vpm-box{animation:rsSheet .42s cubic-bezier(.32,.72,0,1) backwards!important}
+  body[data-page=panel] :is(.p2-modal-c,.vpm-box)::before{content:"";position:sticky;top:0;display:block;width:36px;height:5px;margin:-14px auto 9px;border-radius:3px;background:rgba(60,72,86,.28);z-index:3}
+  body[data-page=panel] .p2-modal-c{padding-top:22px}
+  body[data-page=panel] .vpm-box{padding-top:22px}
+  .hoja-arrastre{transition:none!important;animation:none!important}
+  .hoja-suelta{transition:transform .34s cubic-bezier(.32,.72,0,1)!important}
+}
+
+/* ---------- large title drops into the section bar (phones and tablets) ---------- */
+.dash-tit{display:none}
+@media (max-width:900px){
+  body[data-page=panel] .dash-nav .dash-tit{display:inline-flex;align-items:center;flex:0 0 auto!important;max-width:0;padding:0!important;margin-right:-4px;overflow:hidden;opacity:0;background:transparent!important;box-shadow:none!important;
+    font:650 16px/1 var(--font-sans);letter-spacing:-.01em;color:var(--ink)!important;white-space:nowrap;transform:translate3d(0,8px,0);
+    transition:max-width .42s cubic-bezier(.32,.72,0,1),opacity .25s ease,transform .42s cubic-bezier(.32,.72,0,1),margin .42s cubic-bezier(.32,.72,0,1)}
+  html.tit-abajo body[data-page=panel] .dash-nav .dash-tit{max-width:170px;opacity:1;transform:none;margin-right:6px;padding:0 10px 0 2px!important}
+  html.tit-abajo body[data-page=panel] .dash-nav .dash-tit::after{content:"";width:1px;height:18px;margin-left:12px;background:var(--line)}
+  body[data-page=panel] .dash-nav .dash-tit:active{opacity:.6}
+  /* the big title gives way as it slides under the bars */
+  body[data-page=panel] #who{transition:opacity .2s}
+}
+
+/* ---------- cards that grow into their window ---------- */
+.desde-tarjeta{animation:none!important;will-change:transform}
+.desde-tarjeta>*{animation:rsFade .32s ease .12s backwards}
+.desde-tarjeta{opacity:1}
+.tarjeta-fantasma{overflow:hidden!important}
+.tarjeta-fondo{position:fixed;inset:0;z-index:94;background:rgba(22,30,40,.34);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .4s ease;pointer-events:none}
+body[data-page=panel] :is(.p2-modal,.vpm):not([hidden]) :is(.p2-modal-c,.vpm-box).desde-tarjeta,
+body[data-page=panel] .tarjeta-fantasma{animation:none!important}
