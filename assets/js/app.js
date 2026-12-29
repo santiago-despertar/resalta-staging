@@ -8,6 +8,37 @@
   const configured = !!(C.SUPABASE_URL && C.SUPABASE_ANON_KEY && window.supabase);
   const sb = configured ? window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY) : null;
   const page = document.body.dataset.page;
+  // ---------- windows on top of the page (modals) ----------
+  // While one is open the page behind doesn't move (also on iPhone), and a tap on the blurred area outside closes it.
+  {
+    const ABIERTOS = ".conf, .pe, .vpm:not([hidden]), .p2-modal:not([hidden]), .fq-det.on, .esc";
+    const CERRAR = '[data-c="no"], .fq-x, .vpm-x, [data-cerrar-modal], [aria-label="Cerrar"]';
+    const H = document.documentElement, B = document.body;
+    let quieto = false;
+    const fijar = v => {
+      if (v === quieto) return; quieto = v; window.__rsNavLock = v ? Infinity : performance.now() + 400;
+      const barra = innerWidth - H.clientWidth;
+      H.style.paddingRight = v && barra > 0 ? barra + "px" : "";
+      H.classList.toggle("capa-abierta", v);
+    };
+    const revisar = () => fijar(!!document.querySelector(ABIERTOS));
+    new MutationObserver(revisar).observe(B, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
+    // close only when the press both starts and ends on the backdrop (a drag that ends outside doesn't count)
+    let desde = null;
+    document.addEventListener("pointerdown", e => { desde = e.target; }, true);
+    document.addEventListener("click", e => {
+      const capa = e.target; if (desde !== capa || !capa.matches || !capa.matches(ABIERTOS) || capa.matches(".esc")) return;
+      const caja = capa.firstElementChild;
+      // the points editor keeps unsaved changes: a nudge instead of closing
+      if (capa.matches(".pe") && capa.querySelector(".pe-ok:not(:disabled)")) { caja.classList.remove("no-cierra"); void caja.offsetWidth; caja.classList.add("no-cierra"); return; }
+      const x = capa.querySelector(CERRAR); if (x && x !== capa) x.click();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape") return;
+      const capas = [...document.querySelectorAll(ABIERTOS)].filter(c => !c.matches(".conf,.fq-det,.esc")); const capa = capas[capas.length - 1];
+      if (capa) { const x = capa.querySelector(CERRAR); if (x) x.click(); }
+    });
+  }
   // ---------- local currency ----------
   // Picked from the device time zone: no lookup and nothing leaves the browser. ?moneda=EUR forces one (kept for the visit).
   const MONEDAS = C.MONEDAS || {};
@@ -2804,8 +2835,8 @@
         if (t) return; t = true;
         requestAnimationFrame(() => {
           t = false; const y = Math.max(0, scrollY), d = y - y0; y0 = y;
-          if (innerWidth > 900 || $("#reportArea").hidden || y < 80) { acc = 0; return pon(false); }
           if (performance.now() < (window.__rsNavLock || 0)) { acc = 0; return; }
+          if (innerWidth > 900 || $("#reportArea").hidden || y < 80) { acc = 0; return pon(false); }
           acc = (Math.sign(d) === Math.sign(acc) ? acc : 0) + d;
           const pegada = nav && nav.getBoundingClientRect().top <= 78;
           if (acc > 24 && pegada) pon(true);

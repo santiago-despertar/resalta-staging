@@ -4846,3 +4846,4 @@ html[data-tab=chat] body[data-page=panel] .site-footer{display:none}
   .doc-t th{font-size:10px;letter-spacing:.02em}
 }
 @media (max-width:360px){.doc{padding:24px 14px}.doc-t th,.doc-t td{padding:6px 4px 6px 0}.doc-t{font-size:11px}.doc-main{padding-left:8px;padding-right:8px}}
+html.capa-abierta,html.capa-abierta body{overflow:hidden!important;overscroll-behavior:none}

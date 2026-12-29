@@ -403,3 +403,10 @@ body[data-page=panel] .dash-nav button:active{transform:none}
   .pe-stage{width:min(100%,calc(100dvh - 360px));min-width:300px;margin-inline:auto}
 }
 .pe-ej.espejo{transform:scaleX(-1)}
+
+/* ---------- windows on top: scroll stays inside, gentle "not yet" nudge ---------- */
+:is(.conf-box,.pe-box,.vpm-box,.p2-modal-c,.fq-det-box){overscroll-behavior:contain}
+:is(.conf,.pe,.vpm,.p2-modal,.fq-det){overscroll-behavior:contain;touch-action:pan-y}
+@keyframes rsNo{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
+.no-cierra{animation:rsNo .38s cubic-bezier(.36,.07,.19,.97)}
+html.capa-abierta,html.capa-abierta body{overflow:hidden!important;overscroll-behavior:none}
