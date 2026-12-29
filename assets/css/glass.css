@@ -438,17 +438,18 @@ html.capa-abierta,html.capa-abierta body{overflow:hidden!important;overscroll-be
   .hoja-suelta{transition:transform .34s cubic-bezier(.32,.72,0,1)!important}
 }
 
-/* ---------- large title drops into the section bar (phones and tablets) ---------- */
+/* ---------- scrolling down: the logo fades in from a blur at the start of the section bar, tabs make room ---------- */
 .dash-tit{display:none}
 @media (max-width:900px){
-  body[data-page=panel] .dash-nav .dash-tit{display:inline-flex;align-items:center;flex:0 0 auto!important;max-width:0;padding:0!important;margin-right:-4px;overflow:hidden;opacity:0;background:transparent!important;box-shadow:none!important;
-    font:650 16px/1 var(--font-sans);letter-spacing:-.01em;color:var(--ink)!important;white-space:nowrap;transform:translate3d(0,8px,0);
-    transition:max-width .42s cubic-bezier(.32,.72,0,1),opacity .25s ease,transform .42s cubic-bezier(.32,.72,0,1),margin .42s cubic-bezier(.32,.72,0,1)}
-  html.tit-abajo body[data-page=panel] .dash-nav .dash-tit{max-width:170px;opacity:1;transform:none;margin-right:6px;padding:0 10px 0 2px!important}
-  html.tit-abajo body[data-page=panel] .dash-nav .dash-tit::after{content:"";width:1px;height:18px;margin-left:12px;background:var(--line)}
-  body[data-page=panel] .dash-nav .dash-tit:active{opacity:.6}
-  /* the big title gives way as it slides under the bars */
-  body[data-page=panel] #who{transition:opacity .2s}
+  body[data-page=panel] .dash-nav .dash-tit{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto!important;width:0;min-width:0;padding:0!important;margin-right:-4px;overflow:visible;background:transparent!important;box-shadow:none!important;
+    transition:width .45s cubic-bezier(.32,.72,0,1),margin .45s cubic-bezier(.32,.72,0,1)}
+  body[data-page=panel] .dash-nav .dash-tit img{width:24px;height:24px;opacity:0;filter:blur(8px);transform:scale(.7);
+    transition:opacity .4s ease,filter .45s ease,transform .45s cubic-bezier(.32,.72,0,1)}
+  html.tit-abajo body[data-page=panel] .dash-nav .dash-tit{width:36px;margin-right:6px}
+  html.tit-abajo body[data-page=panel] .dash-nav .dash-tit img{opacity:1;filter:blur(0);transform:none;transition-delay:.05s}
+  body[data-page=panel] .dash-nav .dash-tit:active img{opacity:.55}
+  html.oscuro body[data-page=panel] .dash-nav .dash-tit img{filter:invert(1) blur(8px)}
+  html.oscuro.tit-abajo body[data-page=panel] .dash-nav .dash-tit img{filter:invert(1) blur(0)}
 }
 
 /* ---------- cards that grow into their window ---------- */
@@ -459,3 +460,8 @@ html.capa-abierta,html.capa-abierta body{overflow:hidden!important;overscroll-be
 .tarjeta-fondo{position:fixed;inset:0;z-index:94;background:rgba(22,30,40,.34);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .4s ease;pointer-events:none}
 body[data-page=panel] :is(.p2-modal,.vpm):not([hidden]) :is(.p2-modal-c,.vpm-box).desde-tarjeta,
 body[data-page=panel] .tarjeta-fantasma{animation:none!important}
+/* bars: thicker frosted glass so what scrolls under them never reads through */
+@media (max-width:900px){
+  body[data-page=panel] .dash-nav{background:rgba(238,242,247,.86)!important;-webkit-backdrop-filter:saturate(1.8) blur(28px);backdrop-filter:saturate(1.8) blur(28px)}
+  body[data-page=panel] .site-header::before{background:rgba(238,242,247,.86)!important;-webkit-backdrop-filter:saturate(1.8) blur(28px)!important;backdrop-filter:saturate(1.8) blur(28px)!important}
+}

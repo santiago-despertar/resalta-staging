@@ -2959,9 +2959,7 @@
     {
       const tit = $("#dashTit"), h1 = $("#who") && $("#who").closest("h1");
       if (tit && h1 && "IntersectionObserver" in window) {
-        const nombre = () => (($("#who").textContent || "").trim().split(/\s+/)[0] || "");
         const pon = v => {
-          if (v) { const n = nombre(); tit.querySelector(".dash-tit-t").textContent = innerWidth >= 600 ? `Hola, ${n}` : n; }
           document.documentElement.classList.toggle("tit-abajo", v); tit.tabIndex = v ? 0 : -1;
         };
         new IntersectionObserver(([en]) => pon(innerWidth <= 900 && !en.isIntersecting && en.boundingClientRect.top < 140 && !$("#reportArea").hidden), { rootMargin: "-130px 0px 0px 0px", threshold: 0 }).observe(h1);
