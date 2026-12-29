@@ -3226,7 +3226,7 @@ if (new URLSearchParams(location.search).get("cuenta") === "borrada") {
   document.addEventListener("click", e => { if (nav.classList.contains("open") && !nav.contains(e.target)) poner(false); });
   nav.addEventListener("click", e => { if (e.target.closest("a")) poner(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { poner(false); btn.focus(); } });
-  matchMedia("(min-width:861px)").addEventListener("change", m => { if (m.matches) poner(false); });
+  matchMedia("(min-width:981px)").addEventListener("change", m => { if (m.matches) poner(false); });
 })();
 
 // smooth, premium scrolling on the marketing pages (Lenis): links to a section ease in and out
