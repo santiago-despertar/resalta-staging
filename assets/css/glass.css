@@ -465,3 +465,11 @@ body[data-page=panel] .tarjeta-fantasma{animation:none!important}
   body[data-page=panel] .dash-nav{background:rgba(238,242,247,.86)!important;-webkit-backdrop-filter:saturate(1.8) blur(28px);backdrop-filter:saturate(1.8) blur(28px)}
   body[data-page=panel] .site-header::before{background:rgba(238,242,247,.86)!important;-webkit-backdrop-filter:saturate(1.8) blur(28px)!important;backdrop-filter:saturate(1.8) blur(28px)!important}
 }
+/* add-actions window: one scroll for the whole window, no inner scrollbar sitting on the numbers */
+body[data-page=panel] .p3-ag{max-height:none;overflow:visible;margin:0;padding:0}
+body[data-page=panel] :is(.p2-modal-c,.vpm-box){scrollbar-width:thin;scrollbar-color:rgba(60,72,86,.28) transparent}
+body[data-page=panel] :is(.p2-modal-c,.vpm-box)::-webkit-scrollbar{width:8px}
+body[data-page=panel] :is(.p2-modal-c,.vpm-box)::-webkit-scrollbar-thumb{background:rgba(60,72,86,.28);border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+body[data-page=panel] :is(.p2-modal-c,.vpm-box)::-webkit-scrollbar-track{background:transparent;margin:18px 0}
+html.oscuro body[data-page=panel] :is(.p2-modal-c,.vpm-box){scrollbar-color:rgba(255,255,255,.25) transparent}
+html.oscuro body[data-page=panel] :is(.p2-modal-c,.vpm-box)::-webkit-scrollbar-thumb{background:rgba(255,255,255,.25);background-clip:padding-box}
