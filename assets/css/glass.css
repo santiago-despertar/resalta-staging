@@ -485,7 +485,7 @@ html.oscuro .p3-ag-t button small{color:#A0AAB6}
 /* section bar: no highlight line on its top edge, it meets the header cleanly */
 html:not(.nav-oculta) body[data-page=panel] .dash-nav{box-shadow:none!important}
 /* card borders: the fill runs under the border, so every edge has the same tone */
-:is(body[data-page=panel],body[data-page=reporte],body[data-page=plan],body[data-page=visor],body[data-page=gracias]) :is(.card,.p5-c,.sm-sec,.rg-card,.sm-zc){background-origin:border-box;background-clip:border-box}
+:is(body[data-page=panel],body[data-page=reporte],body[data-page=plan],body[data-page=visor],body[data-page=gracias]) :is(.card,.p5-c,.sm-sec,.rg-card,.sm-zc){background-origin:border-box!important;background-clip:border-box!important}
 /* sliders: thin track, color only between zero and the value, round white thumb */
 .sm-c input[type=range]{--t:22px;--riel:rgba(32,48,66,.14);--tinta:#4F82BC;-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:0;padding:0;background:transparent!important;border:0!important;box-shadow:none!important;cursor:pointer}
 .sm-c input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:linear-gradient(90deg,var(--riel) calc(var(--t)/2 + var(--a,0)*(100% - var(--t))),var(--tinta) 0 calc(var(--t)/2 + var(--b,0)*(100% - var(--t))),var(--riel) 0)}
