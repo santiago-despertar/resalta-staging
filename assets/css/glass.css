@@ -484,3 +484,37 @@ html.oscuro .p3-ag-t button.on small{color:rgba(14,18,22,.6)}
 html.oscuro .p3-ag-t button small{color:#A0AAB6}
 /* section bar: no highlight line on its top edge, it meets the header cleanly */
 html:not(.nav-oculta) body[data-page=panel] .dash-nav{box-shadow:none!important}
+/* card borders: the fill runs under the border, so every edge has the same tone */
+:is(body[data-page=panel],body[data-page=reporte],body[data-page=plan],body[data-page=visor],body[data-page=gracias]) :is(.card,.p5-c,.sm-sec,.rg-card,.sm-zc){background-origin:border-box;background-clip:border-box}
+/* sliders: thin track, color only between zero and the value, round white thumb */
+.sm-c input[type=range]{--t:22px;--riel:rgba(32,48,66,.14);--tinta:#4F82BC;-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:0;padding:0;background:transparent!important;border:0!important;box-shadow:none!important;cursor:pointer}
+.sm-c input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:linear-gradient(90deg,var(--riel) calc(var(--t)/2 + var(--a,0)*(100% - var(--t))),var(--tinta) 0 calc(var(--t)/2 + var(--b,0)*(100% - var(--t))),var(--riel) 0)}
+.sm-c input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:linear-gradient(90deg,var(--riel) calc(var(--t)/2 + var(--a,0)*(100% - var(--t))),var(--tinta) 0 calc(var(--t)/2 + var(--b,0)*(100% - var(--t))),var(--riel) 0)}
+.sm-c input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:var(--t);height:var(--t);margin-top:-9px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px rgba(23,35,50,.12),0 1px 2px rgba(23,35,50,.2),0 3px 8px -1px rgba(23,35,50,.25)}
+.sm-c input[type=range]::-moz-range-thumb{width:var(--t);height:var(--t);border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px rgba(23,35,50,.12),0 1px 2px rgba(23,35,50,.2),0 3px 8px -1px rgba(23,35,50,.25)}
+.sm-c input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(79,130,188,.3),0 1px 3px rgba(23,35,50,.3)}
+html.oscuro .sm-c input[type=range]{--riel:rgba(255,255,255,.18);--tinta:#8DB8EA}
+/* light: accent text and tags at AA */
+html:not(.oscuro) body[data-page] :is(.vpm-rec,.vpl-fi,.vt-tag.az,.t-sin,.vpl-eyebrow,.vps-k){color:#33629A}
+html:not(.oscuro) body[data-page] :is(.vt-tag.mod,.vplt-chip.mod){color:#8F4E1A}
+html:not(.oscuro) body[data-page] :is(.vt-i,.p5-n:not(.p5-c.hecho .p5-n)){background-color:#3F6FA6}
+/* a finished step: green box with a visible check */
+body[data-page=panel] .p3-box[aria-pressed=true]{background:#2F7A52!important;border-color:#2F7A52!important;color:#fff!important}
+/* simulator details */
+.sm-tb .sm-c + .sm-c{padding-top:14px;margin-top:8px}
+.sm-tb .sm-c-e{min-height:24px}
+html:not(.oscuro) body[data-page=panel] :is(.sm-t.on,.sm-x.on){background:rgba(79,130,188,.10);border-color:rgba(79,130,188,.45)}
+@media (max-width:480px){.sm-ver{font-size:12px!important;padding:0 8px!important;white-space:nowrap}}
+.vps-linea span{display:flex!important;align-items:center;justify-content:center;gap:0;white-space:nowrap}
+.vps-linea span .ri{width:15px;height:15px;flex:none;margin:0 -1px}
+.vpl-hero :is(h1,h2,h3,p){text-wrap:balance}
+/* windows are solid: nothing of the page shows through their text */
+html:not(.oscuro) :is(.vpm-box,.conf-box){background:#FAFBFD!important}
+/* report and plan pages: same page light from top to bottom, no slab */
+@media screen{:is(body[data-page=reporte],body[data-page=plan]) .doc-main{background:transparent}}
+/* chat: closing the history gives its column back to the conversation */
+@media (min-width:1000px){.rg.sin-lado>*{grid-column:1}.rg.sin-lado .rg-bar{width:100%}}
+.app-m-t{opacity:1!important;color:var(--ink-muted)}
+html:not(.oscuro) body[data-page=panel] .p2-seg-v button:not(.on){color:#4A535E}
+html:not(.oscuro) body[data-page=panel] .sm-t-g.sube{color:#2A6E4A}
+@media (max-width:640px){.p5-fotos figure{min-width:0}.p5-fotos figure>*{min-width:0}.p5-fotos figcaption{flex:1 1 0;letter-spacing:.04em;padding:0 6px 0 10px}}

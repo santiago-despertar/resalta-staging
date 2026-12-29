@@ -15,9 +15,12 @@ const armonia = (ms) => { const ok = conPuntaje(ms); return ok.length ? ok.reduc
 const cargar = (url) => new Promise((ok, no) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = () => no(new Error("sin_foto")); i.src = url; });
 const sg = (x, d = 1) => { const r = +x.toFixed(d); return (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r).toFixed(d); };
 const mmTxt = (m, x) => `${x ? sg(x, 1).replace(".0", "") : "0"}${m.u === "°" ? "°" : " mm"}`;
+// where the slider's colored part starts and ends: from its zero to its value
+const tramo = (m, x) => { const f = v => (v - m.r[0]) / (m.r[1] - m.r[0]), a = f(0), b = f(+x); return [Math.min(a, b), Math.max(a, b)].map(v => +v.toFixed(4)); };
+const estTramo = (m, x) => { const [a, b] = tramo(m, x); return `--a:${a};--b:${b}`; };
 // one slider; the same movement can show in two places (its zone and the treatment's panel), kept in step
 const control = (m) => { const x = mov[m.id] || 0; return `<label class="sm-c${x ? " on" : ""}"><span class="sm-c-t"><span>${esc(m.n)}</span><em class="mono" data-mv="${m.id}">${mmTxt(m, x)}</em></span>
-  <input type="range" min="${m.r[0]}" max="${m.r[1]}" step="0.5" value="${x}" data-m="${m.id}" aria-label="${esc(m.n)}"><span class="sm-c-e"><small>${esc(m.e[0])}</small><button type="button" class="sm-c-0" data-cero="${m.id}"${x ? "" : " hidden"}>Quitar</button><small>${esc(m.e[1])}</small></span></label>`; };
+  <input type="range" min="${m.r[0]}" max="${m.r[1]}" step="0.5" value="${x}" style="${estTramo(m, x)}" data-m="${m.id}" aria-label="${esc(m.n)}"><span class="sm-c-e"><small>${esc(m.e[0])}</small><button type="button" class="sm-c-0" data-cero="${m.id}"${x ? "" : " hidden"}>Quitar</button><small>${esc(m.e[1])}</small></span></label>`; };
 
 // ---------- what can be moved, by part of the face
 const ZONAS = [
@@ -694,6 +697,7 @@ function eventos() {
     if (x) mov[id] = x; else delete mov[id];
     raiz.querySelectorAll(`input[data-m="${id}"]`).forEach(o => {
       if (o !== r) o.value = x;
+      const [a, b] = tramo(m, x); o.style.setProperty("--a", a); o.style.setProperty("--b", b);
       const c = o.closest(".sm-c"); c.classList.toggle("on", !!x);
       const em = c.querySelector("[data-mv]"); if (em) em.textContent = mmTxt(m, x);
       const q = c.querySelector("[data-cero]"); if (q) q.hidden = !x;

@@ -9,7 +9,7 @@ html.oscuro{
   --g-fill-hi:rgba(34,40,48,.82); --g-fill:rgba(30,36,44,.68); --g-fill-lo:rgba(28,34,42,.5);
   --g-well:rgba(255,255,255,.07);
   --g-edge:rgba(255,255,255,.08); --g-edge-2:rgba(255,255,255,.13);
-  --g-hl:inset 0 1px 0 rgba(255,255,255,.06);
+  --g-hl:0 0 0 0 transparent; /* no second line inside the top border */
   --g-sh-1:0 1px 1px rgba(0,0,0,.3),0 3px 10px -4px rgba(0,0,0,.5);
   --g-sh-2:0 1px 2px rgba(0,0,0,.35),0 12px 30px -14px rgba(0,0,0,.6);
   --g-sh-3:0 2px 4px rgba(0,0,0,.4),0 20px 44px -16px rgba(0,0,0,.7);
@@ -36,7 +36,6 @@ html.oscuro :is(body[data-page=panel],body[data-page=reporte],body[data-page=pla
 }
 html.oscuro body[data-page=panel] :is(.p2-list,.p5d-l,.sm-tb,.sm-sc,.sm-x,.sm-t,.p3-top-c,.p3-look-c,.p2-tj,.p2-vchip,.p2-mini,.p2-paso){background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.07)}
 html.oscuro body[data-page=panel] .p2-row[open],html.oscuro body[data-page=panel] .p2-row summary:hover{background:rgba(255,255,255,.04)}
-html.oscuro :is(h1,h2,h3,h4,b,strong){color:inherit}
 
 /* controls: the inked pieces turn light, like iOS */
 html.oscuro :is(body[data-page=panel],body[data-page=reporte],body[data-page=plan],body[data-page=gracias]) .btn-primary:not(.site-header .btn-primary),
@@ -135,7 +134,7 @@ html.oscuro :is(.p2-ic,.p5-ic){color:#C9D1DA;background:rgba(255,255,255,.08)}
 @keyframes p2flashOsc{0%,30%{background:rgba(141,184,234,.14)}100%{background:transparent}}
 html.oscuro .p2-med.flash{animation:p2flashOsc 1.6s ease}
 /* simulator: the pinned bar and its buttons */
-html.oscuro body[data-page=panel] .sm-pegado{background:rgba(14,18,23,.86)!important;border-color:rgba(255,255,255,.07)!important;box-shadow:none}
+@media (max-width:980px){html.oscuro body[data-page=panel] .sm-pegado{background:rgba(14,18,23,.86)!important;border-color:rgba(255,255,255,.07)!important;box-shadow:none}}
 html.oscuro .sm-ver{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);color:var(--ink)}
 html.oscuro .sm-viendo .sm-ver{background:#F2F4F7;border-color:#F2F4F7;color:#0E1216}
 /* chat: suggestions and my own messages */
@@ -148,16 +147,95 @@ html.oscuro .rg-pista button:hover{background:rgba(255,255,255,.12)!important}
 html.oscuro .sm-paso{background:rgba(255,255,255,.08)}
 html.oscuro .sm-a button,html.oscuro .sm-a .sm-paso button{background:rgba(255,255,255,.12);color:var(--ink)}
 html.oscuro .sm-antes.on{background:#F2F4F7;color:#0E1216}
-html.oscuro .sm-c input[type=range]{accent-color:#8DB8EA}
 html.oscuro .sm-c-0{background:rgba(255,255,255,.1)}
 html.oscuro .sm-busca{background:rgba(255,255,255,.06);color:var(--ink);border-color:rgba(255,255,255,.12)}
 html.oscuro .sm-orden button.on{background:#3A424C;color:#F2F4F7}
 html.oscuro body[data-page=panel] .sm-zc{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:var(--ink)}
 html.oscuro body[data-page=panel] .sm-zc.on{background:rgba(141,184,234,.16);border-color:rgba(141,184,234,.4)}
-html.oscuro :is(.p3-box,.vpm-rec,.rg-conv,.rg-bar,.rg-menu){background:rgba(24,29,35,.92)!important;border-color:rgba(255,255,255,.1)!important;color:var(--ink)}
+html.oscuro :is(.p3-box:not([aria-pressed=true]),.vpm-rec,.rg-conv,.rg-menu){background:rgba(24,29,35,.92)!important;border-color:rgba(255,255,255,.1)!important;color:var(--ink)}
 html.oscuro :is(.rg-mas-h button,.rg-mas-l button,.rg-sigue button){background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.12)!important;color:var(--ink)!important}
 html.oscuro .chat .a,html.oscuro .rg .chat-m.re::before{background:rgba(255,255,255,.06)}
 html.oscuro .sm-nota{background:rgba(255,255,255,.06);color:#C3CAD3}
 html.oscuro .sm-zc em{color:#7ADFA8}
 html.oscuro .sm-t-k{background:rgba(193,162,222,.16)}
 html.oscuro .sm-t-k.min{background:rgba(231,162,122,.16)}
+
+/* ---------- every remaining light piece, found by building each component from the stylesheet ---------- */
+/* fields (as specific as the light rule, so they always win) */
+html.oscuro :is(body[data-page=panel],body[data-page=plan],body[data-page=reporte],body[data-page=visor],body[data-page=gracias]) :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea):not(.chat-form textarea){background:rgba(255,255,255,.07)!important;color:var(--ink)!important;border-color:rgba(255,255,255,.13)!important;box-shadow:none}
+html.oscuro :is(body[data-page=panel],body[data-page=plan],body[data-page=reporte],body[data-page=visor],body[data-page=gracias]) :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea):not(.chat-form textarea):focus{background:rgba(255,255,255,.1)!important;border-color:#8DB8EA!important;box-shadow:0 0 0 4px rgba(141,184,234,.2)!important}
+html.oscuro body[data-page] ::placeholder{color:#A0AAB6!important;opacity:1}
+/* neutral wells and panels */
+html.oscuro body[data-page] :is(.chat,.chat .a,.act,.rg-card-t small,.sm-tc,.p3-lk-tip,.vplt-chip,.p4-rut>div,.p5-imp-r i,.vps-b2,.vps-mov,.vplt-paso,.vpl-demo .vpl-bar,.vpl-bar,.vpg-modo,.vpg-in,.vpg-ej,.vpg-sig,.sm-d,.sm-t.on,.sm-x.on,.p3-cnt,.stat-grid article,.rg-pill,.band,.p2-curva .band,.p2-mej2-acc){background-color:rgba(255,255,255,.06);border-color:rgba(255,255,255,.09);color:var(--ink)}
+html.oscuro body[data-page] :is(.sm-t.on,.sm-x.on){background:rgba(141,184,234,.14);border-color:rgba(141,184,234,.4)}
+html.oscuro body[data-page] :is(.vpg-modo,.vpg-in,.vpg-ej,.vplt-paso .vt-cand,.sm-d,.p3-cnt){color:#B4BDC8}
+html.oscuro body[data-page] :is(.rg-cv,.p2-mej2-l canvas,.p2-mej2-l .p2-mej-img){background-color:#1C2229}
+html.oscuro body[data-page] .vpl-vid{background:#171C22;border-color:rgba(255,255,255,.09);color:var(--ink)}
+html.oscuro body[data-page] .vpl-bar i{background:rgba(255,255,255,.2)}
+html.oscuro body[data-page] .vpl-bar span{background:rgba(255,255,255,.08);color:#B4BDC8}
+html.oscuro body[data-page] .vps-ba{background:linear-gradient(160deg,#222932,#1A2028);color:var(--ink)}
+html.oscuro body[data-page] .vps-desp{background:linear-gradient(160deg,#28303A,#1E252E);color:var(--ink)}
+html.oscuro body[data-page] :is(.vps-ba .vps-et,.vps-ba .vps-vista){background:rgba(10,13,17,.72);color:#fff}
+html.oscuro body[data-page] :is(.p4-lk-d,.p4-lk-d .ilu){background-color:rgba(255,255,255,.08);color:var(--ink)}
+html.oscuro body[data-page] :is(.vpm-x,.p2-x){background:rgba(255,255,255,.1);color:var(--ink)}
+html.oscuro body[data-page] :is(.vpm-x,.p2-x):hover{background:rgba(255,255,255,.16)}
+html.oscuro body[data-page] :is(.track .ideal,.visor-range i){background-color:rgba(122,223,168,.35)}
+html.oscuro body[data-page] :is(.fq-track .fq-ideal,.fq-range-t .fq-ideal){background:rgba(122,223,168,.35)}
+html.oscuro body[data-page] .visor-bar{background-color:rgba(255,255,255,.12)}
+html.oscuro body[data-page] .visor-bar b{background-color:#A0AAB6}
+html.oscuro body[data-page] .visor-bar b.out,html.oscuro body[data-page] .pil-row-t i b.bajo{background-color:#F6AE7E}
+html.oscuro body[data-page] :is(.visor-bar b.paid,.p5-imp-r i b,.visor-zone i b){background-color:#8DB8EA}
+html.oscuro body[data-page] .visor-bar b.ready,html.oscuro body[data-page] .pil-row-t i b.alto{background-color:#7ADFA8}
+html.oscuro body[data-page] .p2-cerr-b{background-color:rgba(246,174,126,.3)}
+html.oscuro .rg .chat-m.re::after{background:rgba(141,184,234,.3)}
+/* colored tags: soft tint, bright text */
+html.oscuro body[data-page] :is(.vps-sc em,.sm-d.sube,.sm-tz-g,.p3-mas,.p3-cnt.ok,.rg-sube,.vp-tag,.vp-m i.ok,.vps-m i,.vpg-sim em,.vt-tag.ok,.t-hab,.vt-mas.ok,.sim-d.sube,.vpl-mas,.p5-delta,.msg.ok,.rep-tag.rep-alto,.p5d-imp div){background:rgba(122,223,168,.15);color:#8FE3B5;border-color:rgba(122,223,168,.2)}
+html.oscuro body[data-page] :is(.sm-d.baja,.sim-d.baja,.vp-m i.no,.vt-tag.sev,.vplt-chip.sev,.t-cir,.vpl-tipo.vpl-cir,.vt-mas.no,.msg.err){background:rgba(255,143,133,.15);color:#FFA79F;border-color:rgba(255,143,133,.2)}
+html.oscuro body[data-page] :is(.vt-tag.mod,.vplt-chip.mod,.msg.warn,.rep-tag.rep-medio,.p2-aviso){background:rgba(246,174,126,.15);color:#F8C09B;border-color:rgba(246,174,126,.2)}
+html.oscuro body[data-page] :is(.vt-tag.lev,.vplt-chip.lev){background:rgba(240,214,130,.14);color:#EBD58F;border-color:rgba(240,214,130,.2)}
+html.oscuro body[data-page] :is(.vpl-fi,.vt-tag.az,.t-sin,.vpl-tipo:not(.vpl-cir)){background:rgba(141,184,234,.16);color:#A9CBF2;border-color:rgba(141,184,234,.2)}
+html.oscuro body[data-page] .t-agu{background:rgba(193,162,222,.16);color:#D3BDEA}
+html.oscuro body[data-page] .vp-m i.vt-tag.ok{background:rgba(122,223,168,.15);color:#8FE3B5}
+html.oscuro body[data-page] .p2-aviso>.ri{color:#F8C09B}
+/* text colors that were written for a light page */
+html.oscuro body[data-page] :is(.vp-pct,.sm-t-g.sube){color:#7ADFA8}
+html.oscuro body[data-page] :is(.btn-borrar,.p2-mej2-por){color:#FF9E95}
+html.oscuro body[data-page] :is(.vpl-eyebrow,.vps-k){color:#8DB8EA}
+html.oscuro body[data-page] .muted{color:var(--ink-muted)}
+/* numbers on light or bright dots: dark text */
+html.oscuro body[data-page] :is(.p5-c.hecho .p5-n,.chat-m.yo:not(.rg *)){color:#0E1216}
+html.oscuro body[data-page] :is(.vt-i,.p5-n:not(.p5-c.hecho .p5-n)){background-color:#3F6FA6;color:#fff}
+html.oscuro body[data-page] .vps-seg button.on small{color:rgba(14,18,22,.66)}
+html.oscuro body[data-page] :is(.vpm-plan.dark .label,.vpm-plan.dark .hint){color:rgba(14,18,22,.7)}
+html.oscuro body[data-page] :is(.p2-tj-f span,.p2-vchip>span[data-foto],.p2-img,.dash-foto,.visor-stage){background-color:#2A323C}
+html.oscuro body[data-page] .vps-linea span{color:#0E1216}
+html.oscuro body[data-page] .act small{color:#8FE3B5}
+html.oscuro body[data-page] .sm-col figcaption b{color:var(--ink)}
+html.oscuro body[data-page] .sm-orden button.on{background:#4A5460;color:#fff}
+html.oscuro body[data-page] .sm-orden button:not(.on){color:#B4BDC8}
+/* drawings (SVG): labels, dots and areas */
+html.oscuro .cp-r1,html.oscuro .p5-t1 rect{fill:#2C343E;stroke:rgba(255,255,255,.14)}
+html.oscuro .p2-curva rect.lab.tu{fill:#3A424C}
+html.oscuro .p2-curva rect.lab.pot{fill:#1F3D30}
+html.oscuro .p2-curva .lt{fill:#F2F4F7}
+html.oscuro .p2-curva rect.pot + .lt,html.oscuro .p2-curva .lt.pot{fill:#8FE3B5}
+html.oscuro .cp path[fill="url(#cpA)"]{opacity:.35}
+html.oscuro body[data-page] .vpl-pr-n{color:var(--ink)}
+html.oscuro body[data-page=panel] .rg-bar{background:transparent}
+@media (max-width:900px){html.oscuro body[data-page=panel] .rg:not(.vacia) .rg-bar{background:rgba(14,18,23,.86)}}
+html.oscuro .app-m :is(small,.app-an-t small){opacity:1!important}
+html.oscuro .vpm-rec{background:rgba(141,184,234,.16)!important;border-color:transparent!important;color:#A9CBF2!important}
+/* the report sheet is the page that prints: always white paper, exactly as in light */
+html.oscuro .doc{color-scheme:light;--ink:#16191D;--ink-muted:#5B6470;--surface:#fff;--surface-raised:#fff;--g-edge:rgba(32,48,66,.09);--g-edge-2:rgba(32,48,66,.14);--g-well:rgba(32,48,66,.055);--line:var(--g-edge);--mist:var(--g-well);--g-fill:rgba(255,255,255,.6);--g-fill-hi:rgba(255,255,255,.8);--g-fill-lo:rgba(255,255,255,.42);--g-ink:#1E242B;--ok:#3E7C5A;--ok-l:#5FAE86;--ok-bg:#E3F1E8;--ok-bg2:#EEF5F0;--warn:#B4735F;--warn-l:#D99A63;--warn-bg:#F8E8DE;--warn-bg2:#FBF2EC;--bad:#B4473F;--bad-bg:#F5DFDB;--azul-bg:#E6EEF8;--lila:#7E5A9B;--lila-bg:#EFE6F4}
+html.oscuro .doc img[src*="mark-ink"]{filter:none}
+html.oscuro body[data-page=panel] .rg .chat-m.re::before,html.oscuro body[data-page=panel] .rg-marca i{background:rgba(255,255,255,.12)}
+/* small tags and values: a touch brighter to pass AA on their tint */
+html.oscuro body[data-page=panel] :is(.p2-mej2-it b.rojo,.p2-val.rojo){color:#FFADA5!important}
+html.oscuro body[data-page=panel] :is(.p2-mej2-it b.ambar,.p2-val.ambar){color:#FBC7A3!important}
+html.oscuro body[data-page=panel] .p2-tipo.cirugia{color:#FFB8B1}
+html.oscuro body[data-page=panel] .p2-tipo.min_inv{color:#FBCBA9}
+html.oscuro body[data-page=panel] .p2-sev.leve{color:#CDD4DC}
+html.oscuro body[data-page=panel] .sm-t-k{color:#D9C6EE}
+html.oscuro body[data-page=panel] .sm-t-k.min{color:#F8C6A6}
+html.oscuro body[data-page=panel] .sm-c-0{color:#CDD4DC}
+html.oscuro body[data-page=panel] .p3-ag-t button.on small{color:rgba(14,18,22,.74)!important}
