@@ -14,7 +14,7 @@ html.oscuro{
   --g-sh-2:0 1px 2px rgba(0,0,0,.35),0 12px 30px -14px rgba(0,0,0,.6);
   --g-sh-3:0 2px 4px rgba(0,0,0,.4),0 20px 44px -16px rgba(0,0,0,.7);
   --g-ink:#F2F4F7;
-  --ok:#6CC596; --warn:#E7A27A; --bad:#F0837A;
+  --ok:#7ADFA8; --ok-l:#7ADFA8; --warn:#F6AE7E; --warn-l:#F6AE7E; --bad:#FF8F85;
   --ok-bg:rgba(108,197,150,.14); --ok-bg2:rgba(108,197,150,.08); --warn-bg:rgba(231,162,122,.15); --warn-bg2:rgba(231,162,122,.08);
   --bad-bg:rgba(240,131,122,.15); --azul-bg:rgba(120,165,220,.14); --lila:#C1A2DE; --lila-bg:rgba(193,162,222,.14);
 }
@@ -70,9 +70,9 @@ html.oscuro :is(.chat .q,.chat-m.yo,.p2-n,.p2-seg-v button.on,.p3-top-n,.pills b
 html.oscuro :is(.chat-m.yo){background:#E9EDF2!important}
 html.oscuro .rg-enviar .ri{color:#0E1216}
 /* score colors and their soft fills */
-html.oscuro .p2-val.rojo,html.oscuro b.rojo{background:var(--bad-bg)}
-html.oscuro .p2-val.ambar,html.oscuro b.ambar{background:var(--warn-bg)}
-html.oscuro .p2-val.verde,html.oscuro b.verde{background:var(--ok-bg)}
+html.oscuro .p2-val.rojo{background:var(--bad-bg)}
+html.oscuro .p2-val.ambar{background:var(--warn-bg)}
+html.oscuro .p2-val.verde{background:var(--ok-bg)}
 html.oscuro .p5-delta{background:rgba(108,197,150,.14)}
 /* links and quiet labels */
 html.oscuro body[data-page=panel] :is(.p2-link,.p5-sim){color:#8DB8EA}
@@ -115,3 +115,19 @@ html.oscuro .site-header :is(.btn-primary,.btn-light,.btn-white){color:#0E1216!i
 html.oscuro .slot{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.14)!important;color:var(--ink)}
 html.oscuro .slot b{color:var(--ink)}
 html.oscuro .slot small{color:var(--ink-muted)}
+
+/* brighter score colors everywhere in dark (bars, numbers, dots, curve) */
+html.oscuro .p2-bar10 b.verde{background:#7ADFA8!important}
+html.oscuro .p2-bar10 b.ambar{background:#F6AE7E!important}
+html.oscuro .p2-bar10 b.rojo{background:#FF8F85!important}
+html.oscuro .p2-bar10{background-color:rgba(255,255,255,.12)!important}
+/* the logo mark everywhere turns white */
+html.oscuro img[src*="mark-ink"]{filter:invert(1) brightness(1.1)}
+html.oscuro .site-footer .brand img,html.oscuro footer .brand img{opacity:1}
+html.oscuro .p2-mej2-it b{background:rgba(255,255,255,.07)}
+html.oscuro .p2-mej2-it b.ambar{background:rgba(246,174,126,.14)}
+html.oscuro .p2-mej2-it b.rojo{background:rgba(255,143,133,.14)}
+html.oscuro .p2-mej2-it b.verde{background:rgba(122,223,168,.13)}
+html.oscuro .p2-seg-v button:not(.on){color:#C3CAD3}
+html.oscuro .p3-ev{color:#C3CAD3!important}
+html.oscuro :is(.p2-ic,.p5-ic){color:#C9D1DA;background:rgba(255,255,255,.08)}
