@@ -482,3 +482,5 @@ html:not(.oscuro) .p3-ev{color:#9A5216}
 .p3-ag-t button.on small{color:rgba(255,255,255,.72)}
 html.oscuro .p3-ag-t button.on small{color:rgba(14,18,22,.6)}
 html.oscuro .p3-ag-t button small{color:#A0AAB6}
+/* section bar: no highlight line on its top edge, it meets the header cleanly */
+html:not(.nav-oculta) body[data-page=panel] .dash-nav{box-shadow:none!important}
