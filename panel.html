@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css?v=1798577857">
-<link rel="stylesheet" href="/assets/css/glass.css?v=40"><link rel="stylesheet" href="/assets/css/oscuro.css?v=20"><script>(function(){try{var q=new URLSearchParams(location.search).get('tema');if(q)localStorage.setItem('rs_tema',q);var t=localStorage.getItem('rs_tema')||'auto',m=matchMedia('(prefers-color-scheme: dark)'),f=function(){document.documentElement.classList.toggle('oscuro',t==='oscuro'||(t==='auto'&&m.matches))};f();if(m.addEventListener)m.addEventListener('change',f);addEventListener('beforeprint',function(){document.documentElement.classList.remove('oscuro')});addEventListener('afterprint',f)}catch(e){}})()</script>
+<link rel="stylesheet" href="/assets/css/glass.css?v=41"><link rel="stylesheet" href="/assets/css/oscuro.css?v=20"><script>(function(){try{var q=new URLSearchParams(location.search).get('tema');if(q)localStorage.setItem('rs_tema',q);var t=localStorage.getItem('rs_tema')||'auto',m=matchMedia('(prefers-color-scheme: dark)'),f=function(){document.documentElement.classList.toggle('oscuro',t==='oscuro'||(t==='auto'&&m.matches))};f();if(m.addEventListener)m.addEventListener('change',f);addEventListener('beforeprint',function(){document.documentElement.classList.remove('oscuro')});addEventListener('afterprint',f)}catch(e){}})()</script>
 <script>try{var _q=new URLSearchParams(location.search),_u={};["utm_source","utm_medium","utm_campaign","utm_content"].forEach(function(k){if(_q.get(k))_u[k]=_q.get(k).slice(0,80)});if(!_u.utm_source&&_q.get("fbclid")){_u.utm_source="facebook";_u.utm_medium=_u.utm_medium||"paid"}if(!_u.utm_source&&_q.get("gclid")){_u.utm_source="google";_u.utm_medium=_u.utm_medium||"cpc"}if(!_u.utm_source&&_q.get("ttclid")){_u.utm_source="tiktok";_u.utm_medium=_u.utm_medium||"paid"}if(_u.utm_source||_u.utm_campaign)sessionStorage.setItem("rs_utm",JSON.stringify(_u))}catch(e){}</script>
 <script>try{var _p=location.pathname;if(/\.html$/.test(_p))history.replaceState(null,"",((/\/index\.html$/.test(_p)?_p.slice(0,-10):_p.slice(0,-5))||"/")+location.search+location.hash)}catch(e){}</script>
 <script>try{var _d=document.documentElement;if(document.fonts&&document.fonts.load){_d.classList.add("fload");var _ok=function(){_d.classList.remove("fload")};Promise.all([document.fonts.load("300 40px Inter"),document.fonts.load("400 16px Inter"),document.fonts.load("600 16px Inter")]).then(_ok,_ok);setTimeout(_ok,900)}}catch(e){}</script>
@@ -69,7 +69,7 @@
 
     <div class="acceso card" id="acceso" hidden></div>
     <div class="card cu-aviso" id="cuerpoAviso" hidden>
-      <div><p class="label">Tu seguimiento incluye tu plan de cuerpo</p><p class="hint">Llena tus datos y sube tus fotos de físico para recibir tu plan de nutrición y ejercicio.</p></div>
+      <div><p class="label">Resalta Plus</p><p class="hint">Llena tus datos y sube tus fotos de físico para recibir tu plan de nutrición y ejercicio.</p></div>
       <button type="button" class="btn btn-primary" id="cuerpoIr">Llenar mis datos</button>
     </div>
     <div class="card" id="ordersCard">
@@ -254,6 +254,7 @@
                 <li>Qué procedimientos sí tienen sentido para tu cara</li>
                 <li>Tu potencial y tu edad visual</li>
                 <li>Reporte en PDF</li>
+                <li>Tu primer mes de Resalta Plus gratis, si lo quieres</li>
               </ul>
             </div>
           </div>
@@ -420,9 +421,9 @@
               <div id="cmpMed" class="prog-rows"></div>
             </div>
             <div class="card prog-oferta" id="progOferta">
-              <p class="label" id="subL">Seguimiento mensual</p>
+              <p class="label" id="subL">Resalta Plus</p>
               <h3 id="subT">Mide tu avance cada mes</h3>
-              <p class="hint" id="subX">Un escaneo completo cada mes con reporte nuevo, tu plan de nutrición y ejercicio, y tu progreso de cara y físico. <b class="mono" data-sub-price>$349</b> <span data-moneda>MXN</span> al mes y cancelas cuando quieras.</p>
+              <p class="hint" id="subX">Un escaneo completo cada mes con reporte nuevo, tu plan de nutrición y ejercicio, y tu progreso de cara y físico. <b class="mono" data-sub-price>$149</b> <span data-moneda>MXN</span> al mes y cancelas cuando quieras.</p>
               <div class="msg" id="subMsg"></div>
               <div id="progAccion" class="prog-accion"></div>
               <p class="hint prog-tip">Para que la comparación sea justa, repite las fotos con la misma luz, distancia y peinado. Los cambios de piel, peso, barba o tratamientos se notan entre 6 y 12 semanas.</p>
@@ -475,7 +476,7 @@
     </section>
     <section class="mca" id="cta-pagos" hidden><button type="button" class="mca-v" data-cta-volver><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Volver</button><h2 class="mca-t">Mi plan y pagos</h2><div id="ctaPagos"></div></section>
     <section class="mca" id="cta-ayuda" hidden><button type="button" class="mca-v" data-cta-volver><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Volver</button><h2 class="mca-t">Ayuda</h2>
-      <div class="card mca-faq"><details><summary>¿Cuánto tarda mi reporte?</summary><p>Queda listo en tu panel unos minutos después de pagar. Lo puedes ver ahí o descargarlo en PDF con el Plan Completo.</p></details><details><summary>¿Qué diferencia hay entre Esencial y Completo?</summary><p>Esencial te enseña tu cara completa: tu calificación, tus 4 pilares y tus medidas. Completo suma tu plan paso a paso, el simulador, Resalta GPT, tu potencial y el PDF.</p></details><details><summary>¿Cómo puedo pagar?</summary><p>Con tarjeta a través de Stripe. En México también puedes pagar en OXXO.</p></details><details><summary>¿Hay reembolsos?</summary><p>No. Todas las compras son finales, porque tu análisis empieza a generarse en cuanto pagas.</p></details><details><summary>¿Quién ve mis fotos?</summary><p>Solo se usan para tu análisis y se guardan en una carpeta privada. Las puedes borrar cuando quieras desde Mi cuenta.</p></details><details><summary>Mi foto no pasó, ¿qué hago?</summary><p>Usa buena luz, sin lentes y con toda la cara dentro de la foto. Para el perfil, gira hasta que ya no se vea tu otra ceja.</p></details><details><summary>¿Cómo cancelo mi seguimiento mensual?</summary><p>Entra a Mi plan y pagos y pícale a Administrar mi seguimiento. Lo sigues usando hasta que termine el periodo que ya pagaste.</p></details></div>
+      <div class="card mca-faq"><details><summary>¿Cuánto tarda mi reporte?</summary><p>Queda listo en tu panel unos minutos después de pagar. Lo puedes ver ahí o descargarlo en PDF con el Plan Completo.</p></details><details><summary>¿Qué diferencia hay entre Esencial y Completo?</summary><p>Esencial te enseña tu cara completa: tu calificación, tus 4 pilares y tus medidas. Completo suma tu plan paso a paso, el simulador, Resalta GPT, tu potencial y el PDF.</p></details><details><summary>¿Cómo puedo pagar?</summary><p>Con tarjeta a través de Stripe. En México también puedes pagar en OXXO.</p></details><details><summary>¿Hay reembolsos?</summary><p>No. Todas las compras son finales, porque tu análisis empieza a generarse en cuanto pagas.</p></details><details><summary>¿Quién ve mis fotos?</summary><p>Solo se usan para tu análisis y se guardan en una carpeta privada. Las puedes borrar cuando quieras desde Mi cuenta.</p></details><details><summary>Mi foto no pasó, ¿qué hago?</summary><p>Usa buena luz, sin lentes y con toda la cara dentro de la foto. Para el perfil, gira hasta que ya no se vea tu otra ceja.</p></details><details><summary>¿Cómo cancelo Resalta Plus?</summary><p>Entra a Mi plan y pagos y pícale a Administrar mi seguimiento. Lo sigues usando hasta que termine el periodo que ya pagaste.</p></details></div>
       <div class="card"><p class="label">¿No encontraste tu respuesta?</p><p class="hint">Escríbenos y dinos qué pasó. Si puedes, manda una captura.</p><a class="btn btn-primary" href="mailto:contacto@resalta.co?subject=Ayuda%20con%20Resalta">Escribir a contacto@resalta.co</a></div>
     </section>
   </div>
@@ -514,8 +515,8 @@
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="/assets/js/config.js?v=1798054377"></script>
-<script src="/assets/js/app.js?v=1798576064"></script>
+<script src="/assets/js/config.js?v=1798600000"></script>
+<script src="/assets/js/app.js?v=1798600000"></script>
 
 </body>
 </html>

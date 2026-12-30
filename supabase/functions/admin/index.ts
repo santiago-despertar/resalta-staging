@@ -449,7 +449,7 @@ Deno.serve(async (req) => {
           esencial: pagadas.filter((o: Obj) => o.tier === "soft").length, completo: pagadas.filter((o: Obj) => o.tier === "hard").length,
           borradores: ord.filter((o: Obj) => o.status === "borrador").length,
           suscripciones_activas: activas.length, suscripciones_canceladas: subs.filter((s: Obj) => s.estado === "canceled").length,
-          mrr_mxn: activas.length * 349,
+          mrr_mxn: activas.length * 149,
           reportes_listos: rep.filter((r: Obj) => r.estado !== "error" && r.generado).length, reportes_error: rep.filter((r: Obj) => r.estado === "error").length,
           planes_fisico: fis.length,
           afiliados: afi.length, clics_afiliados: afi.reduce((s: number, a: Obj) => s + (a.clics ?? 0), 0),
@@ -656,7 +656,7 @@ Deno.serve(async (req) => {
         mismo_dia: deCuenta.filter((h) => h < 24).length, semana: deCuenta.filter((h) => h >= 24 && h < 168).length, mas: deCuenta.filter((h) => h >= 168).length };
 
       // 6) subscriptions straight from Stripe (real amounts in each currency)
-      const SUB_MXN: Obj = { mxn: 1, usd: 349 / 19, eur: 349 / 16, cop: 349 / 59000, clp: 349 / 18990, pen: 349 / 65 };
+      const SUB_MXN: Obj = { mxn: 1, usd: 149 / 9, eur: 149 / 8, cop: 149 / 25000, clp: 149 / 7990, pen: 149 / 29 };
       let suscripciones: Obj | null = null;
       if (subsSt?.data) {
         const subs = subsSt.data as Obj[];

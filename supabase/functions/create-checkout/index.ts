@@ -12,22 +12,22 @@ const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: 
 
 // Local prices, in the smallest unit Stripe uses for each currency (CLP has no cents). Keep in sync with MONEDAS in assets/js/config.js.
 const PRECIOS: Record<string, { soft: number; hard: number; up: number; sub: number }> = {
-  MXN: { soft: 149900, hard: 299900, up: 99900, sub: 34900 },
-  USD: { soft: 7900, hard: 15900, up: 4900, sub: 1900 },
-  EUR: { soft: 6900, hard: 13900, up: 4500, sub: 1600 },
-  COP: { soft: 25900000, hard: 51900000, up: 16900000, sub: 5900000 },
-  CLP: { soft: 79990, hard: 159990, up: 49990, sub: 18990 },
-  PEN: { soft: 27900, hard: 55900, up: 18900, sub: 6500 },
+  MXN: { soft: 149900, hard: 299900, up: 99900, sub: 14900 },
+  USD: { soft: 7900, hard: 15900, up: 4900, sub: 900 },
+  EUR: { soft: 6900, hard: 13900, up: 4500, sub: 800 },
+  COP: { soft: 25900000, hard: 51900000, up: 16900000, sub: 2500000 },
+  CLP: { soft: 79990, hard: 159990, up: 49990, sub: 7990 },
+  PEN: { soft: 27900, hard: 55900, up: 18900, sub: 2900 },
 };
 // Price levels by onboarding answers: [Esencial, Completo, upgrade to Completo], in each currency's own units
 // (pesos, dollars...). Keep in sync with NIVELES and nivelPrecio in assets/js/config.js and the other functions.
 const NIVELES: Record<string, Record<string, [number, number, number]>> = {
-  MXN: { fijo: [199, 499, 300], bajo: [199, 399, 149], medio: [699, 1299, 449], normal: [1499, 2999, 999], alto: [2499, 4999, 1699] },
-  USD: { fijo: [12, 29, 17], bajo: [10, 20, 8], medio: [35, 69, 25], normal: [79, 159, 49], alto: [129, 259, 85] },
-  EUR: { fijo: [10, 25, 15], bajo: [9, 19, 7], medio: [29, 59, 22], normal: [69, 139, 45], alto: [119, 239, 79] },
-  COP: { fijo: [35000, 85000, 50000], bajo: [35000, 69000, 25000], medio: [119000, 229000, 79000], normal: [259000, 519000, 169000], alto: [429000, 859000, 289000] },
-  CLP: { fijo: [10990, 26990, 15990], bajo: [10990, 21990, 7990], medio: [36990, 69990, 23990], normal: [79990, 159990, 49990], alto: [129990, 259990, 84990] },
-  PEN: { fijo: [39, 95, 56], bajo: [39, 79, 29], medio: [129, 249, 85], normal: [279, 559, 189], alto: [459, 919, 309] },
+  MXN: { fijo: [199, 499, 249], bajo: [199, 399, 149], medio: [699, 1299, 449], normal: [1499, 2999, 999], alto: [2499, 4999, 1699] },
+  USD: { fijo: [12, 29, 14], bajo: [10, 20, 8], medio: [35, 69, 25], normal: [79, 159, 49], alto: [129, 259, 85] },
+  EUR: { fijo: [10, 25, 12], bajo: [9, 19, 7], medio: [29, 59, 22], normal: [69, 139, 45], alto: [119, 239, 79] },
+  COP: { fijo: [35000, 85000, 42000], bajo: [35000, 69000, 25000], medio: [119000, 229000, 79000], normal: [259000, 519000, 169000], alto: [429000, 859000, 289000] },
+  CLP: { fijo: [10990, 26990, 12990], bajo: [10990, 21990, 7990], medio: [36990, 69990, 23990], normal: [79990, 159990, 49990], alto: [129990, 259990, 84990] },
+  PEN: { fijo: [39, 95, 46], bajo: [39, 79, 29], medio: [129, 249, 85], normal: [279, 559, 189], alto: [459, 919, 309] },
 };
 // Price test (Beta 2): in pesos, half the orders (decided by the order id, so the browser can't pick it) get the
 // fixed prices Básico $199 / Completo $499 / upgrade $300; the other half keep the levels. Same rule as varianteDe() in config.js.
@@ -82,16 +82,23 @@ Deno.serve(async (req) => {
 
     // Keep the stored plan in sync with what the customer picked on the payment step.
     const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-    // The Plan Completo includes every new analysis (Matías, Dec 17 2026): someone who already bought it is never
-    // charged again. A finished analysis is unlocked here at no cost and the panel writes its report.
-    const { count: completos } = await admin.from("orders").select("id", { count: "exact", head: true })
-      .eq("user_id", user.id).eq("tier", "hard").in("status", ["pagado", "listo"]).or("origen.is.null,origen.neq.suscripcion");
-    if ((completos ?? 0) > 0) {
+    // New analyses that are already covered are unlocked here at no cost, and the panel writes their report:
+    //   - a Plan Completo bought before COMPLETO_ILIMITADO_HASTA keeps every new analysis included (that is what it promised)
+    //   - anyone gets one repeat within 7 days of buying, for photos that came out badly
+    // This month's scan in Resalta Plus goes through the suscripcion function (accion: usar).
+    const LIMITE = Deno.env.get("COMPLETO_ILIMITADO_HASTA") ?? "2027-01-05T06:00:00Z";
+    const { data: compras } = await admin.from("orders").select("id,tier,paid_at,origen").eq("user_id", user.id).in("status", ["pagado", "listo"]).order("paid_at", { ascending: false });
+    const propias = (compras ?? []).filter((c) => !c.origen), ultima = propias[0];
+    const ilimitado = propias.some((c) => c.tier === "hard" && Date.parse(c.paid_at) < Date.parse(LIMITE));
+    const repite = !!ultima && Date.now() - Date.parse(ultima.paid_at) < 7 * 864e5
+      && !(compras ?? []).some((c) => c.origen === "repeticion" && Date.parse(c.paid_at) > Date.parse(ultima.paid_at));
+    if (ilimitado || repite) {
       if (!order.medidas) return json({ error: "Termina de subir tus fotos" }, 400);
-      const { error } = await admin.from("orders").update({ status: "pagado", tier: "hard", origen: "plan_completo", amount_mxn: 0, paid_at: new Date().toISOString() })
+      const origen = ilimitado ? "plan_completo" : "repeticion", t = ilimitado ? "hard" : ultima.tier;
+      const { error } = await admin.from("orders").update({ status: "pagado", tier: t, origen, amount_mxn: 0, paid_at: new Date().toISOString() })
         .eq("id", order.id).eq("status", "borrador");
       if (error) throw error;
-      return json({ incluido: true, url: `${Deno.env.get("SITE_URL") ?? "https://resalta.co"}/panel?id=${order.id}` });
+      return json({ incluido: true, tier: t, origen, url: `${Deno.env.get("SITE_URL") ?? "https://resalta.co"}/panel?id=${order.id}` });
     }
     // The price depends on the answers saved with the order (age and budget), never on what the browser sends.
     const nivel = variante(order.id) === "fijo" ? "fijo" : nivelPrecio(order.answers);

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es-MX">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><script src="/stg/staging.js"></script>
+<title>Simulador de pago · staging</title><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css?v=1798577857"><link rel="stylesheet" href="/assets/css/glass.css?v=41"><link rel="stylesheet" href="/assets/css/oscuro.css?v=20">
+<script>try{var t=localStorage.getItem('rs_tema');if(t==='oscuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('oscuro')}catch(e){}</script>
+<style>main{max-width:520px;margin:0 auto;padding:56px 20px 80px}h1{font-size:30px;line-height:1.15;font-weight:300;letter-spacing:-.02em;margin:10px 0 8px}.card{padding:22px;margin-top:18px}.card .btn{display:flex;margin-top:10px;width:100%;justify-content:center}.fila{display:flex;justify-content:space-between;gap:12px;font-size:17px}.fila b{font-weight:500}a.ln{display:block;padding:14px 0;border-top:1px solid var(--line);font-size:16px;color:var(--ink);text-decoration:none}a.ln:first-of-type{border-top:0}a.ln small{display:block;font-size:14px;color:var(--ink-muted);margin-top:2px}</style></head>
+<body data-page="gracias"><main>
+<p class="label">Simulador, solo en staging</p>
+<h1>Aquí iría la página de Stripe</h1>
+<p class="hint">No se cobra nada y no hay que poner ninguna tarjeta. Elige qué pasa con el pago.</p>
+<div class="card"><p class="fila"><span id="n"></span><b id="p"></b></p>
+<button class="btn btn-primary" id="si">Simular pago con tarjeta</button><button class="btn btn-ghost" id="ox">Simular OXXO sin confirmar</button><button class="btn btn-ghost" id="no">Cancelar y volver</button></div>
+</main><script src="/assets/js/config.js?v=1798600000"></script><script>
+var q=new URLSearchParams(location.search),t=q.get("tier")==="hard"?"hard":"soft",id=q.get("pedido")||"demo-orden-1",C=window.RESALTA;
+document.getElementById("n").textContent=C.PLAN_NAMES[t];document.getElementById("p").textContent=C.PRICES[t]+" MXN";
+function pagar(m){__RS_SIM.guardar({id:id,tier:t,metodo:m,sub:false});try{localStorage.removeItem("rs_demo_previa");localStorage.removeItem("resalta_compra_"+id)}catch(e){}location.href="/gracias?pedido="+encodeURIComponent(id)}
+document.getElementById("si").onclick=function(){pagar("tarjeta")};document.getElementById("ox").onclick=function(){pagar("oxxo")};document.getElementById("no").onclick=function(){history.back()};
+</script></body></html>

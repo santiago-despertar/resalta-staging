@@ -9,12 +9,12 @@ const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE
 // Affiliate commission for a paid order or upgrade. Unique per order and concept, so retries never double-pay.
 // Local prices, in the smallest unit Stripe uses for each currency (CLP has no cents). Keep in sync with MONEDAS in assets/js/config.js.
 const PRECIOS: Record<string, { soft: number; hard: number; up: number; sub: number }> = {
-  MXN: { soft: 149900, hard: 299900, up: 99900, sub: 34900 },
-  USD: { soft: 7900, hard: 15900, up: 4900, sub: 1900 },
-  EUR: { soft: 6900, hard: 13900, up: 4500, sub: 1600 },
-  COP: { soft: 25900000, hard: 51900000, up: 16900000, sub: 5900000 },
-  CLP: { soft: 79990, hard: 159990, up: 49990, sub: 18990 },
-  PEN: { soft: 27900, hard: 55900, up: 18900, sub: 6500 },
+  MXN: { soft: 149900, hard: 299900, up: 99900, sub: 14900 },
+  USD: { soft: 7900, hard: 15900, up: 4900, sub: 900 },
+  EUR: { soft: 6900, hard: 13900, up: 4500, sub: 800 },
+  COP: { soft: 25900000, hard: 51900000, up: 16900000, sub: 2500000 },
+  CLP: { soft: 79990, hard: 159990, up: 49990, sub: 7990 },
+  PEN: { soft: 27900, hard: 55900, up: 18900, sub: 2900 },
 };
 const monedaDe = (m: unknown) => { const c = String(m ?? "").toUpperCase(); return PRECIOS[c] ? c : "MXN"; };
 // Any charged amount expressed in pesos, using the same ratio as the price table. Commissions are always in pesos.

@@ -13,22 +13,22 @@ const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: 
 
 // Local prices, in the smallest unit Stripe uses for each currency (CLP has no cents). Keep in sync with MONEDAS in assets/js/config.js.
 const PRECIOS: Record<string, { soft: number; hard: number; up: number; sub: number }> = {
-  MXN: { soft: 149900, hard: 299900, up: 99900, sub: 34900 },
-  USD: { soft: 7900, hard: 15900, up: 4900, sub: 1900 },
-  EUR: { soft: 6900, hard: 13900, up: 4500, sub: 1600 },
-  COP: { soft: 25900000, hard: 51900000, up: 16900000, sub: 5900000 },
-  CLP: { soft: 79990, hard: 159990, up: 49990, sub: 18990 },
-  PEN: { soft: 27900, hard: 55900, up: 18900, sub: 6500 },
+  MXN: { soft: 149900, hard: 299900, up: 99900, sub: 14900 },
+  USD: { soft: 7900, hard: 15900, up: 4900, sub: 900 },
+  EUR: { soft: 6900, hard: 13900, up: 4500, sub: 800 },
+  COP: { soft: 25900000, hard: 51900000, up: 16900000, sub: 2500000 },
+  CLP: { soft: 79990, hard: 159990, up: 49990, sub: 7990 },
+  PEN: { soft: 27900, hard: 55900, up: 18900, sub: 2900 },
 };
 // Price levels by onboarding answers: [Esencial, Completo, upgrade to Completo], in each currency's own units
 // (pesos, dollars...). Keep in sync with NIVELES and nivelPrecio in assets/js/config.js and the other functions.
 const NIVELES: Record<string, Record<string, [number, number, number]>> = {
-  MXN: { fijo: [199, 499, 300], bajo: [199, 399, 149], medio: [699, 1299, 449], normal: [1499, 2999, 999], alto: [2499, 4999, 1699] },
-  USD: { fijo: [12, 29, 17], bajo: [10, 20, 8], medio: [35, 69, 25], normal: [79, 159, 49], alto: [129, 259, 85] },
-  EUR: { fijo: [10, 25, 15], bajo: [9, 19, 7], medio: [29, 59, 22], normal: [69, 139, 45], alto: [119, 239, 79] },
-  COP: { fijo: [35000, 85000, 50000], bajo: [35000, 69000, 25000], medio: [119000, 229000, 79000], normal: [259000, 519000, 169000], alto: [429000, 859000, 289000] },
-  CLP: { fijo: [10990, 26990, 15990], bajo: [10990, 21990, 7990], medio: [36990, 69990, 23990], normal: [79990, 159990, 49990], alto: [129990, 259990, 84990] },
-  PEN: { fijo: [39, 95, 56], bajo: [39, 79, 29], medio: [129, 249, 85], normal: [279, 559, 189], alto: [459, 919, 309] },
+  MXN: { fijo: [199, 499, 249], bajo: [199, 399, 149], medio: [699, 1299, 449], normal: [1499, 2999, 999], alto: [2499, 4999, 1699] },
+  USD: { fijo: [12, 29, 14], bajo: [10, 20, 8], medio: [35, 69, 25], normal: [79, 159, 49], alto: [129, 259, 85] },
+  EUR: { fijo: [10, 25, 12], bajo: [9, 19, 7], medio: [29, 59, 22], normal: [69, 139, 45], alto: [119, 239, 79] },
+  COP: { fijo: [35000, 85000, 42000], bajo: [35000, 69000, 25000], medio: [119000, 229000, 79000], normal: [259000, 519000, 169000], alto: [429000, 859000, 289000] },
+  CLP: { fijo: [10990, 26990, 12990], bajo: [10990, 21990, 7990], medio: [36990, 69990, 23990], normal: [79990, 159990, 49990], alto: [129990, 259990, 84990] },
+  PEN: { fijo: [39, 95, 46], bajo: [39, 79, 29], medio: [129, 249, 85], normal: [279, 559, 189], alto: [459, 919, 309] },
 };
 // Price test (Beta 2): in pesos, half the orders (decided by the order id, so the browser can't pick it) get the
 // fixed prices Básico $199 / Completo $499 / upgrade $300; the other half keep the levels. Same rule as varianteDe() in config.js.

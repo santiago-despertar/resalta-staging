@@ -18,12 +18,12 @@ const ACTIVAS = ["active", "trialing"];
 
 // Local prices, in the smallest unit Stripe uses for each currency (CLP has no cents). Keep in sync with MONEDAS in assets/js/config.js.
 const PRECIOS: Record<string, { soft: number; hard: number; up: number; sub: number }> = {
-  MXN: { soft: 149900, hard: 299900, up: 99900, sub: 34900 },
-  USD: { soft: 7900, hard: 15900, up: 4900, sub: 1900 },
-  EUR: { soft: 6900, hard: 13900, up: 4500, sub: 1600 },
-  COP: { soft: 25900000, hard: 51900000, up: 16900000, sub: 5900000 },
-  CLP: { soft: 79990, hard: 159990, up: 49990, sub: 18990 },
-  PEN: { soft: 27900, hard: 55900, up: 18900, sub: 6500 },
+  MXN: { soft: 149900, hard: 299900, up: 99900, sub: 14900 },
+  USD: { soft: 7900, hard: 15900, up: 4900, sub: 900 },
+  EUR: { soft: 6900, hard: 13900, up: 4500, sub: 800 },
+  COP: { soft: 25900000, hard: 51900000, up: 16900000, sub: 2500000 },
+  CLP: { soft: 79990, hard: 159990, up: 49990, sub: 7990 },
+  PEN: { soft: 27900, hard: 55900, up: 18900, sub: 2900 },
 };
 const monedaDe = (m: unknown) => { const c = String(m ?? "").toUpperCase(); return PRECIOS[c] ? c : "MXN"; };
 // Any charged amount expressed in pesos, using the same ratio as the price table. Commissions are always in pesos.
@@ -69,7 +69,7 @@ ${o.preview ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0">
 </td></tr></table></center></div></body></html>`;
 }
 
-// Welcome email when the monthly follow-up starts (one-click or checkout). Says what is included, never mentions charges or renewal. Sent once: skipped if one went out in the last 3 days.
+// Welcome email when the monthly follow-up starts (one-click or checkout). Says what is included, the price, the next charge and how to cancel. Sent once: skipped if one went out in the last 3 days.
 async function bienvenidaSub(userId: string, sub: Stripe.Subscription) {
   const key = Deno.env.get("SENDER_API_KEY");
   if (!key || !["active", "trialing"].includes(sub.status)) return;
@@ -82,13 +82,17 @@ async function bienvenidaSub(userId: string, sub: Stripe.Subscription) {
     const site = Deno.env.get("SITE_URL") ?? "https://resalta.co";
     const nombre = String((data?.user?.user_metadata as Record<string, unknown> | undefined)?.full_name ?? "").split(" ")[0];
     const prueba = sub.status === "trialing" && !!sub.trial_end;
+    const it = sub.items?.data?.[0]?.price, cur = String(it?.currency ?? "mxn").toUpperCase(), n = (it?.unit_amount ?? 0) / (cur === "CLP" ? 1 : 100);
+    const cuando = new Date(Number(sub.trial_end ?? periodo(sub, "current_period_end")) * 1000).toLocaleDateString("es-MX", { day: "numeric", month: "long", timeZone: "America/Mexico_City" });
+    const cobro = `${prueba ? "Tu primer cobro es" : "Tu siguiente cobro es"} el ${cuando}: ${n.toLocaleString("es-MX")} ${cur}, y después cada mes. Te avisamos antes de cada cobro. Cancelas cuando quieras desde tu cuenta, en Mi plan y pagos.`;
     const li = (t: string) => `<tr><td style="padding:7px 0;font-family:${EM_SANS};font-size:15px;line-height:23px;color:#FFFFFF">· ${t}</td></tr>`;
-    const asunto = prueba ? "Tu mes gratis de seguimiento ya empezó" : "Tu seguimiento mensual está activo";
+    const asunto = prueba ? "Tu mes gratis de Resalta Plus ya empezó" : "Resalta Plus está activo";
     const html = emShell({
-      site, etiqueta: "Seguimiento mensual", titulo: nombre ? `${nombre}, ya estás dentro` : "Ya estás dentro",
-      preview: "Esto es lo que incluye tu seguimiento cada mes.",
-      filas: emTexto(`<div style="text-align:center;color:${EM_SUAVE}">${prueba ? `Tu seguimiento ya está activo y este primer mes no te cuesta nada.` : `Tu seguimiento ya está activo.`} Esto es lo que tienes cada mes:</div>`)
+      site, etiqueta: "Resalta Plus", titulo: nombre ? `${nombre}, ya estás dentro` : "Ya estás dentro",
+      preview: "Esto es lo que incluye Resalta Plus cada mes.",
+      filas: emTexto(`<div style="text-align:center;color:${EM_SUAVE}">${prueba ? `Resalta Plus ya está activo y este primer mes no te cuesta nada.` : `Resalta Plus ya está activo.`} Esto es lo que tienes cada mes:</div>`)
         + emCaja(`<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">${li("Un nuevo escaneo completo de tu cara para medir tu avance.")}${li("Tu plan de nutrición y ejercicio: menú de 4 semanas con recetas, lista del súper y entrenamiento día por día.")}${li("El chat para preguntar lo que quieras sobre tu reporte y tu plan.")}${li("Tus fotos de antes y después, mes contra mes.")}</table>`, "18px 22px")
+        + emTexto(`<div style="text-align:center;font-size:14px;line-height:22px;color:${EM_SUAVE}">${cobro}</div>`)
         + emBoton("Ir a mi cuenta", `${site}/panel?utm_source=email&utm_medium=suscripcion&utm_campaign=bienvenida`),
       pie: "Resalta · resalta.co",
     });
@@ -155,10 +159,10 @@ Deno.serve(async (req) => {
     if (!user) return json({ error: "No autorizado" }, 401);
     const body = await req.json().catch(() => ({}));
     const accion = body.accion ?? "estado";
-    // Pesos use the Stripe price; other currencies a monthly price in that currency on the same product.
+    // The amount always comes from PRECIOS.sub, on the product of STRIPE_PRICE_SUB (the old Stripe price was $349).
     const moneda = monedaDe(body.moneda);
     let item: { price: string } | { price_data: { currency: string; product: string; unit_amount: number; recurring: { interval: "month" } } } = { price: Deno.env.get("STRIPE_PRICE_SUB")! };
-    if (moneda !== "MXN" && ["activar", "suscribir"].includes(accion)) {
+    if (["activar", "suscribir"].includes(accion)) {
       const p = await stripe.prices.retrieve(Deno.env.get("STRIPE_PRICE_SUB")!);
       item = { price_data: { currency: moneda.toLowerCase(), product: typeof p.product === "string" ? p.product : p.product.id, unit_amount: PRECIOS[moneda].sub, recurring: { interval: "month" } } };
     }
@@ -257,7 +261,7 @@ Deno.serve(async (req) => {
 
     if (accion === "usar") {
       if (!activa) return json({ error: "Sin suscripción activa" }, 400);
-      if (sub?.status === "trialing") return json({ error: "Tu primer escaneo del seguimiento se libera al terminar el mes gratis" }, 400);
+      if (sub?.status === "trialing") return json({ error: "Tu escaneo nuevo se libera al terminar el mes gratis" }, 400);
       if (await usado(user.id, row!.periodo_inicio)) return json({ error: "Ya usaste el escaneo de este mes" }, 400);
       const { data: order } = await supabase.from("orders").select("id,status,photos_consent_at").eq("id", body.order_id).single();
       if (!order || order.status !== "borrador") return json({ error: "Pedido no válido" }, 400);

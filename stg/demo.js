@@ -3,12 +3,14 @@
   var get = function (u) { var x = new XMLHttpRequest(); x.open("GET", u, false); x.send(); return JSON.parse(x.responseText); };
   var MED = get("/stg/demo/medidas.json"), REP = get("/stg/demo/reporte.json");
   var PREVIA = false; try { PREVIA = localStorage.getItem("rs_demo_previa") === "1"; } catch (e) {}
+  var SIM = window.__RS_SIM && window.__RS_SIM.leer() || {}, TIER = SIM.tier === "soft" ? "soft" : "hard", OXXO = SIM.metodo === "oxxo";
+  var T0 = Date.now(), GRACIAS = /^\/gracias/.test(location.pathname);
   var UID = "demo-0000", OID = "demo-orden-1";
   var USER = { id: UID, email: "demo@resalta.co", is_anonymous: false, created_at: "2026-11-02T16:00:00Z", user_metadata: { full_name: "Diego Ramírez" }, app_metadata: { provider: "email" } };
   var SES = { access_token: "demo", user: USER };
   var ANS = { nombre: "Diego Ramírez", sexo: "hombre", edad: 29, pais: "MX", objetivo: "verme mejor", estatura_cm: 176, peso_kg: 74 };
   var DB = {
-    orders: [{ id: OID, user_id: UID, status: PREVIA ? "borrador" : "listo", tier: PREVIA ? null : "hard", origen: null, created_at: "2026-12-20T16:40:00Z", paid_at: "2026-12-20T16:52:00Z", delivered_at: "2026-12-20T17:00:00Z", medidas: MED, answers: ANS }],
+    orders: [{ id: OID, user_id: UID, status: PREVIA || (GRACIAS && OXXO) ? "borrador" : "listo", tier: PREVIA ? null : TIER, origen: null, created_at: "2026-12-20T16:40:00Z", photos_consent_at: "2026-12-20T16:40:00Z", paid_at: "2026-12-20T16:52:00Z", delivered_at: "2026-12-20T17:00:00Z", medidas: MED, answers: ANS }],
     reports: PREVIA ? [] : [{ order_id: OID, data: REP }],
     fotos: [], fisico: [], eventos: [], leads: [], afiliados: []
   };
@@ -26,6 +28,7 @@
   };
   function q(t) {
     var rows = (DB[t] || []).slice(), cols = "*", one = 0, write = null;
+    if (t === "reports" && GRACIAS && Date.now() - T0 < 6000) rows = []; // on the page after paying, the report takes a moment, like the real one
     var b = {
       select: function (c) { if (c) cols = c; return b; }, insert: function (v) { write = v; return b; }, upsert: function (v) { write = v; return b; },
       update: function (v) { write = v; return b; }, delete: function () { write = {}; return b; },

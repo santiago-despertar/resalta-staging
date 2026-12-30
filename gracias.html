@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css?v=1798577857">
-<link rel="stylesheet" href="/assets/css/glass.css?v=40"><link rel="stylesheet" href="/assets/css/oscuro.css?v=20"><script>(function(){try{var q=new URLSearchParams(location.search).get('tema');if(q)localStorage.setItem('rs_tema',q);var t=localStorage.getItem('rs_tema')||'auto',m=matchMedia('(prefers-color-scheme: dark)'),f=function(){document.documentElement.classList.toggle('oscuro',t==='oscuro'||(t==='auto'&&m.matches))};f();if(m.addEventListener)m.addEventListener('change',f);addEventListener('beforeprint',function(){document.documentElement.classList.remove('oscuro')});addEventListener('afterprint',f)}catch(e){}})()</script>
+<link rel="stylesheet" href="/assets/css/glass.css?v=41"><link rel="stylesheet" href="/assets/css/oscuro.css?v=20"><script>(function(){try{var q=new URLSearchParams(location.search).get('tema');if(q)localStorage.setItem('rs_tema',q);var t=localStorage.getItem('rs_tema')||'auto',m=matchMedia('(prefers-color-scheme: dark)'),f=function(){document.documentElement.classList.toggle('oscuro',t==='oscuro'||(t==='auto'&&m.matches))};f();if(m.addEventListener)m.addEventListener('change',f);addEventListener('beforeprint',function(){document.documentElement.classList.remove('oscuro')});addEventListener('afterprint',f)}catch(e){}})()</script>
 <script>try{var _q=new URLSearchParams(location.search),_u={};["utm_source","utm_medium","utm_campaign","utm_content"].forEach(function(k){if(_q.get(k))_u[k]=_q.get(k).slice(0,80)});if(!_u.utm_source&&_q.get("fbclid")){_u.utm_source="facebook";_u.utm_medium=_u.utm_medium||"paid"}if(!_u.utm_source&&_q.get("gclid")){_u.utm_source="google";_u.utm_medium=_u.utm_medium||"cpc"}if(!_u.utm_source&&_q.get("ttclid")){_u.utm_source="tiktok";_u.utm_medium=_u.utm_medium||"paid"}if(_u.utm_source||_u.utm_campaign)sessionStorage.setItem("rs_utm",JSON.stringify(_u))}catch(e){}</script>
 <script>try{var _p=location.pathname;if(/\.html$/.test(_p))history.replaceState(null,"",((/\/index\.html$/.test(_p)?_p.slice(0,-10):_p.slice(0,-5))||"/")+location.search+location.hash)}catch(e){}</script>
 <script>try{var _d=document.documentElement;if(document.fonts&&document.fonts.load){_d.classList.add("fload");var _ok=function(){_d.classList.remove("fload")};Promise.all([document.fonts.load("300 40px Inter"),document.fonts.load("400 16px Inter"),document.fonts.load("600 16px Inter")]).then(_ok,_ok);setTimeout(_ok,900)}}catch(e){}</script>
@@ -62,35 +62,15 @@
 </header>
 <main class="app-main">
   <div class="wrap">
-    <div class="panel" style="text-align:center">
+    <div class="panel" id="gBase" style="text-align:center">
       <img src="/assets/img/mark-ink.svg" alt="" style="height:56px;margin:0 auto 20px">
       <h1 style="font-size:40px;margin-bottom:12px">Recibimos tu pago</h1>
       <p class="lead" style="margin-bottom:28px">Ya estamos trabajando en tu análisis. En unos minutos lo vas a ver en tu cuenta.</p>
       <p class="hint" style="margin-bottom:24px" data-solo-mx>¿Pagaste en OXXO? Tu análisis empieza en cuanto OXXO confirme el pago, normalmente en unas horas.</p>
       <div class="acceso card" id="acceso" hidden></div>
-      <div class="upsell oferta" id="oferta" hidden>
-        <span class="label">Antes de irte</span>
-        <h2 style="font-size:26px;margin:10px 0 6px">Completa tu plan</h2>
-        <p class="hint" style="margin-bottom:16px" id="ofIntro">Marca lo que quieras agregar. Se cobra a la tarjeta que acabas de usar.</p>
-        <label class="plan-opt of-opt" id="ofUp"><input type="checkbox" checked><span class="plan-in">
-          <span class="plan-top"><b>Plan Completo</b><em class="mono"><s data-upsell-was>$1,500</s> <span data-upsell-now>$999</span></em></span>
-          <small>Suma el simulador para ver tu cara con cada cambio, el chat con tu reporte, qué procedimientos tienen sentido para ti y cuáles no, y tu primer mes de seguimiento gratis.</small>
-        </span></label>
-        <label class="plan-opt of-opt" id="ofSub"><input type="checkbox"><span class="plan-in">
-          <span class="plan-top"><b>Seguimiento mensual</b><em class="mono" id="ofSubPrecio">$349 al mes</em></span>
-          <small id="ofSubNota">Se cobra hoy y cada mes en la misma tarjeta. Cancelas cuando quieras desde tu cuenta.</small>
-          <ul class="of-valor" id="ofValor"></ul>
-          <span class="of-total" id="ofTotal"></span>
-        </span></label>
-        <div class="of-hoy"><span>Hoy pagas</span><b class="mono" id="ofHoy"></b></div>
-        <div class="msg" id="ofMsg"></div>
-        <button class="btn btn-primary" id="ofYes" type="button">Agregar a mi plan</button>
-        <p class="hint" style="margin-top:12px">Se cobra a la tarjeta que acabas de usar. Si tu banco pide confirmarlo, te llevamos a la página de pago.</p>
-        <button class="upsell-no" id="ofNo" type="button">No, gracias</button>
-      </div>
-      <div class="msg" id="upsellDone"></div>
       <a class="btn btn-primary" href="/panel" id="toPanel">Ir a mi cuenta</a>
     </div>
+    <section class="up" id="up" hidden aria-live="polite"></section>
   </div>
 </main>
 <footer class="site-footer">
@@ -127,8 +107,8 @@
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="/assets/js/config.js?v=1798054377"></script>
-<script src="/assets/js/app.js?v=1798576064"></script>
+<script src="/assets/js/config.js?v=1798600000"></script>
+<script src="/assets/js/app.js?v=1798600000"></script>
 
 </body>
 </html>

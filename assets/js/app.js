@@ -160,28 +160,10 @@
   // A price string from config ("$349", "45 €") with the currency code where "$" is ambiguous, and as a number.
   const conCodigo = t => t + (SUFIJO ? " " + SUFIJO : "");
   const numero = t => Number(String(t || "").replace(/[^0-9]/g, "")) || 0;
-  // What the monthly follow-up includes, with what each part would cost on its own (pesos turned into local money, rounded).
-  const VALOR_SUB = [
-    ["Un escaneo facial completo cada mes, con reporte nuevo", null],
-    ["Plan de nutrición hecho para ti, para definir tu cara", 1200],
-    ["Plan de ejercicio para gimnasio o casa", 900],
-    ["Seguimiento de tu cara y tu físico con fotos, lado a lado", 400],
-    ["Tu plan se ajusta cada mes según tu avance", 500],
-  ];
-  const redondo = v => { if (v < 100) return Math.round(v); const p = 10 ** (Math.floor(Math.log10(v)) - 1); return Math.round(v / p) * p; };
-  function valorSub() {
-    const f = LOCAL && LOCAL.n && MONEDAS.MXN ? LOCAL.n.soft / MONEDAS.MXN.n.soft : 1;
-    const items = VALOR_SUB.map(([t, mxn]) => [t, mxn == null ? (precio("soft") || 0) : (moneda === "MXN" ? mxn : redondo(mxn * f))]);
-    return { items, total: items.reduce((x, i) => x + i[1], 0) };
-  }
-  function listaValor(ul, totalEl, cobro) {
-    const v = valorSub();
-    ul.innerHTML = v.items.map(([t, n]) => `<li><span>${t}</span><i class="mono">${dinero(n)}</i></li>`).join("");
-    if (totalEl) totalEl.innerHTML = `Todo esto costaría <s class="mono">${dinero(v.total)}</s> al mes. Con tu seguimiento pagas ${cobro}.`;
-  }
   if (LOCAL) { C.PRICES = { soft: LOCAL.soft, hard: LOCAL.hard }; C.UPSELL = { was: LOCAL.was, now: LOCAL.now }; C.SUB_PRICE = LOCAL.sub; }
   // Code after a price only where "$" is ambiguous.
   const SUFIJO = { MXN: "MXN", COP: "COP", CLP: "CLP" }[moneda] || "";
+  document.querySelectorAll("[data-sub-price]").forEach(e => { e.textContent = C.SUB_PRICE; });
   document.querySelectorAll("[data-moneda]").forEach(e => { e.textContent = SUFIJO; if (!SUFIJO) e.hidden = true; });
   if (LOCAL && moneda !== "MXN") {
     [["#q-procbudget", LOCAL.proc], ["#q-budget", LOCAL.dia]].forEach(([sel, txt]) => {
@@ -1248,128 +1230,206 @@
   }
 
   // ---------- panel ----------
+  // After paying: one offer per screen. Esencial buyers see the upgrade first; Completo buyers see Resalta Plus.
+  // ?plus=1 opens the Plus offer again from the panel.
   if (page === "gracias") {
     (async () => {
-      const q = new URLSearchParams(location.search), id = q.get("pedido"), box = $("#oferta"), done = $("#upsellDone");
-      const U = C.UPSELL || {}, SUB = C.SUB_PRICE || "$349";
-      if (U.was) $$("[data-upsell-was]").forEach(e => { e.textContent = U.was; });
-      if (U.now) $$("[data-upsell-now]").forEach(e => { e.textContent = conCodigo(U.now); });
-      $$("[data-sub-price]").forEach(e => { e.textContent = conCodigo(SUB); });
+      const q = new URLSearchParams(location.search), id = q.get("pedido"), base = $("#gBase"), up = $("#up");
+      const dePanel = q.get("plus") === "1", U = C.UPSELL || {};
+      const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      const pausa = ms => new Promise(r => setTimeout(r, ms));
       tarjetaAcceso($("#acceso"));
-      if (!sb || !id || !(await getUser())) return;
-      // the upgrade offer is priced at this order's level
-      try { const { data: oa } = await sb.from("orders").select("answers").eq("id", id).maybeSingle(); if (oa && oa.answers) fijarNivel(oa.answers, id); } catch (e) {}
-      // Ask for the follow-up status right away, in parallel with everything below, so the offer shows sooner.
-      const estadoP = (q.get("mejora") === "1" ? Promise.resolve({}) : fnCall("suscripcion", { accion: "estado" })).catch(() => ({}));
-
-      // purchase event, once per order (doesn't hold up the offer)
-      (async () => { try {
-        const k = "resalta_compra_" + id;
-        if (!localStorage.getItem(k)) {
-          const { data: od } = await sb.from("orders").select("tier,status,amount_mxn").eq("id", id).maybeSingle();
-          // Test-account orders ($10) are never reported as sales.
-          if (od && (od.status === "pagado" || od.status === "listo") && !(od.amount_mxn > 0 && od.amount_mxn <= 10)) {
-            track("purchase", { transaction_id: id, currency: moneda, value: precio(od.tier), items: [{ item_id: od.tier, item_name: (C.PLAN_NAMES || {})[od.tier] }] });
-            localStorage.setItem(k, "1");
-          }
-        }
-      } catch (e) {} })();
-
-      const fecha = d => d.toLocaleDateString("es-MX", { day: "numeric", month: "long" });
-      const listoSub = r => (r && r.prueba ? "Tu seguimiento está activo y tu primer mes es gratis." : "Tu seguimiento está activo.") + " En tu cuenta, en la sección Cuerpo, llena tus datos para recibir tu plan de nutrición y ejercicio.";
-
-      // Coming back from the upgrade checkout: if they also picked the follow-up, finish it now (its first month is free with the Completo).
-      if (q.get("mejora") === "1") {
-        msg(done, "Listo. Tu análisis ahora incluye el Plan Completo.", "ok");
-        if (q.get("sub") === "1") {
-          try {
-            const r = await fnCall("suscripcion", { accion: "activar", order_id: id, moneda, mejora: true });
-            if (r.url) { location.href = r.url; return; }
-            msg(done, "Listo. Tu análisis ahora incluye el Plan Completo. " + listoSub(r), "ok");
-          } catch (e) { msg(done, "Tu análisis ya incluye el Plan Completo, pero no pudimos activar tu seguimiento. Puedes activarlo desde tu cuenta."); }
-          return;
-        }
-      }
+      if (!sb || !id || !up) return;
+      const user = await getUser(); if (!user) return;
+      const estadoP = fnCall("suscripcion", { accion: "estado" }).catch(() => null);
 
       // The payment confirmation can take a few seconds to arrive, so check a few times.
       let o = null;
       for (let i = 0; i < 15; i++) {
-        const { data } = await sb.from("orders").select("id,status,tier,origen").eq("id", id).maybeSingle();
+        const { data } = await sb.from("orders").select("id,status,tier,origen,amount_mxn,answers,medidas").eq("id", id).maybeSingle();
         o = data;
         if (!o || o.status !== "borrador") break;
-        await new Promise(r => setTimeout(r, 800));
+        await pausa(800);
       }
-      if (!o || o.status === "borrador" || o.origen === "suscripcion" || !box) return;
-      // Show the offer as soon as the order is paid; the follow-up status fills in when it arrives (most buyers don't have one yet).
-      let st = {};
-      const conUp = o.tier === "soft" && q.get("mejora") !== "1";
-      // The monthly follow-up is no longer sold, so the page after paying only offers the upgrade (if any).
-      let conSub = false;
-      if (!conUp) return;
+      if (!o || !["pagado", "listo"].includes(o.status)) return;
+      fijarNivel(o.answers, id); // the upgrade is priced at this order's level
 
-      // Both offers come ticked; the person unticks what they don't want.
-      // With the Plan Completo (bought now or before) the follow-up's first month is free.
-      const up = $("#ofUp"), sub = $("#ofSub"), cUp = up.querySelector("input"), cSub = sub.querySelector("input");
-      up.hidden = !conUp; cUp.checked = conUp;
-      sub.hidden = !conSub; cSub.checked = conSub;
-      const gratisAhora = () => st.nuevo !== false && (o.tier === "hard" || !!st.mes_gratis || (conUp && cUp.checked));
-      $("#ofIntro").textContent = conUp && conSub ? "Ya vienen marcados. Si no quieres alguno, quítale la palomita." : conUp ? "El Plan Completo ya viene marcado. Si no lo quieres, quítale la palomita." : "Tu Plan Completo incluye tu primer mes de seguimiento. Actívalo aquí.";
-      const yes = $("#ofYes");
-      const pintar = () => {
-        const g = gratisAhora();
-        $("#ofSubPrecio").textContent = g ? "1er mes gratis" : conCodigo(SUB) + " al mes";
-        $("#ofSubNota").textContent = g
-          ? `Incluido con tu Plan Completo. Después son ${conCodigo(SUB)} al mes en la misma tarjeta. Cancelas cuando quieras.`
-          : "Se cobra hoy y cada mes en la misma tarjeta. Cancelas cuando quieras desde tu cuenta.";
-        listaValor($("#ofValor"), $("#ofTotal"), g ? `<b>$0</b> el primer mes y luego <b class="mono">${conCodigo(SUB)}</b> al mes` : `<b class="mono">${conCodigo(SUB)}</b> al mes`);
-        const hoy = (conUp && cUp.checked ? numero(U.now) : 0) + (cSub.checked && !g ? numero(SUB) : 0);
-        $("#ofHoy").textContent = dinero(hoy);
-        yes.textContent = !(conUp && cUp.checked) && !cSub.checked ? "Continuar sin agregar"
-          : conUp && cUp.checked && cSub.checked ? "Agregar los dos"
-          : conUp && cUp.checked ? `Agregar Plan Completo por ${conCodigo(U.now)}`
-          : g ? "Activar mi mes gratis" : `Activar por ${conCodigo(SUB)} al mes`;
-      };
-      cUp.addEventListener("change", pintar); cSub.addEventListener("change", pintar); pintar();
-      box.hidden = false;
-      estadoP.then(x => {
-        st = x || {};
-        if (st.activa) { conSub = false; sub.hidden = true; cSub.checked = false; if (!conUp) { box.hidden = true; return; } $("#ofIntro").textContent = "El Plan Completo ya viene marcado. Si no lo quieres, quítale la palomita."; }
-        pintar();
-      });
-      $("#ofNo").onclick = () => { box.hidden = true; };
-
-      yes.onclick = async () => {
-        const m = $("#ofMsg"); clearMsg(m);
-        const quiereUp = conUp && cUp.checked, quiereSub = conSub && cSub.checked;
-        if (!quiereUp && !quiereSub) { box.hidden = true; return; }
-        yes.disabled = true; yes.textContent = "Procesando…";
-        const hechos = [];
-        let fallo = false, subHecho = false, upHecho = false;
-        // The upgrade first, so the follow-up that comes after it gets its free month.
-        if (quiereUp) {
-          try {
-            const r = await fnCall("upgrade-order", { order_id: id, luego: quiereSub ? "sub" : "" });
-            if (r.url) { location.href = r.url; return; } // the follow-up is activated on the way back
-            hechos.push("Tu análisis ahora incluye el Plan Completo."); upHecho = true;
-          } catch (e) { fallo = true; }
+      // purchase event, once per order. Test-account orders ($10) are never reported as sales.
+      try {
+        const k = "resalta_compra_" + id;
+        if (!dePanel && !localStorage.getItem(k) && !(o.amount_mxn > 0 && o.amount_mxn <= 10)) {
+          track("purchase", { transaction_id: id, currency: moneda, value: precio(o.tier), items: [{ item_id: o.tier, item_name: (C.PLAN_NAMES || {})[o.tier] }] });
+          localStorage.setItem(k, "1");
         }
-        if (quiereSub && !(quiereUp && fallo)) {
-          try {
-            const r = await fnCall("suscripcion", { accion: "activar", order_id: id, moneda, mejora: upHecho });
+      } catch (e) {}
+      if (o.origen === "suscripcion") return;
+
+      const st = await estadoP;
+      const n1 = v => v.toFixed(1), num = v => typeof v === "number" && isFinite(v);
+      const panel = "/panel?id=" + encodeURIComponent(id);
+      const dia = d => new Date(d).toLocaleDateString("es-MX", { day: "numeric", month: "long" });
+      const b2 = (o.medidas || {}).beta2, armonia = b2 && b2.resumen && b2.resumen.armonia;
+      const foto = await sb.storage.from("fotos").createSignedUrl(`${user.id}/${id}/frente.jpg`, 3600).then(x => x.data ? x.data.signedUrl : "").catch(() => "");
+      if (foto) await new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = foto; setTimeout(r, 2500); });
+
+      // Today's score and what they could reach without procedures (6 to 12 months), the same numbers the panel shows.
+      let notas = null, cambio = null;
+      const leerNotas = async () => {
+        const { data: r } = await sb.from("reports").select("puntajes:data->puntajes,potencial:data->potencial").eq("order_id", id).maybeSingle();
+        const P = r && r.puntajes, pot = r && r.potencial;
+        if (!P || !pot || !num(pot.general_soft)) return null;
+        const xs = [num(armonia) ? armonia : P.armonia, P.angularidad, P.dimorfismo, P.rasgos];
+        const hoy = xs.every(num) ? Math.round(xs.reduce((a, b) => a + b, 0) / 4 * 10) / 10 : P.general;
+        if (!num(hoy)) return null;
+        return { hoy, pot: Math.min(10, +(hoy + Math.max(0, pot.general_soft - (num(P.general) ? P.general : hoy))).toFixed(1)) };
+      };
+      let buscando = false;
+      const buscarNotas = async () => {
+        if (buscando) return; buscando = true;
+        for (let i = 0; i < 60 && !notas; i++) {
+          notas = await leerNotas().catch(() => null);
+          if (notas) break;
+          // start writing the report now, so it is ready (or close) when they get to their account
+          if (i === 0 && o.medidas && o.medidas.medidas && o.medidas.perfil) fnCall("generar-reporte", { order_id: id }).catch(() => {});
+          await pausa(3000);
+        }
+        if (notas && cambio) cambio();
+      };
+
+      const li = (ic, t, x) => `<li><span class="up-ic">${RI(ic)}</span><span><b>${t}</b><small>${x}</small></span></li>`;
+      const pintar = html => { base.hidden = true; up.hidden = false; up.innerHTML = html; up.classList.remove("entra"); void up.offsetWidth; up.classList.add("entra"); scrollTo({ top: 0, behavior: "instant" }); };
+      const cara = pie => `<figure class="up-cara"${foto ? "" : " data-sin"}>${foto ? `<img src="${foto}" alt="Tu foto de frente">` : ""}<figcaption>${pie}</figcaption></figure>`;
+      const barra = (txt, si) => {
+        const d = document.createElement("div"); d.className = "up-barra";
+        d.innerHTML = `<p>${txt}</p><button type="button" class="btn btn-primary btn-block"></button>`; up.appendChild(d);
+        const b = d.querySelector("button"), copia = () => { b.textContent = si.textContent; b.disabled = si.disabled; };
+        copia(); new MutationObserver(copia).observe(si, { childList: true, characterData: true, subtree: true, attributes: true });
+        b.onclick = () => { si.click(); si.scrollIntoView({ block: "center", behavior: "smooth" }); };
+        new IntersectionObserver(es => d.classList.toggle("fuera", es[es.length - 1].isIntersecting || si.getBoundingClientRect().top < 0), { threshold: 0.4 }).observe(si);
+      };
+      const cobrar = async (b, texto, fn) => {
+        const m = $("#upMsg"), t = b.innerHTML; clearMsg(m); b.disabled = true; b.textContent = texto;
+        try { await fn(); } catch (e) { b.disabled = false; b.innerHTML = t; msg(m, "No pudimos completarlo y no se te cobró nada. Inténtalo de nuevo en un momento."); }
+      };
+
+      // ---- Esencial: go up to the Completo
+      function verCompleto() {
+        cambio = null;
+        pintar(`<p class="up-ok">${RI("check")} Pago recibido. Preparamos tu análisis.</p>
+          <div class="up-dos">
+            ${cara(`<div class="up-num"><small>Tu potencial</small><b class="up-tapa">${RI("candado")}</b></div><p>Se calcula con el Plan Completo</p>`)}
+            <div class="up-txt">
+              <p class="label">Sube a Plan Completo</p>
+              <h1>Ahora mira cómo subir tu calificación.</h1>
+              <ul class="up-li">
+                ${li("lista", "Tu plan, en orden", "Qué hacer primero y cuánto te sube cada paso.")}
+                ${li("simular", "Mira tu cara con cada cambio", "Simulador con 35 tratamientos sobre tu foto.")}
+                ${li("destello", "Resalta GPT", "Pregúntale lo que quieras. Responde con tus medidas.")}
+                ${li("rayo", "Tu potencial y tu edad visual", "Hasta dónde puedes llegar, con y sin procedimientos.")}
+              </ul>
+              <div class="up-pago">
+                <p class="up-precio"><b>${esc(conCodigo(U.now))}</b>${numero(U.was) > numero(U.now) ? ` <s>${esc(U.was)}</s>` : ""} <span>pago único</span></p>
+                <div class="msg" id="upMsg"></div>
+                <button type="button" class="btn btn-primary btn-block" id="upSi">Subir a Completo por ${esc(conCodigo(U.now))}</button>
+                <p class="up-legal">Se cobra hoy, una sola vez, a la tarjeta que acabas de usar.</p>
+              </div>
+              <a class="up-no" href="${panel}">No, gracias. Ver mi análisis</a>
+            </div>
+          </div>`);
+        track("ver_mejora", { oferta: "completo" }); barra(`<b>${esc(conCodigo(U.now))}</b>, un solo pago`, $("#upSi"));
+        $("#upSi").onclick = function () {
+          cobrar(this, "Procesando…", async () => {
+            const r = await fnCall("upgrade-order", { order_id: id });
             if (r.url) { location.href = r.url; return; }
-            hechos.push(listoSub(r)); subHecho = true;
-          } catch (e) { fallo = true; }
+            o.tier = "hard"; track("mejora", { oferta: "completo" }); if (!st || st.activa) { location.href = panel; return; }
+            verPlus(st.nuevo !== false, "Listo, ya tienes el Plan Completo.");
+          });
+        };
+      }
+
+      // ---- Completo: Resalta Plus
+      function verPlus(gratis, aviso) {
+        const SUB = conCodigo(C.SUB_PRICE), primer = new Date(Date.now() + 30 * 864e5);
+        const curva = `<svg class="up-curva" viewBox="0 0 320 96" aria-hidden="true"><path class="up-c0" d="M10 80C90 78 120 58 170 42S262 18 306 16"/><path class="up-c1" pathLength="1" d="M10 80C90 78 120 58 170 42S262 18 306 16"/><circle class="up-p0" cx="10" cy="80" r="5"/><circle class="up-p1" cx="306" cy="16" r="6"/></svg>`;
+        pintar(`<p class="up-ok">${RI("check")} ${aviso || "Pago recibido. Preparamos tu análisis."}</p>
+          <div class="up-dos">
+            ${cara(`<div class="up-num"><small>Hoy</small><b id="upHoy">–</b></div>${curva}<div class="up-num up-meta"><small>Tu potencial sin cirugía</small><b id="upPot">–</b></div>`)}
+            <div class="up-txt">
+              <p class="label">Resalta Plus</p>
+              <h1 id="upT"></h1>
+              <p class="up-sub" id="upS"></p>
+              <ul class="up-li">
+                ${li("cara", "Un escaneo nuevo cada mes", "Tu calificación nueva contra la de hoy, con tus fotos lado a lado.")}
+                ${li("calendario", "Tu plan de comida y ejercicio", "Menú de 4 semanas y rutina en casa o gimnasio, hechos con tus datos.")}
+                ${li("barras", "Se ajusta contigo", "Pones tu peso y tus fotos, y tu plan cambia con tu avance.")}
+              </ul>
+              <div class="up-pago">
+                <p class="up-precio">${gratis ? `<b>${esc(dinero(0).replace(/ (MXN|COP|CLP)$/, ""))} hoy</b> <span>tu primer mes es gratis</span>` : `<b>${esc(SUB)}</b> <span>al mes</span>`}</p>
+                <div class="msg" id="upMsg"></div>
+                <button type="button" class="btn btn-primary btn-block" id="upSi"></button>
+                <p class="up-legal">${gratis
+                  ? `Después son <b>${esc(SUB)} al mes</b>. El primer cobro es el <b>${dia(primer)}</b>, a la tarjeta ${dePanel ? "con la que pagaste" : "que acabas de usar"}. Te avisamos por correo antes de cada cobro y cancelas cuando quieras desde tu cuenta.`
+                  : `Se cobra hoy y cada mes, a la tarjeta que usaste. Te avisamos por correo antes de cada cobro y cancelas cuando quieras desde tu cuenta.`}</p>
+              </div>
+              <a class="up-no" href="${panel}">No, gracias. Ver mi análisis</a>
+            </div>
+          </div>`);
+        track("ver_mejora", { oferta: "plus" });
+        barra(gratis ? `<b>$0 hoy</b>. Después ${esc(SUB)} al mes desde el ${dia(primer)}`.replace("$0", esc(dinero(0).replace(/ (MXN|COP|CLP)$/, ""))) : `<b>${esc(SUB)}</b> al mes`, $("#upSi"));
+        const T = $("#upT"), S = $("#upS"), si = $("#upSi"), fig = $(".up-cara");
+        const boton = t => { if (!si.disabled) si.textContent = t; };
+        const sube = (el, a, b) => {
+          if (matchMedia("(prefers-reduced-motion:reduce)").matches) { el.textContent = n1(b); return; }
+          const t0 = performance.now(), D = 1100;
+          const f = t => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); el.textContent = n1(a + (b - a) * e); if (k < 1) requestAnimationFrame(f); };
+          requestAnimationFrame(f);
+        };
+        cambio = () => {
+          const { hoy, pot } = notas, hay = pot - hoy >= 0.2;
+          fig.classList.remove("mide"); fig.classList.add("lista");
+          $("#upHoy").textContent = n1(hoy);
+          if (hay) sube($("#upPot"), hoy, pot); else fig.classList.add("solo");
+          T.innerHTML = hay ? `Hoy eres <b>${n1(hoy)}</b>. Puedes ser <b>${n1(pot)}</b>.` : `Hoy eres <b>${n1(hoy)}</b>. Que no se te baje.`;
+          S.textContent = hay ? "Es tu potencial estimado sin cirugía, en 6 a 12 meses. Plus te lleva mes a mes y te enseña cuánto subiste." : "Ya estás muy arriba. Plus te mide cada mes y te dice qué cuidar para seguir ahí.";
+          boton(hay ? `Ir por mi ${n1(pot)}` : "Mantener mi " + n1(hoy));
+        };
+        if (notas) cambio();
+        else {
+          fig.classList.add("mide");
+          T.textContent = "Estamos calculando hasta dónde puedes llegar.";
+          S.textContent = "En un momento ves tu calificación de hoy y tu potencial sin cirugía. Plus te lleva de una a la otra, mes a mes.";
+          boton(gratis ? "Activar mi mes gratis" : "Activar Resalta Plus");
+          buscarNotas();
         }
-        box.hidden = !fallo;
-        if (hechos.length) msg(done, "Listo. " + hechos.join(" "), "ok");
-        if (fallo) {
-          yes.disabled = false;
-          if (upHecho) { up.hidden = true; cUp.checked = false; }
-          if (subHecho) { sub.hidden = true; cSub.checked = false; }
-          pintar();
-          msg(m, hechos.length ? "Una parte no se pudo completar. Inténtalo de nuevo." : "No pudimos completarlo. Inténtalo de nuevo en un momento.");
-        }
-      };
+        si.onclick = function () {
+          cobrar(this, "Un momento…", async () => {
+            const r = await fnCall("suscripcion", { accion: "activar", order_id: id, moneda, mejora: q.get("mejora") === "1" || !!aviso });
+            if (r.url) { location.href = r.url; return; }
+            track("mejora", { oferta: "plus" }); verListo(r.prueba !== false && gratis ? r.siguiente_cobro || primer : null);
+          });
+        };
+      }
+
+      // ---- they are in
+      function verListo(cobro) {
+        cambio = null;
+        const f = dia(cobro || Date.now() + 30 * 864e5);
+        pintar(`<div class="up-fin card"><span class="up-palomita">${RI("check")}</span>
+            <p class="label">Resalta Plus</p><h1>Ya estás dentro.</h1>
+            <p class="up-sub">${notas && notas.pot - notas.hoy >= 0.2 ? `Tu meta: de ${n1(notas.hoy)} a ${n1(notas.pot)}. Esto es lo que sigue.` : "Esto es lo que sigue."}</p>
+            <ol class="up-pasos">
+              <li><i>Hoy</i><span><b>Llena tus datos</b><small>Peso, estatura y dónde entrenas. Con eso armamos tu plan de comida y ejercicio.</small></span></li>
+              <li><i>${cobro ? f : "Ya"}</i><span><b>Tu escaneo nuevo</b><small>${cobro ? "Se libera ese día, junto con tu primer cobro." : "Ya lo puedes hacer desde tu cuenta."} Ahí ves cuánto subiste.</small></span></li>
+              <li><i>Cada mes</i><span><b>Lo repites</b><small>Escaneo, comparación y plan ajustado.</small></span></li>
+            </ol>
+            <a class="btn btn-primary btn-block" href="/panel?ir=cuerpo">Llenar mis datos</a>
+            <a class="up-no" href="${panel}">Ver mi análisis</a>
+          </div>`);
+      }
+
+      if (o.tier === "soft") { if (!dePanel) verCompleto(); return; }
+      if (!st || st.activa) return; // already in Plus, or we could not check: never offer it twice
+      verPlus(st.nuevo !== false, q.get("mejora") === "1" ? "Listo, ya tienes el Plan Completo." : dePanel ? "Tu Plan Completo está activo." : "");
     })();
   }
 
@@ -1618,11 +1678,23 @@
       const incompleto = o => o.status === "borrador" && !o.medidas;
       for (const o of todos.filter(incompleto)) if (Date.now() - new Date(o.created_at).getTime() > 30 * 60e3) fnCall("delete-photos", { accion: "pedido", order_id: o.id }).catch(() => {});
       todos = todos.filter(o => !incompleto(o));
-      // The Plan Completo includes every new analysis: a finished one is unlocked at no cost (create-checkout checks it).
-      const conCompleto = todos.some(o => o.tier === "hard" && (o.status === "pagado" || o.status === "listo") && o.origen !== "suscripcion");
-      if (conCompleto) for (const o of todos.filter(o => o.status === "borrador")) {
-        try { const r = await fnCall("create-checkout", { order_id: o.id, tier: "hard", moneda }); if (r && r.incluido) Object.assign(o, { status: "pagado", tier: "hard", origen: "plan_completo", paid_at: new Date().toISOString() }); }
-        catch (e) { console.warn("incluido", e); }
+      // A finished analysis that is already covered is unlocked at no cost (the server checks each case again):
+      //   1. a Plan Completo bought while it still included every new analysis
+      //   2. one repeat within 7 days of buying, for photos that came out badly
+      //   3. this month's scan in Resalta Plus
+      const pagada = o => o.status === "pagado" || o.status === "listo", compras = todos.filter(o => pagada(o) && !o.origen);
+      const ilimitado = compras.some(o => o.tier === "hard" && new Date(o.paid_at) < new Date(C.ILIMITADO_HASTA || 0));
+      const ult = compras.sort((a, b) => new Date(b.paid_at) - new Date(a.paid_at))[0];
+      const repite = !!ult && Date.now() - new Date(ult.paid_at).getTime() < 7 * 864e5 && !todos.some(o => o.origen === "repeticion" && new Date(o.paid_at) > new Date(ult.paid_at));
+      if (ult) for (const o of todos.filter(o => o.status === "borrador" && new Date(o.created_at) > new Date(ult.created_at))) {
+        try {
+          if (ilimitado || (repite && !todos.some(x => x.origen === "repeticion" && x.recien))) {
+            const r = await fnCall("create-checkout", { order_id: o.id, tier: ult.tier, moneda });
+            if (r && r.incluido) { Object.assign(o, { status: "pagado", tier: r.tier || "hard", origen: r.origen || "plan_completo", recien: true, paid_at: new Date().toISOString() }); continue; }
+          }
+          const st = await estadoSub();
+          if (st.activa && st.disponible) { await fnCall("suscripcion", { accion: "usar", order_id: o.id }); subEstado = null; Object.assign(o, { status: "pagado", tier: "hard", origen: "suscripcion", paid_at: new Date().toISOString() }); }
+        } catch (e) { console.warn("incluido", e); }
       }
       const orders = todos;
       { const ult = todos.find(o => o.answers); if (ult) fijarNivel(ult.answers, ult.id); } // upgrade offers in the panel use this order's price level
@@ -1702,10 +1774,11 @@
       const esPrevia = o => o.status === "borrador" && o.medidas && o.medidas.beta2;
       const previa = (qid && orders.find(o => o.id === qid && esPrevia(o))) || (!pagado ? orders.find(esPrevia) : null);
       if (previa) { vistaPrevia(previa); return; }
-      if (pagado) { marcaInicio(); abrir(pagado, false); }
+      if (pagado) { marcaInicio(); abrir(pagado, false); avisoPlus(pagado); }
+      if (pagado && new URLSearchParams(location.search).get("ir") === "cuerpo") { history.replaceState({ rsT: "inicio" }, "", "/panel"); setTimeout(() => irA("cuerpo"), 300); }
       if (pagado && new URLSearchParams(location.search).get("suscripcion") === "ok") {
         history.replaceState({ rsT: "inicio" }, "", "/panel");
-        setTimeout(() => { irA("progreso"); msg($("#subMsg"), "Listo, tu seguimiento mensual está activo. Ya puedes hacer tu escaneo de este mes.", "ok"); }, 300);
+        setTimeout(() => { irA("progreso"); msg($("#subMsg"), "Listo, Resalta Plus está activo.", "ok"); }, 300);
       }
     })();
 
@@ -1867,17 +1940,17 @@
     }
     async function pintarPagos() {
       const pag = todos.filter(o => o.status === "pagado" || o.status === "listo"), box = $("#ctaPagos");
-      const nom = o => o.origen === "suscripcion" ? "Escaneo de tu seguimiento" : o.origen === "plan_completo" ? "Análisis incluido en tu Plan Completo" : (C.PLAN_NAMES || {})[o.tier] || "Análisis Resalta";
+      const nom = o => o.origen === "suscripcion" ? "Escaneo de Resalta Plus" : o.origen === "repeticion" ? "Repetición gratis de tus fotos" : o.origen === "plan_completo" ? "Análisis incluido en tu Plan Completo" : (C.PLAN_NAMES || {})[o.tier] || "Análisis Resalta";
       const plan = pag.some(o => o.tier === "hard") ? "hard" : pag.length ? "soft" : "";
       box.innerHTML = `<div class="card"><p class="label">Tu plan</p><h3 class="mca-h">${plan ? esc((C.PLAN_NAMES || {})[plan]) : "Vista previa gratis"}</h3>
           <p class="hint">${plan ? "Pago único. Tus análisis se quedan en tu cuenta para siempre." : "Todavía no compras un plan. Ya puedes ver tu armonía de frente."}</p>${!plan && vpOrder ? '<button type="button" class="btn btn-primary" data-vp-lock>Ver planes</button>' : ""}</div>
-        <div class="card"><p class="label">Tus compras</p>${pag.length ? `<ul class="mca-l">${pag.map(o => `<li><span><b>${esc(nom(o))}</b><small>${esc(fecha(o.paid_at || o.created_at))}</small></span><i class="vt-tag ok">${o.origen === "suscripcion" || o.origen === "plan_completo" ? "Incluido" : "Pagado"}</i></li>`).join("")}</ul><p class="hint">¿Necesitas un comprobante? Escríbenos a <a href="mailto:contacto@resalta.co">contacto@resalta.co</a>.</p>` : '<p class="hint">Aquí van a aparecer tus compras.</p>'}</div>
+        <div class="card"><p class="label">Tus compras</p>${pag.length ? `<ul class="mca-l">${pag.map(o => `<li><span><b>${esc(nom(o))}</b><small>${esc(fecha(o.paid_at || o.created_at))}</small></span><i class="vt-tag ok">${o.origen ? "Incluido" : "Pagado"}</i></li>`).join("")}</ul><p class="hint">¿Necesitas un comprobante? Escríbenos a <a href="mailto:contacto@resalta.co">contacto@resalta.co</a>.</p>` : '<p class="hint">Aquí van a aparecer tus compras.</p>'}</div>
         <div id="ctaSub"></div>`;
       if (!pag.length) return;
       let st = null; try { st = await fnCall("suscripcion", { accion: "estado" }); } catch (e) {}
       const d = $("#ctaSub"); if (!d) return;
       const fin = st && st.periodo_fin ? fecha(st.periodo_fin) : "";
-      d.innerHTML = `<div class="card"><p class="label">Seguimiento mensual</p><p class="hint">${!st ? "No pudimos cargar tu seguimiento. Inténtalo de nuevo en un momento." : st.activa ? (st.cancela ? `Lo cancelaste. Termina el ${esc(fin)} y no se te vuelve a cobrar.` : `Está activo.${fin ? ` ${st.prueba ? "Tu primer cobro es" : "Se renueva"} el ${esc(fin)}.` : ""}`) : "No lo tienes activo."}</p>${st ? `<button type="button" class="btn btn-ghost" id="ctaSubIr">${st.activa ? "Administrar mi seguimiento" : "Conocer el seguimiento"}</button>` : ""}</div>`;
+      d.innerHTML = `<div class="card"><p class="label">Resalta Plus</p><p class="hint">${!st ? "No pudimos cargar tu suscripción. Inténtalo de nuevo en un momento." : st.activa ? (st.cancela ? `Lo cancelaste. Termina el ${esc(fin)} y no se te vuelve a cobrar.` : `Está activo.${fin ? ` ${st.prueba ? "Tu primer cobro es" : "Se renueva"} el ${esc(fin)}.` : ""}`) : "No lo tienes activo."}</p>${st ? `<button type="button" class="btn btn-ghost" id="ctaSubIr">${st.activa ? "Administrar o cancelar" : "Conocer Resalta Plus"}</button>` : ""}</div>`;
       const ir = $("#ctaSubIr"); if (ir) ir.onclick = () => irA("progreso");
     }
     $$("[data-cta-volver]").forEach(b => b.addEventListener("click", () => history.back()));
@@ -2292,7 +2365,13 @@
       const hechos = todos.filter(o => o.status === "listo" || o.status === "pagado");
       const ids = hechos.map(o => o.id);
       const { data } = ids.length ? await sb.from("reports").select("order_id, puntajes:data->puntajes").in("order_id", ids) : { data: [] };
-      const pts = Object.fromEntries((data || []).map(r => [r.order_id, r.puntajes]));
+      const pts = Object.fromEntries((data || []).map(r => {
+        // the same score the rest of the panel shows: measured harmony, and the general redone with it
+        const o = hechos.find(x => x.id === r.order_id), arm = (((o.medidas || {}).beta2 || {}).resumen || {}).armonia;
+        let p = r.puntajes;
+        if (p && typeof arm === "number") { p = { ...p, armonia: arm }; const xs = [p.armonia, p.angularidad, p.dimorfismo, p.rasgos]; if (xs.every(v => typeof v === "number")) p.general = Math.round(xs.reduce((a, b) => a + b, 0) / 4 * 10) / 10; }
+        return [r.order_id, p];
+      }));
       const serie = hechos.filter(o => pts[o.id] && pts[o.id].general != null)
         .map(o => ({ o, p: pts[o.id], t: new Date(o.paid_at || o.created_at) })).sort((a, b) => a.t - b.t);
       if (!serie.length) { $("#progNota").textContent = "Tu primer reporte todavía se está preparando."; return; }
@@ -2577,30 +2656,34 @@
     let subEstado = null, cuRows = null, cuSondeo = null;
     async function estadoSub() { if (!subEstado) { try { subEstado = await fnCall("suscripcion", { accion: "estado" }); } catch (e) { subEstado = { activa: false }; } } return subEstado; }
     async function filasCuerpo() { const { data } = await sb.from("fisico").select("id,created_at,datos,fotos,peso_kg,estado,plan,plan_at").order("created_at", { ascending: false }); return data || []; }
-    async function avisoCuerpo() {
-      const st = await estadoSub(), av = $("#cuerpoAviso"); if (!av) return;
+    // Resalta Plus on top of the summary: the way in for who doesn't have it, and what to do next for who does.
+    async function avisoPlus(ped) {
+      const av = $("#cuerpoAviso"); if (!av) return;
+      const L = av.querySelector(".label"), H = av.querySelector(".hint"), b = $("#cuerpoIr");
+      let st = null; try { st = await fnCall("suscripcion", { accion: "estado" }); subEstado = st; } catch (e) { return; }
       if (!st.activa) {
-        // not subscribed yet: a visible way in to the monthly follow-up, also on a phone where the tab bar scrolls
-        if (!todos.some(o => o.status === "pagado" || o.status === "listo")) return;
-        av.querySelector(".label").textContent = "Seguimiento mensual";
-        av.querySelector(".hint").innerHTML = `Un escaneo completo cada mes, tu plan de nutrición y ejercicio, y tu progreso de cara y físico por <b class="mono">${esc(conCodigo(C.SUB_PRICE || "$349"))}</b> al mes.`;
-        $("#cuerpoIr").textContent = "Ver qué incluye";
+        const c = todos.find(o => o.tier === "hard" && (o.status === "pagado" || o.status === "listo") && !o.origen); if (!c) return;
+        L.textContent = "Resalta Plus";
+        H.innerHTML = `Un escaneo nuevo cada mes y tu plan de comida y ejercicio, para que veas cuánto subes. ${st.nuevo ? "Tu primer mes es gratis." : `${esc(conCodigo(C.SUB_PRICE))} al mes.`}`;
+        b.textContent = "Ver Resalta Plus"; b.onclick = () => { location.href = `/gracias?plus=1&pedido=${encodeURIComponent(c.id)}`; };
       } else {
         cuRows = await filasCuerpo();
-        if (cuRows.length) return;
+        L.textContent = "Resalta Plus";
+        if (st.disponible) { H.textContent = "Tu escaneo de este mes ya está disponible. Sube tus fotos nuevas y mira cuánto cambiaste."; b.textContent = "Hacer mi escaneo"; b.onclick = () => { location.href = "/analisis?seguimiento=1"; }; }
+        else if (!cuRows.length) { H.textContent = "Llena tus datos para recibir tu plan de comida y ejercicio."; b.textContent = "Llenar mis datos"; b.onclick = () => irA("cuerpo"); }
+        else { H.textContent = `Tu plan de comida y ejercicio está listo.${st.periodo_fin && !st.cancela ? ` Tu siguiente escaneo se libera el ${new Date(st.periodo_fin).toLocaleDateString("es-MX", { day: "numeric", month: "long" })}.` : ""}`; b.textContent = "Ver mi plan"; b.onclick = () => irA("cuerpo"); }
       }
       av.hidden = false;
-      $("#cuerpoIr").onclick = () => { const rb = $("#repBody"); if (rb && rb.hidden) rb.hidden = false; $("#reportArea").hidden = false; irA("cuerpo"); };
     }
     async function cuerpo() {
       const box = $("#cuerpoBox"); if (!box) return;
       const st = await estadoSub();
       if (!st.activa) {
-        box.innerHTML = `<div class="card cu-card"><p class="label">Incluido en tu seguimiento mensual</p><h3 class="cu-h">Tu plan de nutrición y ejercicio</h3>
+        box.innerHTML = `<div class="card cu-card"><p class="label">Incluido en Resalta Plus</p><h3 class="cu-h">Tu plan de nutrición y ejercicio</h3>
           <p class="hint">Con tus datos y fotos de físico te armamos un plan para bajar grasa y definir tu cara, y cada mes lo ajustamos con tu avance.</p>
-          <ul class="of-valor" id="cuValor"></ul><span class="of-total" id="cuTotal"></span><div class="msg" id="cuMsg"></div>
-          <button type="button" class="btn btn-primary" id="cuActivar" style="margin-top:16px">${st.mes_gratis ? "Activar mi mes gratis" : "Activar mi seguimiento"}</button></div>`;
-        listaValor($("#cuValor"), $("#cuTotal"), st.mes_gratis ? `<b>$0</b> el primer mes con tu Plan Completo y luego <b class="mono">${conCodigo(C.SUB_PRICE || "$349")}</b> al mes` : `<b class="mono">${conCodigo(C.SUB_PRICE || "$349")}</b> al mes`);
+          <ul class="checks" style="margin-top:14px"><li>Un escaneo nuevo cada mes, comparado con el de hoy</li><li>Menú de 4 semanas con recetas y lista del súper</li><li>Rutina para gimnasio o casa, día por día</li><li>Tu plan se ajusta con tu avance</li></ul>
+          <p class="hint" style="margin-top:14px">${st.mes_gratis ? `Tu primer mes es gratis. Después son <b>${esc(conCodigo(C.SUB_PRICE))}</b> al mes.` : `<b>${esc(conCodigo(C.SUB_PRICE))}</b> al mes.`} Te avisamos por correo antes de cada cobro y cancelas cuando quieras.</p><div class="msg" id="cuMsg"></div>
+          <button type="button" class="btn btn-primary" id="cuActivar" style="margin-top:16px">${st.mes_gratis ? "Activar mi mes gratis" : "Activar Resalta Plus"}</button></div>`;
         $("#cuActivar").onclick = async function () {
           this.disabled = true; this.textContent = "Un momento…";
           try { const r = await fnCall("suscripcion", { accion: "suscribir", moneda }); if (r.url) { location.href = r.url; return; } subEstado = null; cuerpo(); }
@@ -2815,7 +2898,7 @@
     let subCargando = false;
     async function suscripcionUI(forzar) {
       if (subCargando && !forzar) return; subCargando = true;
-      const box = $("#progAccion"), precio = C.SUB_PRICE || "$349";
+      const box = $("#progAccion"), precio = C.SUB_PRICE;
       $$("[data-sub-price]").forEach(e => { e.textContent = precio; });
       const boton = (txt, cls, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = cls; b.textContent = txt; b.onclick = fn; box.appendChild(b); return b; };
       const enlace = (txt, href, cls) => { const a = document.createElement("a"); a.className = cls; a.href = href; a.textContent = txt; box.appendChild(a); };
@@ -2830,17 +2913,17 @@
         catch (e) { b.disabled = false; b.textContent = t; msg($("#subMsg"), "No se pudo completar. Inténtalo de nuevo en un momento."); }
       };
       if (!st.activa) {
-        $("#subL").textContent = "Seguimiento mensual"; $("#subT").textContent = st.mes_gratis ? "Tu primer mes va incluido" : "Mide tu avance cada mes";
+        $("#subL").textContent = "Resalta Plus"; $("#subT").textContent = st.mes_gratis ? "Tu primer mes va incluido" : "Mide tu avance cada mes";
         $("#subX").innerHTML = `Un escaneo completo cada mes con reporte nuevo, tu plan de nutrición y ejercicio, y tu progreso de cara y físico. ` + (st.mes_gratis
           ? `Con tu Plan Completo el primer mes es gratis. Después son <b class="mono">${esc(precio)}</b>${SUFIJO ? " " + SUFIJO : ""} al mes y cancelas cuando quieras.`
           : `<b class="mono">${esc(precio)}</b>${SUFIJO ? " " + SUFIJO : ""} al mes y cancelas cuando quieras.`);
-        boton(st.mes_gratis ? "Activar mi mes gratis" : "Activar seguimiento", "btn btn-primary", function () { accion(this, "suscribir"); });
+        boton(st.mes_gratis ? "Activar mi mes gratis" : "Activar Resalta Plus", "btn btn-primary", function () { accion(this, "suscribir"); });
         enlace("Un escaneo suelto", "/analisis", "btn btn-ghost");
       } else {
-        $("#subL").textContent = "Tu seguimiento mensual";
+        $("#subL").textContent = "Resalta Plus";
         if (st.prueba) {
           $("#subT").textContent = "Tu mes gratis está activo";
-          $("#subX").textContent = st.cancela ? `Cancelaste tu seguimiento. No se te va a cobrar y termina el ${fin}.` : `Tu primer cobro es el ${fin}. Ese mismo día se libera tu primer escaneo del seguimiento para comparar tu avance.`;
+          $("#subX").textContent = st.cancela ? `Cancelaste Resalta Plus. No se te va a cobrar y termina el ${fin}.` : `Tu primer cobro es el ${fin}. Ese mismo día se libera tu escaneo nuevo, para comparar tu avance.`;
         } else if (st.disponible) {
           $("#subT").textContent = "Tu escaneo de este mes está disponible";
           $("#subX").textContent = "Sube tus fotos nuevas y te armamos un reporte completo para comparar con el anterior.";
@@ -2851,7 +2934,7 @@
         }
         if (st.cancela) {
           if (st.disponible) $("#subX").textContent += ` Tu suscripción termina el ${fin}.`;
-          if (st.prueba) $("#subX").textContent = `Cancelaste tu seguimiento. No se te va a cobrar y termina el ${fin}.`;
+          if (st.prueba) $("#subX").textContent = `Cancelaste Resalta Plus. No se te va a cobrar y termina el ${fin}.`;
           boton("Seguir con mi suscripción", "btn btn-ghost", function () { accion(this, "reactivar"); });
         } else {
           boton("Cancelar suscripción", "prog-link", function () {
@@ -3178,7 +3261,7 @@
       const m = $("#privMsg"), b = $("#deleteAccount"); clearMsg(m);
       if (!sb) return notReady(m);
       const st = await fnCall("suscripcion", { accion: "estado" }).catch(() => ({}));
-      const extra = st.activa ? " También cancelamos tu seguimiento mensual y ya no se te cobra." : "";
+      const extra = st.activa ? " También cancelamos tu Resalta Plus y ya no se te cobra." : "";
       if (!(await confirmar({ titulo: "¿Borrar tu cuenta?", texto: "Se borra todo: tus reportes, tus fotos, tus medidas y tu acceso. No lo podemos recuperar después." + extra, boton: "Borrar mi cuenta", palabra: "BORRAR" }))) return;
       b.disabled = true; b.textContent = "Borrando tu cuenta…";
       try {
